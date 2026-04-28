@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perdanga VSP — Video & Audio Player</title>
+    <meta name="description" content="A fast, clean media player built with Electron. GPU-accelerated playback, subtitle support, and smooth 4K streaming.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="ico/perdangavsp.ico" type="image/x-icon">
+    
+    <style>
+        :root {
+            --bg: #0A0A0A;
+            --bg-warm: #111111;
+            --surface: #141414;
+            --border: #2A2A2A;
+            --border-dark: rgba(255,255,255,0.08);
+            --text-primary: #FFFFFF;
+            --text-secondary: #A0A0A0;
+            --text-muted: #606060;
+            --accent: #EA580C;
+            
+            --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-display: 'Space Grotesk', sans-serif;
+        }
+        
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        ::selection {
+            background: var(--text-primary);
+            color: var(--bg);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+        
+        /* Ambient Background */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .ambient-blob {
+            position: absolute;
+            width: 1000px;
+            height: 1000px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(37,99,235,0.04) 0%, transparent 70%);
+            top: -300px;
+            right: -200px;
+            animation: float 30s ease-in-out infinite;
+        }
+        
+        .ambient-blob-2 {
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,0,0,0.02) 0%, transparent 70%);
+            bottom: 10%;
+            left: -200px;
+            animation: float 35s ease-in-out infinite reverse;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(40px, 30px) scale(1.05); }
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10,10,10,0.9);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+        
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+        
+        .nav-logo svg {
+            width: 30px;
+            height: 30px;
+        }
+        
+        .nav-logo span {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: -0.02em;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+        }
+        
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+        
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 18px;
+            background: var(--text-primary);
+            color: var(--bg) !important;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .nav-cta:hover {
+            background: #1a1a1a;
+            transform: translateY(-1px);
+        }
+        
+        .nav-cta:active {
+            transform: scale(0.98);
+        }
+        
+        /* Hero Section - Asymmetric */
+        .hero {
+            padding: 160px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        
+        .hero-content {
+            order: 2;
+        }
+        
+        .hero-visual {
+            order: 1;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 28px;
+            letter-spacing: 0.02em;
+        }
+        
+        .hero-badge svg {
+            width: 14px;
+            height: 14px;
+        }
+        
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(42px, 6vw, 72px);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1.05;
+            margin-bottom: 24px;
+        }
+        
+        .hero h1 em {
+            font-style: normal;
+            color: var(--accent);
+        }
+        
+        .hero-subtitle {
+            font-size: 17px;
+            color: var(--text-secondary);
+            max-width: 460px;
+            margin: 0 0 40px;
+            line-height: 1.75;
+        }
+        
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 26px;
+            background: var(--text-primary);
+            color: var(--bg);
+            border: none;
+            border-radius: 12px;
+            font-family: var(--font-sans);
+            font-size: 15px;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .btn-primary:hover {
+            background: #1a1a1a;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.15);
+        }
+        
+        .btn-primary:active {
+            transform: scale(0.98) translateY(0);
+        }
+        
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 26px;
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-dark);
+            border-radius: 12px;
+            font-family: var(--font-sans);
+            font-size: 15px;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--surface);
+            border-color: var(--border);
+        }
+        
+        .hero-visual {
+            position: relative;
+        }
+        
+        .hero-screenshot {
+            width: 100%;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 40px 80px -20px rgba(0,0,0,0.5);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .hero-screenshot:hover {
+            transform: translateY(-4px);
+        }
+        
+        /* Scroll Animation */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Screenshots Section */
+        .screenshots {
+            padding: 120px 0;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .section-header {
+            margin-bottom: 64px;
+        }
+        
+        .section-header .label {
+            display: inline-block;
+            font-family: var(--font-display);
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 16px;
+        }
+        
+        .section-header h2 {
+            font-family: var(--font-display);
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+        
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        
+        .screenshot-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: var(--bg-warm);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .screenshot-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(0,0,0,0.5);
+            border-color: var(--accent);
+        }
+        
+        .screenshot-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .screenshot-item:hover img {
+            transform: scale(1.02);
+        }
+        
+        .screenshot-item.large {
+            grid-column: span 2;
+        }
+        
+        .screenshot-item.tall {
+            grid-row: span 2;
+        }
+        
+        .screenshot-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 24px;
+            background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 100%);
+            color: white;
+        }
+        
+        .screenshot-caption h3 {
+            font-family: var(--font-display);
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .screenshot-caption p {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 120px 0;
+        }
+        
+        .features-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 80px;
+            align-items: start;
+        }
+        
+        /* ВАЖНО: Свойство sticky теперь здесь, на всём блоке */
+        .features-intro {
+            position: sticky;
+            top: 100px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* ВАЖНО: У h2 больше нет свойства sticky */
+        .features-intro h2 {
+            font-family: var(--font-display);
+            font-size: clamp(36px, 4vw, 48px);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        
+        .features-intro p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.75;
+        }
+        
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .bento-card {
+            background: var(--surface);
+            padding: 36px;
+            transition: background 0.3s ease;
+        }
+        
+        .bento-card:hover {
+            background: var(--bg-warm);
+        }
+        
+        .bento-card.large {
+            grid-column: span 2;
+        }
+        
+        .bento-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-warm);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            margin-bottom: 24px;
+        }
+        
+        .bento-icon svg {
+            width: 26px;
+            height: 26px;
+            stroke: var(--accent);
+            stroke-width: 1.5;
+            fill: none;
+        }
+        
+        .bento-card h3 {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: -0.01em;
+        }
+        
+        .bento-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        
+        .bento-card .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+        
+        .meta-tag {
+            padding: 5px 12px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 9999px;
+            font-family: var(--font-display);
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .formats-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .format-tag {
+            padding: 8px 14px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        /* Shortcuts Section */
+        .shortcuts {
+            padding: 120px 0;
+            background: var(--bg-warm);
+        }
+        
+        .shortcuts-inner {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 80px;
+        }
+        
+        .shortcuts-intro h2 {
+            font-family: var(--font-display);
+            font-size: clamp(32px, 4vw, 44px);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+        
+        .shortcuts-intro p {
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+        
+        .shortcuts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .shortcut-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .shortcut-item:hover {
+            border-color: var(--text-primary);
+            transform: translateY(-2px);
+        }
+        
+        .shortcut-keys {
+            display: flex;
+            gap: 6px;
+        }
+        
+        .key {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 36px;
+            height: 34px;
+            padding: 0 10px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .shortcut-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        /* Stats Section */
+        .stats {
+            padding: 100px 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 48px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-family: var(--font-display);
+            font-size: 52px;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            margin-bottom: 8px;
+        }
+        
+        .stat-value span {
+            color: var(--accent);
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        /* Security Section */
+        .security {
+            padding: 100px 0;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .security-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        
+        .security-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+        
+        .security-icon {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+        
+        .security-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--accent);
+            stroke-width: 1.5;
+            fill: none;
+        }
+        
+        .security-item h3 {
+            font-family: var(--font-display);
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+        
+        .security-item p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 140px 0;
+            text-align: center;
+        }
+        
+        .cta-box {
+            position: relative;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 80px 60px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            overflow: hidden;
+        }
+        
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #EA580C, #F97316);
+        }
+        
+        .cta h2 {
+            font-family: var(--font-display);
+            font-size: clamp(32px, 4vw, 42px);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+        }
+        
+        .cta p {
+            font-size: 17px;
+            color: var(--text-secondary);
+            margin-bottom: 36px;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 56px 0;
+            border-top: 1px solid var(--border);
+        }
+        
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .footer-logo svg {
+            width: 22px;
+            height: 22px;
+        }
+        
+        .footer-copy {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 28px;
+        }
+        
+        .footer-links a {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+            
+            .hero-content {
+                max-width: 100%;
+                text-align: center;
+            }
+            
+            .hero-subtitle {
+                max-width: 100%;
+            }
+            
+            .hero-actions {
+                justify-content: center;
+            }
+            
+            .features-layout,
+            .shortcuts-inner {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+            
+            .features-intro {
+                position: static;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .screenshots-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .screenshot-item.large {
+                grid-row: span 1;
+            }
+            
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .bento-card.large {
+                grid-column: span 1;
+            }
+            
+            .shortcuts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 36px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .container {
+                padding: 0 20px;
+            }
+            
+            .hero {
+                padding: 140px 0 80px;
+            }
+            
+            .security-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-box {
+                padding: 48px 32px;
+            }
+            
+            .footer-inner {
+                flex-direction: column;
+                gap: 24px;
+                text-align: center;
+            }
+            
+            .footer-left {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Ambient Background -->
+    <div class="ambient-bg">
+        <div class="ambient-blob"></div>
+        <div class="ambient-blob-2"></div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">
+                <img src="ico/perdangavsp.ico" alt="" width="30" height="30">
+                <span>Perdanga VSP</span>
+            </a>
+            <div class="nav-links">
+                <a href="#screenshots">Screenshots</a>
+                <a href="#features">Features</a>
+                <a href="#shortcuts">Shortcuts</a>
+                <a href="https://gitlab.com/perdanga/Perdanga-VSP" target="_blank" class="nav-cta">
+                    View on GitLab
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge animate-on-scroll">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="5 3 19 12 5 21 5 3"/>
+                        </svg>
+                        Version 1.4 Available
+                    </div>
+                    
+                    <h1 class="animate-on-scroll" style="transition-delay: 100ms;">
+                        Perdanga<br><em>VSP</em>
+                    </h1>
+                    
+                    <p class="hero-subtitle animate-on-scroll" style="transition-delay: 200ms;">
+                        <strong>Is a fast, clean media player built with Electron, focused on delivering a simple and smooth user experience.
+                    </p>
+                    
+                    <div class="hero-actions animate-on-scroll" style="transition-delay: 300ms;">
+                        <a href="#download" class="btn-primary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                            </svg>
+                            Download for Windows
+                        </a>
+                        <a href="https://gitlab.com/perdanga/Perdanga-VSP" target="_blank" class="btn-secondary">
+                            View Source
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="hero-visual animate-on-scroll" style="transition-delay: 150ms;">
+                    <img src="screenshots/MainMenu.png" alt="Perdanga VSP Main Menu" class="hero-screenshot">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Screenshots Section -->
+    <section class="screenshots" id="screenshots">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="label">Gallery</span>
+                <h2>See it in action.</h2>
+            </div>
+            
+            <div class="screenshots-grid">
+                <div class="screenshot-item large tall animate-on-scroll" style="transition-delay: 100ms;">
+                    <img src="screenshots/PlayerPlaylist.png" alt="Video player with playlist">
+                    <div class="screenshot-caption">
+                        <h3>Media Playlist</h3>
+                    </div>
+                </div>
+                
+                <div class="screenshot-item animate-on-scroll" style="transition-delay: 200ms;">
+                    <img src="screenshots/VideoFrame.png" alt="Video playback">
+                    <div class="screenshot-caption">
+                        <p>Video Frame</p>
+                    </div>
+                </div>
+                
+                <div class="screenshot-item animate-on-scroll" style="transition-delay: 250ms;">
+                    <img src="screenshots/Audio & Subs.png" alt="Audio mode with subtitles">
+                    <div class="screenshot-caption">
+                        <p>Audio & Subs</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="features-layout">
+                <div class="features-intro">
+                    <h2 class="animate-on-scroll">Everything you need.</h2>
+                    <p class="animate-on-scroll" style="transition-delay: 100ms;">
+                        Powerful features wrapped in a clean interface. No bloat, no compromise.
+                    </p>
+                </div>
+                
+                <div class="bento-grid">
+                    <div class="bento-card large animate-on-scroll" style="transition-delay: 100ms;">
+                        <div class="bento-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                <path d="M10 9l5 3-5 3V9z"/>
+                            </svg>
+                        </div>
+                        <h3>GPU-Accelerated Playback</h3>
+                        <p>Smooth 4K video rendering with hardware overlay support. Zero-copy decoding and VAAPI acceleration for stutter-free playback on large files.</p>
+                        <div class="meta">
+                            <span class="meta-tag">4K Support</span>
+                            <span class="meta-tag">Hardware Decoding</span>
+                            <span class="meta-tag">50GB+ Files</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bento-card animate-on-scroll" style="transition-delay: 150ms;">
+                        <div class="bento-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 6h16M4 12h16M4 18h10"/>
+                            </svg>
+                        </div>
+                        <h3>Subtitle Engine</h3>
+                        <p>Load VTT and SRT subtitles directly with real-time styling adjustments.</p>
+                    </div>
+                    
+                    <div class="bento-card animate-on-scroll" style="transition-delay: 200ms;">
+                        <div class="bento-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M9 18V5l12-2v13"/>
+                                <circle cx="6" cy="18" r="3"/>
+                                <circle cx="18" cy="16" r="3"/>
+                            </svg>
+                        </div>
+                        <h3>Audio Mode</h3>
+                        <p>Music visualizer with waveform display and playlist support.</p>
+                    </div>
+                    
+                    <div class="bento-card large animate-on-scroll" style="transition-delay: 250ms;">
+                        <div class="bento-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="18" height="14" rx="2"/>
+                                <path d="M8 21h8M12 17v4"/>
+                            </svg>
+                        </div>
+                        <h3>Supported Formats</h3>
+                        <p>Extensive codec support for all your media needs.</p>
+                        <div class="formats-list">
+                            <span class="format-tag">MP4</span>
+                            <span class="format-tag">MKV</span>
+                            <span class="format-tag">WEBM</span>
+                            <span class="format-tag">AVI</span>
+                            <span class="format-tag">MOV</span>
+                            <span class="format-tag">MP3</span>
+                            <span class="format-tag">WAV</span>
+                            <span class="format-tag">FLAC</span>
+                            <span class="format-tag">OGG</span>
+                            <span class="format-tag">M4A</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Shortcuts Section -->
+    <section class="shortcuts" id="shortcuts">
+        <div class="container">
+            <div class="shortcuts-inner">
+                <div class="shortcuts-intro">
+                    <h2 class="animate-on-scroll">Keyboard shortcuts.</h2>
+                    <p class="animate-on-scroll" style="transition-delay: 100ms;">
+                        Control your playback without touching the mouse.
+                    </p>
+                </div>
+                
+                <div class="shortcuts-grid">
+                    <div class="shortcut-item animate-on-scroll" style="transition-delay: 50ms;">
+                        <div class="shortcut-keys">
+                            <span class="key">Space</span>
+                        </div>
+                        <span class="shortcut-label">Play / Pause</span>
+                    </div>
+                    
+                    <div class="shortcut-item animate-on-scroll" style="transition-delay: 100ms;">
+                        <div class="shortcut-keys">
+                            <span class="key">&#8592;</span>
+                            <span class="key">&#8594;</span>
+                        </div>
+                        <span class="shortcut-label">Seek -/+ 5s</span>
+                    </div>
+                    
+                    <div class="shortcut-item animate-on-scroll" style="transition-delay: 150ms;">
+                        <div class="shortcut-keys">
+                            <span class="key">Shift</span>
+                            <span class="key">&#8592;</span>
+                            <span class="key">&#8594;</span>
+                        </div>
+                        <span class="shortcut-label">Prev / Next Chapter</span>
+                    </div>
+                    
+                    <div class="shortcut-item animate-on-scroll" style="transition-delay: 200ms;">
+                        <div class="shortcut-keys">
+                            <span class="key">PgUp</span>
+                            <span class="key">PgDn</span>
+                        </div>
+                        <span class="shortcut-label">Prev / Next File</span>
+                    </div>
+                    
+                    <div class="shortcut-item animate-on-scroll" style="transition-delay: 250ms;">
+                        <div class="shortcut-keys">
+                            <span class="key">L</span>
+                        </div>
+                        <span class="shortcut-label">Toggle Playlist</span>
+                    </div>
+                    
+                    <div class="shortcut-item animate-on-scroll" style="transition-delay: 300ms;">
+                        <div class="shortcut-keys">
+                            <span class="key">C</span>
+                        </div>
+                        <span class="shortcut-label">Toggle Chapters</span>
+                    </div>
+                    
+                    <div class="shortcut-item animate-on-scroll" style="transition-delay: 350ms;">
+                        <div class="shortcut-keys">
+                            <span class="key">S</span>
+                        </div>
+                        <span class="shortcut-label">Take Screenshot</span>
+                    </div>
+                    
+                    <div class="shortcut-item animate-on-scroll" style="transition-delay: 400ms;">
+                        <div class="shortcut-keys">
+                            <span class="key">G</span>
+                            <span class="key">H</span>
+                        </div>
+                        <span class="shortcut-label">Subtitle Sync -/+ 0.1s</span>
+                    </div>
+                    
+                    <div class="shortcut-item animate-on-scroll" style="transition-delay: 450ms;">
+                        <div class="shortcut-keys">
+                            <span class="key">[</span>
+                            <span class="key">]</span>
+                        </div>
+                        <span class="shortcut-label">Prev / Next Chapter</span>
+                    </div>
+                    
+                    <div class="shortcut-item animate-on-scroll" style="transition-delay: 500ms;">
+                        <div class="shortcut-keys">
+                            <span class="key">Shift</span>
+                            <span class="key">,</span>
+                            <span class="key">.</span>
+                        </div>
+                        <span class="shortcut-label">Playback Speed -/+ 0.25x</span>
+                    </div>
+                    
+                    <div class="shortcut-item animate-on-scroll" style="transition-delay: 550ms;">
+                        <div class="shortcut-keys">
+                            <span class="key">Ctrl</span>
+                            <span class="key">+</span>
+                            <span class="key">-</span>
+                        </div>
+                        <span class="shortcut-label">Subtitle Size</span>
+                    </div>
+                    
+                    <div class="shortcut-item animate-on-scroll" style="transition-delay: 600ms;">
+                        <div class="shortcut-keys">
+                            <span class="key">Shift</span>
+                            <span class="key">+</span>
+                            <span class="key">-</span>
+                        </div>
+                        <span class="shortcut-label">Subtitle Position</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="animate-on-scroll" style="transition-delay: 50ms;">
+                    <div class="stat-value"><span>4K</span></div>
+                    <div class="stat-label">Resolution Support</div>
+                </div>
+                <div class="animate-on-scroll" style="transition-delay: 100ms;">
+                    <div class="stat-value"><span>50+</span></div>
+                    <div class="stat-label">GB File Streaming</div>
+                </div>
+                <div class="animate-on-scroll" style="transition-delay: 150ms;">
+                    <div class="stat-value"><span>10+</span></div>
+                    <div class="stat-label">Format Support</div>
+                </div>
+                <div class="animate-on-scroll" style="transition-delay: 200ms;">
+                    <div class="stat-value"><span>0.1s</span></div>
+                    <div class="stat-label">Audio Sync Precision</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta" id="download">
+        <div class="container">
+            <div class="cta-box animate-on-scroll">
+                <h2>Ready to try it?</h2>
+                <p>Download Perdanga VSP for Windows.</p>
+                <a href="https://www.dropbox.com/scl/fi/j8jlqv772ra3yc4itr6rh/Perdanga-VSP-Setup-1.4.exe?rlkey=pbpj1yrfjz7pfikg509410ifi&st=13jz8ngv&dl=0" target="_blank" class="btn-primary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                    Download v1.4
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Security Section -->
+    <section class="security" id="security">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="label">Safety</span>
+                <h2>Security.</h2>
+            </div>
+            
+            <div class="security-grid">
+                <div class="security-item animate-on-scroll" style="transition-delay: 100ms;">
+                    <div class="security-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>Protected Media Server</h3>
+                        <p>The media server is protected by a secure session token to block unauthorized access.</p>
+                    </div>
+                </div>
+                
+                <div class="security-item animate-on-scroll" style="transition-delay: 150ms;">
+                    <div class="security-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>Metadata Sanitization</h3>
+                        <p>Metadata sanitization to prevent XSS attacks.</p>
+                    </div>
+                </div>
+                
+                <div class="security-item animate-on-scroll" style="transition-delay: 200ms;">
+                    <div class="security-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="11" width="18" height="11" rx="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>Strict Sandboxing</h3>
+                        <p>Strict sandboxing with no external navigation or window creation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-left">
+                    <div class="footer-logo">
+                        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="4" y="6" width="24" height="20" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                            <polygon points="13,10 13,22 23,16" fill="currentColor"/>
+                        </svg>
+                        Perdanga VSP
+                    </div>
+                    <span class="footer-copy">A product by Perdanga Software</span>
+                </div>
+                <div class="footer-links">
+                    <a href="https://gitlab.com/perdanga/Perdanga-VSP" target="_blank">GitLab</a>
+                    <a href="https://www.youtube.com/@thegreatperdanga" target="_blank">YouTube</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Scroll Animation Script -->
+    <script>
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
