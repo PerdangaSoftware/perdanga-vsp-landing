@@ -171,7 +171,8 @@
         }
         
         .nav-cta:hover {
-            background: #1a1a1a;
+            background: var(--accent);
+            color: var(--text-primary) !important;
             transform: translateY(-1px);
         }
         
@@ -268,9 +269,10 @@
         }
         
         .btn-primary:hover {
-            background: #1a1a1a;
+            background: var(--accent);
+            color: var(--text-primary);
             transform: translateY(-2px);
-            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.15);
+            box-shadow: 0 10px 30px -10px rgba(234, 88, 12, 0.3);
         }
         
         .btn-primary:active {
@@ -433,7 +435,6 @@
             align-items: start;
         }
         
-        /* ВАЖНО: Свойство sticky теперь здесь, на всём блоке */
         .features-intro {
             position: sticky;
             top: 100px;
@@ -441,7 +442,6 @@
             flex-direction: column;
         }
         
-        /* ВАЖНО: У h2 больше нет свойства sticky */
         .features-intro h2 {
             font-family: var(--font-display);
             font-size: clamp(36px, 4vw, 48px);
