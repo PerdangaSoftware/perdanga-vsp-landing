@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perdanga-VSP</title>
-    <meta name="description" content="Perdanga VSP is an Electron media player combining native C++ libmpv performance with WebGL rendering.">
+    <title>Perdanga VSP — Native High-Performance Media Player</title>
+    <meta name="description" content="Perdanga VSP is a native media player that combines pure C++, Direct3D 11 zero-copy video rendering via libmpv, and a modern glassmorphic interface powered by Microsoft Edge WebView2.">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" href="ico/perdangavsp.ico" type="image/x-icon">
+    <link rel="icon" href="ico/GreenOrange.ico" type="image/x-icon">
     
     <style>
         :root {
@@ -22,6 +22,7 @@
             --text-secondary: #A0A0A0;
             --text-muted: #606060;
             --accent: #EA580C;
+            --accent-soft: #c4c9b6;
             
             --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             --font-display: 'Space Grotesk', sans-serif;
@@ -47,8 +48,8 @@
         }
         
         ::selection {
-            background: var(--text-primary);
-            color: var(--bg);
+            background: var(--accent);
+            color: #FFFFFF;
         }
         
         .container {
@@ -74,7 +75,7 @@
             width: 1000px;
             height: 1000px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(37,99,235,0.04) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(234,88,12,0.04) 0%, transparent 70%);
             top: -300px;
             right: -200px;
             animation: float 30s ease-in-out infinite;
@@ -85,7 +86,7 @@
             width: 700px;
             height: 700px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(0,0,0,0.02) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(196,201,182,0.03) 0%, transparent 70%);
             bottom: 10%;
             left: -200px;
             animation: float 35s ease-in-out infinite reverse;
@@ -122,20 +123,21 @@
         .nav-logo {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             text-decoration: none;
             color: var(--text-primary);
         }
         
-        .nav-logo svg {
+        .nav-logo img {
             width: 30px;
             height: 30px;
+            border-radius: 6px;
         }
         
         .nav-logo span {
             font-family: var(--font-display);
-            font-weight: 600;
-            font-size: 15px;
+            font-weight: 700;
+            font-size: 16px;
             letter-spacing: -0.02em;
         }
         
@@ -166,13 +168,13 @@
             color: var(--bg) !important;
             border-radius: 10px;
             font-size: 14px;
-            font-weight: 500;
+            font-weight: 600;
             transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
         
         .nav-cta:hover {
             background: var(--accent);
-            color: var(--text-primary) !important;
+            color: #FFFFFF !important;
             transform: translateY(-1px);
         }
         
@@ -180,7 +182,7 @@
             transform: scale(0.98);
         }
         
-        /* Hero Section - Asymmetric */
+        /* Hero Section */
         .hero {
             padding: 160px 0 100px;
             position: relative;
@@ -205,21 +207,23 @@
         .hero-badge {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
             padding: 6px 14px;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 9999px;
             font-size: 12px;
-            font-weight: 500;
-            color: var(--text-secondary);
+            font-weight: 600;
+            color: var(--accent-soft);
             margin-bottom: 28px;
-            letter-spacing: 0.02em;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
         }
         
         .hero-badge svg {
             width: 14px;
             height: 14px;
+            color: var(--accent);
         }
         
         .hero h1 {
@@ -237,11 +241,16 @@
         }
         
         .hero-subtitle {
-            font-size: 17px;
+            font-size: 16px;
             color: var(--text-secondary);
-            max-width: 460px;
+            max-width: 520px;
             margin: 0 0 40px;
-            line-height: 1.75;
+            line-height: 1.7;
+        }
+
+        .hero-subtitle strong {
+            color: #E0E0E0;
+            font-weight: 500;
         }
         
         .hero-actions {
@@ -262,7 +271,7 @@
             border-radius: 12px;
             font-family: var(--font-sans);
             font-size: 15px;
-            font-weight: 500;
+            font-weight: 600;
             text-decoration: none;
             cursor: pointer;
             transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -270,9 +279,9 @@
         
         .btn-primary:hover {
             background: var(--accent);
-            color: var(--text-primary);
+            color: #FFFFFF;
             transform: translateY(-2px);
-            box-shadow: 0 10px 30px -10px rgba(234, 88, 12, 0.3);
+            box-shadow: 0 10px 30px -10px rgba(234, 88, 12, 0.4);
         }
         
         .btn-primary:active {
@@ -309,7 +318,7 @@
             width: 100%;
             border-radius: 16px;
             border: 1px solid var(--border);
-            box-shadow: 0 40px 80px -20px rgba(0,0,0,0.5);
+            box-shadow: 0 40px 80px -20px rgba(0,0,0,0.6);
             transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
         
@@ -397,17 +406,13 @@
             grid-column: span 2;
         }
         
-        .screenshot-item.tall {
-            grid-row: span 2;
-        }
-        
         .screenshot-caption {
             position: absolute;
             bottom: 0;
             left: 0;
             right: 0;
             padding: 20px 24px;
-            background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 100%);
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
             color: white;
         }
         
@@ -581,22 +586,22 @@
         .shortcuts-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
+            gap: 16px;
         }
         
         .shortcut-item {
             display: flex;
             align-items: center;
             gap: 16px;
-            padding: 16px 20px;
+            padding: 14px 18px;
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 14px;
+            border-radius: 12px;
             transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
         
         .shortcut-item:hover {
-            border-color: var(--text-primary);
+            border-color: var(--accent);
             transform: translateY(-2px);
         }
         
@@ -609,8 +614,8 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 36px;
-            height: 34px;
+            min-width: 34px;
+            height: 32px;
             padding: 0 10px;
             background: var(--bg);
             border: 1px solid var(--border);
@@ -618,6 +623,7 @@
             font-family: var(--font-display);
             font-size: 12px;
             font-weight: 600;
+            color: var(--accent-soft);
         }
         
         .shortcut-label {
@@ -654,7 +660,7 @@
             color: var(--text-secondary);
         }
         
-        /* Security Section */
+        /* Architecture & Performance Section */
         .security {
             padding: 100px 0;
             background: var(--surface);
@@ -744,7 +750,7 @@
         }
         
         .cta p {
-            font-size: 17px;
+            font-size: 16px;
             color: var(--text-secondary);
             margin-bottom: 36px;
         }
@@ -764,7 +770,7 @@
         .footer-left {
             display: flex;
             align-items: center;
-            gap: 28px;
+            gap: 20px;
         }
         
         .footer-logo {
@@ -772,13 +778,14 @@
             align-items: center;
             gap: 10px;
             font-family: var(--font-display);
-            font-weight: 600;
-            font-size: 14px;
+            font-weight: 700;
+            font-size: 15px;
         }
         
-        .footer-logo svg {
-            width: 22px;
-            height: 22px;
+        .footer-logo img {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
         }
         
         .footer-copy {
@@ -904,12 +911,12 @@
     <nav>
         <div class="nav-inner">
             <a href="#" class="nav-logo">
-                <img src="ico/perdangavsp.ico" alt="" width="30" height="30">
+                <img src="ico/GreenOrange.ico" alt="Logo">
                 <span>Perdanga VSP</span>
             </a>
             <div class="nav-links">
                 <a href="#screenshots">Screenshots</a>
-                <a href="#features">Features</a>
+                <a href="#features">Architecture</a>
                 <a href="#shortcuts">Shortcuts</a>
                 <a href="https://gitlab.com/perdanga/Perdanga-VSP" target="_blank" class="nav-cta">
                     View on GitLab
@@ -930,7 +937,7 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <polygon points="5 3 19 12 5 21 5 3"/>
                         </svg>
-                        Version 1.6
+                        Version 2.0 Native
                     </div>
                     
                     <h1 class="animate-on-scroll" style="transition-delay: 100ms;">
@@ -938,7 +945,7 @@
                     </h1>
                     
                     <p class="hero-subtitle animate-on-scroll" style="transition-delay: 200ms;">
-                        <strong>Perdanga VSP is an Electron media player combining native C++ libmpv performance with WebGL rendering.
+                        <strong>Perdanga VSP is a native media player that combines pure C++, Direct3D 11 zero-copy video rendering via libmpv, and a modern glassmorphic interface powered by Microsoft Edge WebView2.</strong>
                     </p>
                     
                     <div class="hero-actions animate-on-scroll" style="transition-delay: 300ms;">
@@ -946,7 +953,7 @@
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
                             </svg>
-                            Download for Windows
+                            Download for Windows (x64)
                         </a>
                         <a href="https://gitlab.com/perdanga/Perdanga-VSP" target="_blank" class="btn-secondary">
                             View Source
@@ -966,11 +973,11 @@
         <div class="container">
             <div class="section-header animate-on-scroll">
                 <span class="label">Gallery</span>
-                <h2>See it in action.</h2>
+                <h2>Clean & Minimal.</h2>
             </div>
             
             <div class="screenshots-grid">
-                <div class="screenshot-item large tall animate-on-scroll" style="transition-delay: 100ms;">
+                <div class="screenshot-item large animate-on-scroll" style="transition-delay: 100ms;">
                     <img src="screenshots/PlayerPlaylist.png" alt="Video player with playlist">
                     <div class="screenshot-caption">
                         <h3>Media Playlist</h3>
@@ -980,14 +987,14 @@
                 <div class="screenshot-item animate-on-scroll" style="transition-delay: 200ms;">
                     <img src="screenshots/VideoFrame.png" alt="Video playback">
                     <div class="screenshot-caption">
-                        <p>Video Frame</p>
+                        <p>Video Frame Preview</p>
                     </div>
                 </div>
                 
                 <div class="screenshot-item animate-on-scroll" style="transition-delay: 250ms;">
                     <img src="screenshots/Audio & Subs.png" alt="Audio mode with subtitles">
                     <div class="screenshot-caption">
-                        <p>Audio & Subs</p>
+                        <p>Audio & Subtitles Engine</p>
                     </div>
                 </div>
             </div>
@@ -999,9 +1006,9 @@
         <div class="container">
             <div class="features-layout">
                 <div class="features-intro">
-                    <h2 class="animate-on-scroll">Everything you need.</h2>
+                    <h2 class="animate-on-scroll">Native Power.</h2>
                     <p class="animate-on-scroll" style="transition-delay: 100ms;">
-                        Powerful features wrapped in a clean interface. No bloat, no compromise.
+                        Built from scratch in C++20 with Direct3D 11 hardware-accelerated video output. Zero Electron bloat.
                     </p>
                 </div>
                 
@@ -1013,35 +1020,35 @@
                                 <path d="M10 9l5 3-5 3V9z"/>
                             </svg>
                         </div>
-                        <h3>GPU-Accelerated Playback</h3>
-                        <p>Smooth 4K video rendering with hardware overlay support. Zero-copy decoding and VAAPI acceleration for stutter-free playback on large files.</p>
+                        <h3>Direct3D 11 Zero-Copy Engine</h3>
+                        <p>Hardware-accelerated Direct3D 11 Flip Model Swapchain driven by libmpv. Flawless 4K, HDR, and 120 FPS playback without GPU memory duplication or tearing.</p>
                         <div class="meta">
-                            <span class="meta-tag">4K Support</span>
-                            <span class="meta-tag">Hardware Decoding</span>
-                            <span class="meta-tag">50GB+ Files</span>
+                            <span class="meta-tag">Direct3D 11</span>
+                            <span class="meta-tag">Zero-Copy</span>
+                            <span class="meta-tag">VSync Sync</span>
+                            <span class="meta-tag">4K / HDR 120fps</span>
                         </div>
                     </div>
                     
                     <div class="bento-card animate-on-scroll" style="transition-delay: 150ms;">
                         <div class="bento-icon">
                             <svg viewBox="0 0 24 24">
-                                <path d="M4 6h16M4 12h16M4 18h10"/>
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
                             </svg>
                         </div>
-                        <h3>Subtitle Engine</h3>
-                        <p>Load VTT and SRT subtitles directly with real-time styling adjustments.</p>
+                        <h3>Smart Demuxer Cache</h3>
+                        <p>256 MB read-ahead memory buffer and 64 MB fast backward cache for instant keyframe scrubbing across slow drives and network shares.</p>
                     </div>
                     
                     <div class="bento-card animate-on-scroll" style="transition-delay: 200ms;">
                         <div class="bento-icon">
                             <svg viewBox="0 0 24 24">
-                                <path d="M9 18V5l12-2v13"/>
-                                <circle cx="6" cy="18" r="3"/>
-                                <circle cx="18" cy="16" r="3"/>
+                                <path d="M4 6h16M4 12h16M4 18h10"/>
                             </svg>
                         </div>
-                        <h3>Audio Mode</h3>
-                        <p>Music visualizer with waveform display and playlist support.</p>
+                        <h3>Timeline Video Preview</h3>
+                        <p>Real-time thumbnail hovering with frame-accurate counters, millisecond timestamps, and chapter markers.</p>
                     </div>
                     
                     <div class="bento-card large animate-on-scroll" style="transition-delay: 250ms;">
@@ -1051,19 +1058,19 @@
                                 <path d="M8 21h8M12 17v4"/>
                             </svg>
                         </div>
-                        <h3>Supported Formats</h3>
-                        <p>Extensive codec support for all your media needs.</p>
+                        <h3>Comprehensive Codec Support</h3>
+                        <p>Powered by FFmpeg decoders inside libmpv. Plays any container and codec out-of-the-box.</p>
                         <div class="formats-list">
-                            <span class="format-tag">MP4</span>
                             <span class="format-tag">MKV</span>
+                            <span class="format-tag">MP4</span>
                             <span class="format-tag">WEBM</span>
                             <span class="format-tag">AVI</span>
                             <span class="format-tag">MOV</span>
-                            <span class="format-tag">MP3</span>
-                            <span class="format-tag">WAV</span>
+                            <span class="format-tag">TS / M2TS</span>
                             <span class="format-tag">FLAC</span>
-                            <span class="format-tag">OGG</span>
-                            <span class="format-tag">M4A</span>
+                            <span class="format-tag">OPUS</span>
+                            <span class="format-tag">ASS / SSA</span>
+                            <span class="format-tag">SRT / VTT</span>
                         </div>
                     </div>
                 </div>
@@ -1076,89 +1083,77 @@
         <div class="container">
             <div class="shortcuts-inner">
                 <div class="shortcuts-intro">
-                    <h2 class="animate-on-scroll">Keyboard shortcuts.</h2>
+                    <h2 class="animate-on-scroll">Keyboard Shortcuts.</h2>
                     <p class="animate-on-scroll" style="transition-delay: 100ms;">
-                        Control your playback without touching the mouse.
+                        Lightning-fast keyboard control for every playback feature.
                     </p>
                 </div>
                 
                 <div class="shortcuts-grid">
                     <div class="shortcut-item animate-on-scroll" style="transition-delay: 50ms;">
-                        <div class="shortcut-keys">
-                            <span class="key">Space</span>
-                        </div>
+                        <div class="shortcut-keys"><span class="key">Space</span></div>
                         <span class="shortcut-label">Play / Pause</span>
                     </div>
                     
                     <div class="shortcut-item animate-on-scroll" style="transition-delay: 100ms;">
-                        <div class="shortcut-keys">
-                            <span class="key">&#8592;</span>
-                            <span class="key">&#8594;</span>
-                        </div>
-                        <span class="shortcut-label">Seek -/+ 5s</span>
+                        <div class="shortcut-keys"><span class="key">Double Click</span></div>
+                        <span class="shortcut-label">Toggle Fullscreen</span>
                     </div>
                     
                     <div class="shortcut-item animate-on-scroll" style="transition-delay: 150ms;">
                         <div class="shortcut-keys">
-                            <span class="key">Shift</span>
                             <span class="key">&#8592;</span>
                             <span class="key">&#8594;</span>
                         </div>
-                        <span class="shortcut-label">Prev / Next Chapter</span>
+                        <span class="shortcut-label">Seek -/+ 5s (Smooth Seek)</span>
                     </div>
                     
                     <div class="shortcut-item animate-on-scroll" style="transition-delay: 200ms;">
                         <div class="shortcut-keys">
-                            <span class="key">PgUp</span>
-                            <span class="key">PgDn</span>
+                            <span class="key">Shift</span>
+                            <span class="key">&#8592;</span>
+                            <span class="key">&#8594;</span>
                         </div>
-                        <span class="shortcut-label">Prev / Next File</span>
+                        <span class="shortcut-label">Previous / Next Chapter</span>
                     </div>
                     
                     <div class="shortcut-item animate-on-scroll" style="transition-delay: 250ms;">
                         <div class="shortcut-keys">
-                            <span class="key">L</span>
+                            <span class="key">PgUp</span>
+                            <span class="key">PgDn</span>
                         </div>
-                        <span class="shortcut-label">Toggle Playlist</span>
+                        <span class="shortcut-label">Previous / Next File</span>
                     </div>
                     
                     <div class="shortcut-item animate-on-scroll" style="transition-delay: 300ms;">
-                        <div class="shortcut-keys">
-                            <span class="key">C</span>
-                        </div>
-                        <span class="shortcut-label">Toggle Chapters</span>
+                        <div class="shortcut-keys"><span class="key">L</span></div>
+                        <span class="shortcut-label">Toggle Playlist Menu</span>
                     </div>
                     
                     <div class="shortcut-item animate-on-scroll" style="transition-delay: 350ms;">
-                        <div class="shortcut-keys">
-                            <span class="key">S</span>
-                        </div>
-                        <span class="shortcut-label">Take Screenshot</span>
+                        <div class="shortcut-keys"><span class="key">C</span></div>
+                        <span class="shortcut-label">Toggle Chapters Menu</span>
                     </div>
                     
                     <div class="shortcut-item animate-on-scroll" style="transition-delay: 400ms;">
-                        <div class="shortcut-keys">
-                            <span class="key">G</span>
-                            <span class="key">H</span>
-                        </div>
-                        <span class="shortcut-label">Subtitle Sync -/+ 0.1s</span>
+                        <div class="shortcut-keys"><span class="key">S</span></div>
+                        <span class="shortcut-label">Take Screenshot</span>
                     </div>
                     
                     <div class="shortcut-item animate-on-scroll" style="transition-delay: 450ms;">
                         <div class="shortcut-keys">
-                            <span class="key">[</span>
-                            <span class="key">]</span>
+                            <span class="key">&lt;</span>
+                            <span class="key">&gt;</span>
                         </div>
-                        <span class="shortcut-label">Prev / Next Chapter</span>
+                        <span class="shortcut-label">Speed -/+ 0.05x</span>
                     </div>
                     
                     <div class="shortcut-item animate-on-scroll" style="transition-delay: 500ms;">
                         <div class="shortcut-keys">
-                            <span class="key">Shift</span>
-                            <span class="key">,</span>
-                            <span class="key">.</span>
+                            <span class="key">G</span>
+                            <span class="key">H</span>
                         </div>
-                        <span class="shortcut-label">Playback Speed -/+ 0.25x</span>
+                        <span class="shortcut-label">Subtitle Delay -/+ 0.1s</span>
                     </div>
                     
                     <div class="shortcut-item animate-on-scroll" style="transition-delay: 550ms;">
@@ -1172,11 +1167,9 @@
                     
                     <div class="shortcut-item animate-on-scroll" style="transition-delay: 600ms;">
                         <div class="shortcut-keys">
-                            <span class="key">Shift</span>
-                            <span class="key">+</span>
-                            <span class="key">-</span>
+                            <span class="key">Right Click</span>
                         </div>
-                        <span class="shortcut-label">Subtitle Position</span>
+                        <span class="shortcut-label">Track Selection Menu</span>
                     </div>
                 </div>
             </div>
@@ -1188,47 +1181,31 @@
         <div class="container">
             <div class="stats-grid">
                 <div class="animate-on-scroll" style="transition-delay: 50ms;">
-                    <div class="stat-value"><span>4K</span></div>
-                    <div class="stat-label">Resolution Support</div>
+                    <div class="stat-value"><span>&lt;200</span>ms</div>
+                    <div class="stat-label">Instant Cold Startup</div>
                 </div>
                 <div class="animate-on-scroll" style="transition-delay: 100ms;">
-                    <div class="stat-value"><span>50+</span></div>
-                    <div class="stat-label">GB File Streaming</div>
+                    <div class="stat-value"><span>~40</span>MB</div>
+                    <div class="stat-label">Idle RAM Footprint</div>
                 </div>
                 <div class="animate-on-scroll" style="transition-delay: 150ms;">
-                    <div class="stat-value"><span>10+</span></div>
-                    <div class="stat-label">Format Support</div>
+                    <div class="stat-value"><span>4K</span> 120fps</div>
+                    <div class="stat-label">Direct3D 11 Zero-Copy</div>
                 </div>
                 <div class="animate-on-scroll" style="transition-delay: 200ms;">
-                    <div class="stat-value"><span>0.1s</span></div>
-                    <div class="stat-label">Audio Sync Precision</div>
+                    <div class="stat-value"><span>0</span>%</div>
+                    <div class="stat-label">CPU Usage on Pause</div>
                 </div>
             </div>
         </div>
     </section>
     
-  <!-- CTA Section -->
-    <section class="cta" id="download">
-        <div class="container">
-            <div class="cta-box animate-on-scroll">
-                <h2>Ready to try it?</h2>
-                <p>Download Perdanga VSP for Windows.</p>
-                <a href="https://www.dropbox.com/scl/fi/3fd45eybceamwmdakv4fx/Perdanga-VSP-Setup-1.6.0.exe?rlkey=7wh3ld7t6cjk50xr7qmpdgr0r&st=ome41e4z&dl=1" style="color: var(--accent); text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 8px;">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
-                    </svg>
-                    <span>Download Perdanga-VSP.exe</span>
-                </a>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Security Section -->
+    <!-- Architecture & Performance Section -->
     <section class="security" id="security">
         <div class="container">
             <div class="section-header animate-on-scroll">
-                <span class="label">Safety</span>
-                <h2>Security.</h2>
+                <span class="label">Architecture</span>
+                <h2>Native Reliability.</h2>
             </div>
             
             <div class="security-grid">
@@ -1239,20 +1216,20 @@
                         </svg>
                     </div>
                     <div>
-                        <h3>Protected Media Server</h3>
-                        <p>The media server is protected by a secure session token to block unauthorized access.</p>
+                        <h3>Zero Network Overhead</h3>
+                        <p>No local HTTP servers or open sockets. Inter-process communication runs strictly through direct in-memory Win32 messaging.</p>
                     </div>
                 </div>
                 
                 <div class="security-item animate-on-scroll" style="transition-delay: 150ms;">
                     <div class="security-icon">
                         <svg viewBox="0 0 24 24">
-                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
                         </svg>
                     </div>
                     <div>
-                        <h3>Metadata Sanitization</h3>
-                        <p>Metadata sanitization to prevent XSS attacks.</p>
+                        <h3>Hardware Shader Caching</h3>
+                        <p>Compiled HLSL shaders are persisted in user local storage to eliminate first-frame compilation stutter during subtitle rendering.</p>
                     </div>
                 </div>
                 
@@ -1264,10 +1241,26 @@
                         </svg>
                     </div>
                     <div>
-                        <h3>Strict Sandboxing</h3>
-                        <p>Strict sandboxing with no external navigation or window creation.</p>
+                        <h3>Isolated User Profile</h3>
+                        <p>WebView2 state is securely stored inside AppData, enabling full operation in restricted environments without administrator rights.</p>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta" id="download">
+        <div class="container">
+            <div class="cta-box animate-on-scroll">
+                <h2>Ready for true native speed?</h2>
+                <p>Download Perdanga VSP Native Edition for Windows 10 & 11.</p>
+                <a href="https://www.dropbox.com/scl/fi/3fd45eybceamwmdakv4fx/Perdanga-VSP-Setup-1.6.0.exe?rlkey=7wh3ld7t6cjk50xr7qmpdgr0r&st=ome41e4z&dl=1" class="btn-primary" style="margin-top: 10px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                    <span>Download PerdangaVSP_Setup.exe</span>
+                </a>
             </div>
         </div>
     </section>
@@ -1278,17 +1271,15 @@
             <div class="footer-inner">
                 <div class="footer-left">
                     <div class="footer-logo">
-                        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="4" y="6" width="24" height="20" rx="2" stroke="currentColor" stroke-width="1.5"/>
-                            <polygon points="13,10 13,22 23,16" fill="currentColor"/>
-                        </svg>
+                        <img src="ico/GreenOrange.ico" alt="Logo">
                         Perdanga VSP
                     </div>
-                    <span class="footer-copy">A product by Perdanga Software</span>
+                    <span class="footer-copy">Built natively with C++20, Direct3D 11 & libmpv</span>
                 </div>
                 <div class="footer-links">
                     <a href="https://gitlab.com/perdanga/Perdanga-VSP" target="_blank">GitLab</a>
                     <a href="https://www.youtube.com/@thegreatperdanga" target="_blank">YouTube</a>
+                    <a href="https://boosty.to/divizion/donate" target="_blank">Support on Boosty</a>
                 </div>
             </div>
         </div>
