@@ -11,9 +11,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="icon" href="ico/GreenOrange.ico" type="image/x-icon">
     
+    <!-- Three.js для 3D геометрии -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
     <style>
         :root {
-            /* Чистая фирменная палитра Green Orange */
+            /* Фирменная палитра Green Orange */
             --bg: #0C1314;
             --bg-warm: #101819;
             --surface: #141F20;
@@ -52,7 +55,7 @@
             font-family: var(--font-sans);
             background: var(--bg);
             color: var(--text-primary);
-            line-height: 1.65;
+            line-height: 1.6;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
             overflow-x: hidden;
@@ -64,12 +67,12 @@
         }
         
         .container {
-            max-width: 1400px;
+            max-width: 1440px;
             margin: 0 auto;
-            padding: 0 32px;
+            padding: 0 28px;
         }
         
-        /* Мягкий рассеянный эмбиент-фон */
+        /* Рассеянный эмбиент-фон */
         .ambient-bg {
             position: fixed;
             inset: 0;
@@ -123,9 +126,9 @@
             align-items: center;
             justify-content: space-between;
             height: 70px;
-            max-width: 1400px;
+            max-width: 1440px;
             margin: 0 auto;
-            padding: 0 32px;
+            padding: 0 28px;
         }
         
         .nav-logo {
@@ -139,7 +142,7 @@
         .nav-logo img {
             width: 32px;
             height: 32px;
-            border-radius: 6px;
+            border-radius: 7px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
         }
         
@@ -201,41 +204,56 @@
             box-shadow: 0 6px 20px var(--accent-glow);
         }
         
-        /* Hero Section */
+        /* ------------------------------------------------------------- */
+        /* ТРЕХКОЛОНОЧНЫЙ HERO: ВСЕ 3 ЭЛЕМЕНТА НА ОДНОМ УРОВНЕ           */
+        /* ------------------------------------------------------------- */
         .hero {
-            padding: 160px 0 110px;
+            padding: 135px 0 75px;
             position: relative;
         }
         
-        .hero-grid {
+        .hero-trio-grid {
             display: grid;
-            grid-template-columns: 1.15fr 1fr;
-            gap: 64px;
+            grid-template-columns: 1.12fr 1fr 0.88fr;
+            gap: 28px;
             align-items: center;
         }
         
-        .hero-content {
-            order: 2;
-        }
-        
-        .hero-visual {
-            order: 1;
+        .hero-col-window {
             position: relative;
+        }
+
+        .hero-screenshot {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.85);
+            transition: transform 0.3s var(--ease-spring);
+        }
+
+        .hero-screenshot:hover {
+            transform: translateY(-3px);
+        }
+
+        .hero-col-content {
+            padding: 0 4px;
         }
         
         .hero-badge {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 6px 14px;
+            padding: 5px 12px;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 9999px;
             font-family: var(--font-mono);
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 600;
             color: var(--accent-sage);
-            margin-bottom: 24px;
+            margin-bottom: 18px;
             letter-spacing: 0.03em;
         }
 
@@ -249,11 +267,11 @@
         
         .hero h1 {
             font-family: var(--font-display);
-            font-size: clamp(44px, 5.5vw, 68px);
+            font-size: clamp(38px, 4.2vw, 56px);
             font-weight: 700;
             letter-spacing: -0.04em;
             line-height: 1.05;
-            margin-bottom: 22px;
+            margin-bottom: 18px;
         }
         
         .hero h1 em {
@@ -262,47 +280,42 @@
         }
         
         .hero-subtitle {
-            font-size: 16.5px;
+            font-size: 15px;
             color: var(--text-secondary);
-            max-width: 520px;
-            margin: 0 0 36px;
-            line-height: 1.7;
+            margin: 0 0 26px;
+            line-height: 1.6;
         }
 
-        .hero-subtitle strong {
-            color: var(--text-primary);
-            font-weight: 500;
-        }
-        
         .hero-actions {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 12px;
             flex-wrap: wrap;
         }
         
         .btn-primary {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            padding: 14px 28px;
+            gap: 8px;
+            padding: 12px 22px;
             background: var(--accent);
             color: #FFFFFF;
             border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 12px;
+            border-radius: 11px;
             font-family: var(--font-sans);
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 600;
             text-decoration: none;
             cursor: pointer;
             transition: all 0.25s var(--ease-spring);
-            box-shadow: 0 10px 28px -8px var(--accent-glow);
+            box-shadow: 0 10px 24px -8px var(--accent-glow);
+            white-space: nowrap;
         }
         
         .btn-primary:hover {
             background: var(--accent-hover);
             transform: translateY(-2px);
-            box-shadow: 0 16px 36px -10px var(--accent-glow);
+            box-shadow: 0 14px 30px -8px var(--accent-glow);
         }
         
         .btn-primary:active {
@@ -313,17 +326,18 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 14px 24px;
+            padding: 12px 20px;
             background: transparent;
             color: var(--text-primary);
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: 11px;
             font-family: var(--font-sans);
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 500;
             text-decoration: none;
             cursor: pointer;
             transition: all 0.25s var(--ease-spring);
+            white-space: nowrap;
         }
         
         .btn-secondary:hover {
@@ -331,109 +345,211 @@
             border-color: var(--accent-sage);
             color: var(--accent-sage);
         }
-        
-        .hero-screenshot {
-            width: 100%;
-            height: auto;
-            display: block;
-            border-radius: 16px;
+
+        .hero-col-emblem {
+            position: relative;
+        }
+
+        .ascii-card-clean {
+            position: relative;
+            background: radial-gradient(circle at 50% 50%, #152425 0%, #0c1415 100%);
             border: 1px solid var(--border);
-            box-shadow: 0 32px 70px -20px rgba(0, 0, 0, 0.7);
-            transition: transform 0.4s var(--ease-spring);
+            border-radius: 18px;
+            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.3s ease;
         }
-        
-        .hero-screenshot:hover {
-            transform: translateY(-4px);
+
+        .ascii-card-clean:hover {
+            border-color: rgba(163, 184, 165, 0.3);
         }
-        
-        /* Скриншоты */
+
+        .ascii-viewport-stage {
+            position: relative;
+            width: 100%;
+            height: 340px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            touch-action: none;
+            cursor: grab;
+        }
+
+        .ascii-viewport-stage:active {
+            cursor: grabbing;
+        }
+
+        #asciiCanvas {
+            display: block;
+            image-rendering: pixelated;
+        }
+
+        /* ------------------------------------------------------------- */
+        /* ОБНОВЛЕННАЯ СЕКЦИЯ СКРИНШОТОВ (USER EXPERIENCE)               */
+        /* ------------------------------------------------------------- */
         .screenshots {
-            padding: 40px 0 120px;
+            padding: 80px 0 120px;
+            position: relative;
         }
         
         .section-header {
-            margin-bottom: 56px;
+            margin-bottom: 48px;
         }
         
         .section-header .label {
             display: inline-block;
             font-family: var(--font-mono);
-            font-size: 11px;
+            font-size: 11.5px;
             font-weight: 600;
             color: var(--accent);
             text-transform: uppercase;
-            letter-spacing: 0.12em;
-            margin-bottom: 14px;
+            letter-spacing: 0.14em;
+            margin-bottom: 12px;
         }
         
         .section-header h2 {
             font-family: var(--font-display);
-            font-size: clamp(34px, 4.5vw, 48px);
+            font-size: clamp(34px, 4.2vw, 50px);
             font-weight: 700;
             letter-spacing: -0.03em;
             line-height: 1.1;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            max-width: 600px;
         }
         
         .screenshots-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 24px;
+            gap: 28px;
         }
         
         .screenshot-item {
             position: relative;
             overflow: hidden;
-            border-radius: 16px;
+            border-radius: 20px;
             border: 1px solid var(--border);
-            background: var(--bg-warm);
+            background: linear-gradient(180deg, #141F20 0%, #0F1718 100%);
+            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.7);
             transition: all 0.35s var(--ease-spring);
+            display: flex;
+            flex-direction: column;
         }
         
         .screenshot-item:hover {
             transform: translateY(-4px);
-            box-shadow: 0 24px 45px -18px rgba(0, 0, 0, 0.6);
-            border-color: var(--accent-sage);
+            box-shadow: 0 28px 60px -15px rgba(0, 0, 0, 0.85);
+            border-color: rgba(163, 184, 165, 0.35);
         }
-        
-        .screenshot-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.5s var(--ease-spring);
-        }
-        
-        .screenshot-item:hover img {
-            transform: scale(1.02);
-        }
-        
+
         .screenshot-item.large {
             grid-column: span 2;
         }
-        
-        .screenshot-caption {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 20px 24px;
-            background: linear-gradient(to top, rgba(12, 19, 20, 0.92) 0%, rgba(12, 19, 20, 0.5) 60%, transparent 100%);
+
+        /* Верхняя панель карточки (Header) */
+        .screenshot-card-header {
+            padding: 24px 28px 18px;
             display: flex;
+            align-items: flex-start;
             justify-content: space-between;
-            align-items: baseline;
+            gap: 20px;
+            border-bottom: 1px solid var(--border-dark);
+            background: rgba(16, 24, 25, 0.4);
         }
-        
-        .screenshot-caption h3 {
-            font-family: var(--font-display);
-            font-size: 16.5px;
+
+        .screenshot-card-header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .screenshot-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 11px;
             font-weight: 600;
+            color: var(--accent-sage);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .screenshot-card-header h3 {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
             color: var(--text-primary);
         }
-        
-        .screenshot-caption p {
+
+        .screenshot-card-header p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .screenshot-hotkey-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: rgba(12, 19, 20, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 8px;
             font-family: var(--font-mono);
-            font-size: 12px;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .screenshot-hotkey-badge kbd {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 1px 6px;
+            font-size: 11px;
+            font-weight: 600;
             color: var(--accent-sage);
+        }
+
+        /* Контейнер изображения с эффектом витрины */
+        .screenshot-img-stage {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            background: #080D0E;
+            padding: 14px 18px 0;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .screenshot-item.large .screenshot-img-stage {
+            padding: 16px 24px 0;
+        }
+
+        .screenshot-img-stage img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 12px 12px 0 0;
+            border: 1px solid rgba(163, 184, 165, 0.12);
+            border-bottom: none;
+            box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.5);
+            transition: transform 0.45s var(--ease-spring);
+        }
+
+        .screenshot-item:hover .screenshot-img-stage img {
+            transform: scale(1.012) translateY(-2px);
         }
         
         /* Bento Architecture */
@@ -688,59 +804,6 @@
             color: var(--text-secondary);
         }
         
-        /* Архитектура */
-        .architecture {
-            padding: 100px 0;
-            border-top: 1px solid var(--border);
-        }
-        
-        .architecture-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-        }
-        
-        .arch-card {
-            padding: 32px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .arch-card-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
-            background: var(--bg);
-            border: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .arch-card-icon svg {
-            width: 22px;
-            height: 22px;
-            stroke: var(--accent);
-            stroke-width: 1.5;
-            fill: none;
-        }
-        
-        .arch-card h3 {
-            font-family: var(--font-display);
-            font-size: 17px;
-            font-weight: 600;
-        }
-        
-        .arch-card p {
-            font-size: 14px;
-            color: var(--text-secondary);
-            line-height: 1.6;
-        }
-        
         /* CTA Section */
         .cta {
             padding: 100px 0 140px;
@@ -857,61 +920,63 @@
             transform: translateY(0);
         }
         
-        /* Responsive */
-        @media (max-width: 1024px) {
-            .hero-grid {
-                grid-template-columns: 1fr;
-                gap: 56px;
+        /* Responsive Breakpoints */
+        @media (max-width: 1200px) {
+            .hero-trio-grid {
+                grid-template-columns: 1fr 1fr;
             }
-            .hero-content {
+            .hero-col-emblem {
+                grid-column: span 2;
+                max-width: 480px;
+                margin: 0 auto;
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 860px) {
+            .hero-trio-grid {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+            .hero-col-window {
+                order: 1;
+            }
+            .hero-col-content {
+                order: 2;
                 text-align: center;
             }
-            .hero-subtitle {
-                margin: 0 auto 36px;
+            .hero-col-emblem {
+                order: 3;
+                grid-column: span 1;
             }
             .hero-actions {
                 justify-content: center;
             }
-            .features-layout,
-            .shortcuts-container {
-                grid-template-columns: 1fr;
-                gap: 48px;
-            }
-            .features-intro {
-                position: static;
-            }
-        }
-        
-        @media (max-width: 768px) {
             .nav-links {
                 display: none;
             }
-            .container {
-                padding: 0 20px;
-            }
-            .hero {
-                padding: 130px 0 70px;
-            }
-            .screenshots-grid,
-            .bento-grid,
-            .shortcuts-matrix,
-            .architecture-grid {
+            .screenshots-grid {
                 grid-template-columns: 1fr;
+                gap: 20px;
             }
-            .screenshot-item.large,
-            .bento-card.large {
+            .screenshot-item.large {
                 grid-column: span 1;
             }
-            .cta-card {
-                padding: 48px 24px;
+            .screenshot-card-header {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .bento-grid,
+            .shortcuts-matrix {
+                grid-template-columns: 1fr;
+            }
+            .bento-card.large {
+                grid-column: span 1;
             }
             .footer-inner {
                 flex-direction: column;
                 gap: 20px;
                 text-align: center;
-            }
-            .footer-left {
-                flex-direction: column;
             }
         }
     </style>
@@ -945,27 +1010,33 @@
         </div>
     </nav>
     
-    <!-- Hero Section -->
+    <!-- Hero Section (3 ЭЛЕМЕНТА НА ОДНОМ УРОВНЕ) -->
     <section class="hero">
         <div class="container">
-            <div class="hero-grid">
-                <div class="hero-content">
-                    <div class="hero-badge reveal-node">
+            <div class="hero-trio-grid">
+                <!-- 1. СЛЕВА: Окно программы Perdanga VSP Main Window -->
+                <div class="hero-col-window reveal-node" style="transition-delay: 80ms;">
+                    <img src="screenshots/MainMenu.png" alt="Perdanga VSP Main Window" class="hero-screenshot">
+                </div>
+
+                <!-- 2. ПО ЦЕНТРУ: Текстовый блок описания -->
+                <div class="hero-col-content reveal-node" style="transition-delay: 140ms;">
+                    <div class="hero-badge">
                         <span class="pulse-dot"></span>
                         Native C++20 & Direct3D 11
                     </div>
                     
-                    <h1 class="reveal-node" style="transition-delay: 80ms;">
+                    <h1>
                         Perdanga<br><em>VSP</em>
                     </h1>
                     
-                    <p class="hero-subtitle reveal-node" style="transition-delay: 160ms;">
-                        <strong></strong> Is a native C++ media player with libmpv D3D11 rendering and a glassmorphic UI.
+                    <p class="hero-subtitle">
+                        Is a native C++ media player with libmpv D3D11 rendering and a glassmorphic UI.
                     </p>
                     
-                    <div class="hero-actions reveal-node" style="transition-delay: 240ms;">
+                    <div class="hero-actions">
                         <a href="#download" class="btn-primary">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
                             </svg>
                             Download Installer (x64)
@@ -975,51 +1046,86 @@
                         </a>
                     </div>
                 </div>
-                
-                <div class="hero-visual reveal-node" style="transition-delay: 120ms;">
-                    <img src="screenshots/MainMenu.png" alt="Perdanga VSP Main Window" class="hero-screenshot">
+
+                <!-- 3. СПРАВА: Интерактивный 3D ASCII блок -->
+                <div class="hero-col-emblem reveal-node" style="transition-delay: 200ms;">
+                    <div class="ascii-card-clean">
+                        <div class="ascii-viewport-stage" id="emblemViewport">
+                            <canvas id="asciiCanvas"></canvas>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Галерея -->
+    <!-- ============================================================= -->
+    <!-- ОБНОВЛЕННАЯ СЕКЦИЯ: ИНТЕРФЕЙС С ПРЕМИАЛЬНЫМ BENTO-КАРКАСОМ    -->
+    <!-- ============================================================= -->
     <section class="screenshots" id="screenshots">
         <div class="container">
             <div class="section-header reveal-node">
                 <span class="label">User Experience</span>
                 <h2>Crafted with restraint.</h2>
+                <p>Distraction-free glassmorphic chrome that dissolves into your content. Every seek, switch, and queue action responds with instant hardware timing.</p>
             </div>
             
             <div class="screenshots-grid">
+                <!-- Карточка 1 (Широкая): Плейлист и главы -->
                 <div class="screenshot-item large reveal-node" style="transition-delay: 80ms;">
-                    <img src="screenshots/PlayerPlaylist.png" alt="Playlist & Navigation">
-                    <div class="screenshot-caption">
-                        <h3>Media Playlist & Chapter Navigation</h3>
-                        <p>Natural file order & smart queue</p>
+                    <div class="screenshot-card-header">
+                        <div class="screenshot-card-header-left">
+                            <span class="screenshot-tag">Playlist Engine</span>
+                            <h3>Media Playlist & Chapter Navigation</h3>
+                            <p>Natural numerical file ordering, smart automatic queueing, and frame-accurate chapter bookmarks.</p>
+                        </div>
+                        <div class="screenshot-hotkey-badge">
+                            <kbd>L</kbd> Playlist &nbsp;&bull;&nbsp; <kbd>C</kbd> Chapters
+                        </div>
+                    </div>
+                    <div class="screenshot-img-stage">
+                        <img src="screenshots/PlayerPlaylist.png" alt="Playlist & Navigation">
                     </div>
                 </div>
                 
+                <!-- Карточка 2 (Слева): Предпросмотр кадров на таймлайне -->
                 <div class="screenshot-item reveal-node" style="transition-delay: 140ms;">
-                    <img src="screenshots/VideoFrame.png" alt="Timeline Frame Scrubbing">
-                    <div class="screenshot-caption">
-                        <h3>Timeline Video Preview</h3>
-                        <p>Frame-accurate hover</p>
+                    <div class="screenshot-card-header">
+                        <div class="screenshot-card-header-left">
+                            <span class="screenshot-tag">Timeline Scrubbing</span>
+                            <h3>Frame-Accurate Video Preview</h3>
+                            <p>Hover over the seek bar to preview exact keyframes with zero playback buffering.</p>
+                        </div>
+                        <div class="screenshot-hotkey-badge">
+                            Hover Seekbar
+                        </div>
+                    </div>
+                    <div class="screenshot-img-stage">
+                        <img src="screenshots/VideoFrame.png" alt="Timeline Frame Scrubbing">
                     </div>
                 </div>
                 
+                <!-- Карточка 3 (Справа): Аудиодорожки и субтитры -->
                 <div class="screenshot-item reveal-node" style="transition-delay: 200ms;">
-                    <img src="screenshots/Audio___Subs.png" alt="Audio Tracks and Subtitles">
-                    <div class="screenshot-caption">
-                        <h3>Audio & Subtitle</h3>
-                        <p>Multiplexing</p>
+                    <div class="screenshot-card-header">
+                        <div class="screenshot-card-header-left">
+                            <span class="screenshot-tag">Stream Multiplex</span>
+                            <h3>Audio & Subtitle Track Matrix</h3>
+                            <p>Instant multi-channel stream switching, external file loading, and styled ASS/SSA rendering.</p>
+                        </div>
+                        <div class="screenshot-hotkey-badge">
+                            <kbd>Right Click</kbd> Menu
+                        </div>
+                    </div>
+                    <div class="screenshot-img-stage">
+                        <img src="screenshots/Audio___Subs.png" alt="Audio Tracks and Subtitles">
                     </div>
                 </div>
             </div>
         </div>
     </section>
     
-    <!-- Архитектурный Бенто-Грид -->
+    <!-- Bento Architecture -->
     <section class="features" id="architecture">
         <div class="container">
             <div class="features-layout">
@@ -1245,7 +1351,7 @@
         </div>
     </footer>
     
-    <!-- Скрипт анимации скролла -->
+    <!-- Скрипт плавного появления блоков -->
     <script>
         const observerOptions = {
             threshold: 0.12,
@@ -1265,7 +1371,6 @@
             observer.observe(el);
         });
         
-        // Плавная прокрутка якорных ссылок
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
                 const targetId = this.getAttribute('href');
@@ -1277,6 +1382,371 @@
                 }
             });
         });
+    </script>
+
+    <!-- ============================================================= -->
+    <!-- 3D ASCII ENGINE: ХУДОЖЕСТВЕННЫЙ БАРЕЛЬЕФ С ВЫРАЗИТЕЛЬНЫМ ЛИЦОМ-->
+    <!-- ============================================================= -->
+    <script>
+    (function () {
+        if (typeof THREE === 'undefined') return;
+
+        const viewport = document.getElementById('emblemViewport');
+        const canvas = document.getElementById('asciiCanvas');
+        if (!viewport || !canvas) return;
+
+        const ctx = canvas.getContext('2d');
+
+        // 3D Сцена
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+        camera.position.set(0, 0, 5.8);
+
+        // Буферный offscreen WebGL renderer
+        const offCols = 68;
+        const offRows = 42;
+        const offRenderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true });
+        offRenderer.setSize(offCols, offRows);
+        offRenderer.setClearColor(0x000000, 0);
+
+        const gl = offRenderer.getContext();
+        const pixelData = new Uint8Array(offCols * offRows * 4);
+
+        // Мягкое студийное освещение
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.92);
+        scene.add(ambientLight);
+
+        const dirLight = new THREE.DirectionalLight(0xffffff, 1.15);
+        dirLight.position.set(1.5, 2.0, 4.5);
+        scene.add(dirLight);
+
+        // -------------------------------------------------------------
+        // 3D МОДЕЛЬ: ТОЧНО ВЫВЕРЕННЫЕ ЧЕРТЫ ЛИЦА ПО ОРИГИНАЛУ
+        // -------------------------------------------------------------
+        const sunRoot = new THREE.Group();
+
+        // 1. Центральный терракотовый диск со скругленной фаской
+        const faceShape = new THREE.Shape();
+        faceShape.absarc(0, 0, 1.34, 0, Math.PI * 2, false);
+        const faceGeo = new THREE.ExtrudeGeometry(faceShape, {
+            depth: 0.08,
+            bevelEnabled: true,
+            bevelThickness: 0.04,
+            bevelSize: 0.04,
+            bevelSegments: 3
+        });
+        const faceMat = new THREE.MeshStandardMaterial({
+            color: 0xD76038, // Чистая теплая терракота
+            roughness: 0.55,
+            metalness: 0.04
+        });
+        const faceMesh = new THREE.Mesh(faceGeo, faceMat);
+        faceMesh.position.z = -0.04;
+        sunRoot.add(faceMesh);
+
+        // 2. Двойной шалфейный обод
+        const sageMat = new THREE.MeshStandardMaterial({
+            color: 0x94AA90, // Шалфейный
+            roughness: 0.45,
+            metalness: 0.15
+        });
+
+        const rimGeo = new THREE.TorusGeometry(1.40, 0.09, 16, 48);
+        const rimMesh = new THREE.Mesh(rimGeo, sageMat);
+        rimMesh.position.z = 0.02;
+        sunRoot.add(rimMesh);
+
+        // 3. 16 компактных закрученных лучей
+        const rayShape = new THREE.Shape();
+        rayShape.moveTo(-0.18, 0);
+        rayShape.bezierCurveTo(-0.08, 0.22, 0.12, 0.38, 0.23, 0.60);
+        rayShape.bezierCurveTo(0.27, 0.72, 0.16, 0.84, 0.06, 0.88);
+        rayShape.bezierCurveTo(0.08, 0.70, 0.04, 0.54, -0.04, 0.38);
+        rayShape.bezierCurveTo(-0.12, 0.22, -0.16, 0.10, -0.18, 0);
+
+        const rayGeo = new THREE.ExtrudeGeometry(rayShape, {
+            steps: 2,
+            depth: 0.10,
+            bevelEnabled: true,
+            bevelThickness: 0.035,
+            bevelSize: 0.025,
+            bevelSegments: 2
+        });
+        rayGeo.center();
+
+        const rayCount = 16;
+        const radius = 1.62;
+        for (let i = 0; i < rayCount; i++) {
+            const angle = (i * Math.PI * 2) / rayCount;
+            const rayMesh = new THREE.Mesh(rayGeo, sageMat);
+            rayMesh.position.x = Math.cos(angle) * radius;
+            rayMesh.position.y = Math.sin(angle) * radius;
+            rayMesh.position.z = -0.02;
+            rayMesh.rotation.z = angle - Math.PI / 2;
+            const s = (i % 2 === 0) ? 1.02 : 0.96;
+            rayMesh.scale.set(s, s, s);
+            sunRoot.add(rayMesh);
+        }
+
+        // 4. Скульптурный материал для черт лица (темная патинированная бронза)
+        const bronzeMat = new THREE.MeshStandardMaterial({
+            color: 0x421A0E,
+            roughness: 0.35,
+            metalness: 0.30
+        });
+
+        // НОС: стройный высокий клин с треугольным левым крылом ноздри
+        const noseShape = new THREE.Shape();
+        noseShape.moveTo(-0.01, 0.40);   // тонкий верх переносицы
+        noseShape.lineTo(0.04, -0.15);    // правый край основания
+        noseShape.lineTo(-0.14, -0.16);   // основание ноздри
+        noseShape.lineTo(-0.18, -0.12);   // аккуратное левое крыло ноздри
+        noseShape.lineTo(-0.10, -0.06);   // выемка ноздри
+        noseShape.lineTo(-0.03, 0.08);    // левый край спинки
+        noseShape.closePath();
+
+        const noseGeo = new THREE.ExtrudeGeometry(noseShape, {
+            depth: 0.12,
+            bevelEnabled: true,
+            bevelThickness: 0.03,
+            bevelSize: 0.02,
+            bevelSegments: 3
+        });
+        const noseMesh = new THREE.Mesh(noseGeo, bronzeMat);
+        noseMesh.position.set(-0.01, 0.02, 0.06);
+        sunRoot.add(noseMesh);
+
+        // ГЛАЗ: наклонная миндалевидная прорезь на широкой щеке
+        const eyeShape = new THREE.Shape();
+        eyeShape.absellipse(0, 0, 0.20, 0.11, 0, Math.PI * 2, false, 0);
+        const eyeGeo = new THREE.ExtrudeGeometry(eyeShape, {
+            depth: 0.10,
+            bevelEnabled: true,
+            bevelThickness: 0.02,
+            bevelSize: 0.015,
+            bevelSegments: 2
+        });
+        const eyeMesh = new THREE.Mesh(eyeGeo, bronzeMat);
+        eyeMesh.position.set(0.38, 0.24, 0.06);
+        eyeMesh.rotation.z = -0.14;
+        sunRoot.add(eyeMesh);
+
+        // ВЫРАЗИТЕЛЬНАЯ СЛЕЗА: четкая объемная капля под глазом
+        const tearShape = new THREE.Shape();
+        tearShape.moveTo(0, 0.12);
+        tearShape.bezierCurveTo(0.06, 0.05, 0.09, -0.04, 0.07, -0.10);
+        tearShape.bezierCurveTo(0.05, -0.15, -0.05, -0.15, -0.07, -0.10);
+        tearShape.bezierCurveTo(-0.09, -0.04, -0.06, 0.05, 0, 0.12);
+
+        const tearGeo = new THREE.ExtrudeGeometry(tearShape, {
+            depth: 0.14,
+            bevelEnabled: true,
+            bevelThickness: 0.035,
+            bevelSize: 0.025,
+            bevelSegments: 3
+        });
+        const tearMat = new THREE.MeshStandardMaterial({
+            color: 0x36483A,
+            roughness: 0.2,
+            metalness: 0.5
+        });
+        const tearMesh = new THREE.Mesh(tearGeo, tearMat);
+        tearMesh.position.set(0.42, -0.06, 0.07);
+        sunRoot.add(tearMesh);
+
+        // ГУБЫ: «ЛУК КУПИДОНА» С ДВУМЯ ХОЛМИКАМИ И ВЫЕМКАМИ
+        const mouthShape = new THREE.Shape();
+        mouthShape.moveTo(-0.21, -0.36);
+        mouthShape.bezierCurveTo(-0.16, -0.29, -0.12, -0.27, -0.09, -0.27);
+        mouthShape.bezierCurveTo(-0.05, -0.27, -0.02, -0.30, 0, -0.31);
+        mouthShape.bezierCurveTo(0.02, -0.30, 0.05, -0.27, 0.09, -0.27);
+        mouthShape.bezierCurveTo(0.12, -0.27, 0.16, -0.29, 0.21, -0.36);
+        mouthShape.bezierCurveTo(0.16, -0.42, 0.12, -0.45, 0.08, -0.45);
+        mouthShape.bezierCurveTo(0.03, -0.45, 0.01, -0.42, 0, -0.42);
+        mouthShape.bezierCurveTo(-0.01, -0.42, -0.03, -0.45, -0.08, -0.45);
+        mouthShape.bezierCurveTo(-0.12, -0.45, -0.16, -0.42, -0.21, -0.36);
+
+        const mouthGeo = new THREE.ExtrudeGeometry(mouthShape, {
+            depth: 0.13,
+            bevelEnabled: true,
+            bevelThickness: 0.03,
+            bevelSize: 0.02,
+            bevelSegments: 3
+        });
+        const mouthMesh = new THREE.Mesh(mouthGeo, bronzeMat);
+        mouthMesh.position.set(-0.01, -0.02, 0.07);
+        sunRoot.add(mouthMesh);
+
+        scene.add(sunRoot);
+
+        sunRoot.rotation.set(0, 0, 0);
+
+        // Вращение
+        let isDragging = false;
+        let prevPointer = { x: 0, y: 0 };
+        let velocity = { x: 0, y: 0 };
+
+        const MAX_VELOCITY = 0.015;
+        const DAMPING = 0.90;
+
+        function clampSpeed(val, max) {
+            return Math.max(-max, Math.min(max, val));
+        }
+
+        function onPointerDown(e) {
+            isDragging = true;
+            const x = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+            const y = e.clientY || (e.touches && e.touches[0].clientY) || 0;
+            prevPointer = { x, y };
+            velocity = { x: 0, y: 0 };
+        }
+
+        function onPointerMove(e) {
+            if (!isDragging) return;
+            const x = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+            const y = e.clientY || (e.touches && e.touches[0].clientY) || 0;
+            const dx = x - prevPointer.x;
+            const dy = y - prevPointer.y;
+
+            const rotSpeed = 0.007;
+            sunRoot.rotation.y += dx * rotSpeed;
+            sunRoot.rotation.x += dy * rotSpeed;
+
+            velocity.x = clampSpeed(dy * 0.004, MAX_VELOCITY);
+            velocity.y = clampSpeed(dx * 0.004, MAX_VELOCITY);
+
+            prevPointer = { x, y };
+        }
+
+        function onPointerUp() {
+            isDragging = false;
+        }
+
+        viewport.addEventListener('mousedown', onPointerDown);
+        window.addEventListener('mousemove', onPointerMove);
+        window.addEventListener('mouseup', onPointerUp);
+
+        viewport.addEventListener('touchstart', onPointerDown, { passive: true });
+        window.addEventListener('touchmove', onPointerMove, { passive: true });
+        window.addEventListener('touchend', onPointerUp);
+
+        function resizeCanvas() {
+            const rect = viewport.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            canvas.style.width = rect.width + 'px';
+            canvas.style.height = rect.height + 'px';
+
+            const cellW = rect.width / offCols;
+            const cellH = rect.height / offRows;
+            camera.aspect = (offCols * cellW) / (offRows * cellH);
+            camera.updateProjectionMatrix();
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function renderFrame() {
+            requestAnimationFrame(renderFrame);
+
+            if (!isDragging) {
+                sunRoot.rotation.y += velocity.y;
+                sunRoot.rotation.x += velocity.x;
+
+                velocity.x *= DAMPING;
+                velocity.y *= DAMPING;
+
+                if (Math.abs(velocity.x) < 0.00003) velocity.x = 0;
+                if (Math.abs(velocity.y) < 0.00003) velocity.y = 0;
+            }
+
+            offRenderer.render(scene, camera);
+            gl.readPixels(0, 0, offCols, offRows, gl.RGBA, gl.UNSIGNED_BYTE, pixelData);
+
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const cellW = w / offCols;
+            const cellH = h / offRows;
+            const fontSize = Math.floor(cellH * 1.06);
+
+            ctx.font = `600 ${fontSize}px "JetBrains Mono", monospace`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            for (let r = 0; r < offRows; r++) {
+                const yIdx = (offRows - 1 - r);
+                const py = (r + 0.5) * cellH;
+                const normY = 1.0 - (r / offRows) * 2.0;
+
+                for (let c = 0; c < offCols; c++) {
+                    const idx = (yIdx * offCols + c) * 4;
+                    const red = pixelData[idx];
+                    const green = pixelData[idx + 1];
+                    const blue = pixelData[idx + 2];
+                    const alpha = pixelData[idx + 3];
+
+                    if (alpha < 18) continue;
+
+                    const curX = (c / offCols) * 2.0 - 1.0;
+                    const isTearZone = (curX > 0.20 && curX < 0.44 && normY > -0.32 && normY < 0.08);
+                    const isFeature = (red < 115 && green < 85 && blue < 65 && !isTearZone);
+
+                    const lum = (0.299 * red + 0.587 * green + 0.114 * blue) / 255;
+                    const px = (c + 0.5) * cellW;
+
+                    let ch = '#';
+
+                    if (green >= red - 8 && green > 45 && !isTearZone) {
+                        // ШАЛФЕЙНЫЕ ЛУЧИ И ОБОД
+                        if (lum > 0.65) {
+                            ch = '@';
+                            ctx.fillStyle = '#E2F0DE';
+                        } else if (lum > 0.45) {
+                            ch = '%';
+                            ctx.fillStyle = '#9BB297';
+                        } else {
+                            ch = '#';
+                            ctx.fillStyle = '#688065';
+                        }
+                    } else if (isTearZone && green > red - 5) {
+                        // СЛЕЗА
+                        ch = lum > 0.40 ? '@' : '%';
+                        ctx.fillStyle = lum > 0.40 ? '#C4E8D0' : '#608670';
+                    } else if (isFeature) {
+                        // НОС, ГЛАЗ И ГУБЫ
+                        if (lum > 0.38) {
+                            ch = '@';
+                            ctx.fillStyle = '#FFA884';
+                        } else {
+                            ch = '#';
+                            ctx.fillStyle = '#421A0E';
+                        }
+                    } else {
+                        // ТЕРРАКОТА ЛИЦА
+                        if (lum > 0.68) {
+                            ch = '#';
+                            ctx.fillStyle = '#FFAA88';
+                        } else if (lum > 0.52) {
+                            ch = 'e';
+                            ctx.fillStyle = '#E06840';
+                        } else if (lum > 0.40) {
+                            ch = '*';
+                            ctx.fillStyle = '#D76038';
+                        } else {
+                            ch = '+';
+                            ctx.fillStyle = '#B84A26';
+                        }
+                    }
+
+                    ctx.fillText(ch, px, py);
+                }
+            }
+        }
+
+        renderFrame();
+    })();
     </script>
 </body>
 </html>
