@@ -11,12 +11,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="icon" href="ico/GreenOrange.ico" type="image/x-icon">
     
-    <!-- Three.js для 3D геометрии -->
+    <!-- Three.js for 3D geometry and ASCII math -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
     <style>
         :root {
-            /* Фирменная палитра Green Orange */
+            /* Signature Green Orange palette */
             --bg: #0C1314;
             --bg-warm: #101819;
             --surface: #141F20;
@@ -29,9 +29,9 @@
             --text-secondary: #9BAEA0;
             --text-muted: #5E7266;
             
-            --accent: #D76038;         /* Терракотовое солнце */
+            --accent: #D76038;         /* Terracotta sun */
             --accent-hover: #E36E46;   
-            --accent-sage: #A3B899;    /* Шалфей лучей */
+            --accent-sage: #A3B899;    /* Sage rays */
             --accent-glow: rgba(215, 96, 56, 0.22);
             
             --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -72,7 +72,7 @@
             padding: 0 28px;
         }
         
-        /* Рассеянный эмбиент-фон */
+        /* Diffuse ambient background */
         .ambient-bg {
             position: fixed;
             inset: 0;
@@ -205,7 +205,7 @@
         }
         
         /* ------------------------------------------------------------- */
-        /* ТРЕХКОЛОНОЧНЫЙ HERO: ВСЕ 3 ЭЛЕМЕНТА НА ОДНОМ УРОВНЕ           */
+        /* THREE-COLUMN HERO: ALL 3 ELEMENTS ON ONE LEVEL                */
         /* ------------------------------------------------------------- */
         .hero {
             padding: 135px 0 75px;
@@ -219,6 +219,7 @@
             align-items: center;
         }
         
+        /* 1. Left: Main Window Screenshot */
         .hero-col-window {
             position: relative;
         }
@@ -237,6 +238,7 @@
             transform: translateY(-3px);
         }
 
+        /* 2. Center: Text & Actions */
         .hero-col-content {
             padding: 0 4px;
         }
@@ -346,6 +348,7 @@
             color: var(--accent-sage);
         }
 
+        /* 3. Right: 3D ASCII Emblem Block */
         .hero-col-emblem {
             position: relative;
         }
@@ -389,53 +392,45 @@
         }
 
         /* ------------------------------------------------------------- */
-        /* ОБНОВЛЕННАЯ СЕКЦИЯ СКРИНШОТОВ (USER EXPERIENCE)               */
+        /* USER EXPERIENCE SHOWCASE SECTION (BENTO GRID)                 */
         /* ------------------------------------------------------------- */
         .screenshots {
-            padding: 80px 0 120px;
-            position: relative;
+            padding: 60px 0 120px;
         }
         
         .section-header {
-            margin-bottom: 48px;
+            margin-bottom: 56px;
         }
         
         .section-header .label {
             display: inline-block;
             font-family: var(--font-mono);
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 600;
             color: var(--accent);
             text-transform: uppercase;
-            letter-spacing: 0.14em;
-            margin-bottom: 12px;
+            letter-spacing: 0.12em;
+            margin-bottom: 14px;
         }
         
         .section-header h2 {
             font-family: var(--font-display);
-            font-size: clamp(34px, 4.2vw, 50px);
+            font-size: clamp(34px, 4.5vw, 48px);
             font-weight: 700;
             letter-spacing: -0.03em;
             line-height: 1.1;
-            margin-bottom: 12px;
         }
 
-        .section-header p {
-            font-size: 16px;
-            color: var(--text-secondary);
-            max-width: 600px;
-        }
-        
         .screenshots-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 28px;
+            gap: 24px;
         }
         
         .screenshot-item {
             position: relative;
             overflow: hidden;
-            border-radius: 20px;
+            border-radius: 16px;
             border: 1px solid var(--border);
             background: linear-gradient(180deg, #141F20 0%, #0F1718 100%);
             box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.7);
@@ -454,7 +449,7 @@
             grid-column: span 2;
         }
 
-        /* Верхняя панель карточки (Header) */
+        /* Card Header */
         .screenshot-card-header {
             padding: 24px 28px 18px;
             display: flex;
@@ -521,7 +516,7 @@
             color: var(--accent-sage);
         }
 
-        /* Контейнер изображения с эффектом витрины */
+        /* Image Display Stage */
         .screenshot-img-stage {
             position: relative;
             width: 100%;
@@ -667,7 +662,7 @@
             line-height: 1.65;
         }
         
-        /* Визуализатор кэша */
+        /* Cache Visualizer */
         .cache-visualizer {
             margin-top: 24px;
             padding: 16px;
@@ -728,7 +723,7 @@
             color: var(--accent-sage);
         }
         
-        /* Горячие клавиши */
+        /* Shortcuts */
         .shortcuts {
             padding: 100px 0 120px;
             background: var(--bg-warm);
@@ -982,13 +977,13 @@
     </style>
 </head>
 <body>
-    <!-- Фоновые рассеянные пятна -->
+    <!-- Diffuse ambient background -->
     <div class="ambient-bg">
         <div class="ambient-blob"></div>
         <div class="ambient-blob-2"></div>
     </div>
     
-    <!-- Навигация -->
+    <!-- Navigation -->
     <nav>
         <div class="nav-inner">
             <a href="#" class="nav-logo">
@@ -1010,16 +1005,16 @@
         </div>
     </nav>
     
-    <!-- Hero Section (3 ЭЛЕМЕНТА НА ОДНОМ УРОВНЕ) -->
+    <!-- Hero Section (3 elements on one level) -->
     <section class="hero">
         <div class="container">
             <div class="hero-trio-grid">
-                <!-- 1. СЛЕВА: Окно программы Perdanga VSP Main Window -->
+                <!-- 1. Left: Main Window Screenshot -->
                 <div class="hero-col-window reveal-node" style="transition-delay: 80ms;">
                     <img src="screenshots/MainMenu.png" alt="Perdanga VSP Main Window" class="hero-screenshot">
                 </div>
 
-                <!-- 2. ПО ЦЕНТРУ: Текстовый блок описания -->
+                <!-- 2. Center: Description & Call-To-Action -->
                 <div class="hero-col-content reveal-node" style="transition-delay: 140ms;">
                     <div class="hero-badge">
                         <span class="pulse-dot"></span>
@@ -1047,7 +1042,7 @@
                     </div>
                 </div>
 
-                <!-- 3. СПРАВА: Интерактивный 3D ASCII блок -->
+                <!-- 3. Right: Interactive 3D ASCII Emblem -->
                 <div class="hero-col-emblem reveal-node" style="transition-delay: 200ms;">
                     <div class="ascii-card-clean">
                         <div class="ascii-viewport-stage" id="emblemViewport">
@@ -1060,18 +1055,17 @@
     </section>
 
     <!-- ============================================================= -->
-    <!-- ОБНОВЛЕННАЯ СЕКЦИЯ: ИНТЕРФЕЙС С ПРЕМИАЛЬНЫМ BENTO-КАРКАСОМ    -->
+    <!-- INTERFACE SHOWCASE SECTION (BENTO WINDOWS)                    -->
     <!-- ============================================================= -->
     <section class="screenshots" id="screenshots">
         <div class="container">
             <div class="section-header reveal-node">
                 <span class="label">User Experience</span>
                 <h2>Crafted with restraint.</h2>
-                <p>Distraction-free glassmorphic chrome that dissolves into your content. Every seek, switch, and queue action responds with instant hardware timing.</p>
             </div>
             
             <div class="screenshots-grid">
-                <!-- Карточка 1 (Широкая): Плейлист и главы -->
+                <!-- Card 1 (Wide): Playlist & Chapters -->
                 <div class="screenshot-item large reveal-node" style="transition-delay: 80ms;">
                     <div class="screenshot-card-header">
                         <div class="screenshot-card-header-left">
@@ -1088,7 +1082,7 @@
                     </div>
                 </div>
                 
-                <!-- Карточка 2 (Слева): Предпросмотр кадров на таймлайне -->
+                <!-- Card 2 (Left): Timeline Video Frame Preview -->
                 <div class="screenshot-item reveal-node" style="transition-delay: 140ms;">
                     <div class="screenshot-card-header">
                         <div class="screenshot-card-header-left">
@@ -1105,7 +1099,7 @@
                     </div>
                 </div>
                 
-                <!-- Карточка 3 (Справа): Аудиодорожки и субтитры -->
+                <!-- Card 3 (Right): Audio Tracks and Subtitles -->
                 <div class="screenshot-item reveal-node" style="transition-delay: 200ms;">
                     <div class="screenshot-card-header">
                         <div class="screenshot-card-header-left">
@@ -1233,7 +1227,7 @@
         </div>
     </section>
     
-    <!-- Горячие клавиши -->
+    <!-- Shortcuts -->
     <section class="shortcuts" id="shortcuts">
         <div class="container">
             <div class="shortcuts-container">
@@ -1351,7 +1345,7 @@
         </div>
     </footer>
     
-    <!-- Скрипт плавного появления блоков -->
+    <!-- Scroll Reveal Animation Script -->
     <script>
         const observerOptions = {
             threshold: 0.12,
@@ -1385,7 +1379,7 @@
     </script>
 
     <!-- ============================================================= -->
-    <!-- 3D ASCII ENGINE: ХУДОЖЕСТВЕННЫЙ БАРЕЛЬЕФ С ВЫРАЗИТЕЛЬНЫМ ЛИЦОМ-->
+    <!-- 3D ASCII ENGINE: SCULPTURAL EMBLEM WITH EXPRESSIVE FEATURES   -->
     <!-- ============================================================= -->
     <script>
     (function () {
@@ -1397,12 +1391,12 @@
 
         const ctx = canvas.getContext('2d');
 
-        // 3D Сцена
+        // 3D Scene
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
         camera.position.set(0, 0, 5.8);
 
-        // Буферный offscreen WebGL renderer
+        // Offscreen WebGL buffer renderer
         const offCols = 68;
         const offRows = 42;
         const offRenderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true });
@@ -1412,7 +1406,7 @@
         const gl = offRenderer.getContext();
         const pixelData = new Uint8Array(offCols * offRows * 4);
 
-        // Мягкое студийное освещение
+        // Soft studio lighting
         const ambientLight = new THREE.AmbientLight(0xffffff, 0.92);
         scene.add(ambientLight);
 
@@ -1421,11 +1415,11 @@
         scene.add(dirLight);
 
         // -------------------------------------------------------------
-        // 3D МОДЕЛЬ: ТОЧНО ВЫВЕРЕННЫЕ ЧЕРТЫ ЛИЦА ПО ОРИГИНАЛУ
+        // 3D MODEL: CALIBRATED FACIAL FEATURES MATCHING ORIGINAL LOGO
         // -------------------------------------------------------------
         const sunRoot = new THREE.Group();
 
-        // 1. Центральный терракотовый диск со скругленной фаской
+        // 1. Central terracotta disc with smooth rounded bevel
         const faceShape = new THREE.Shape();
         faceShape.absarc(0, 0, 1.34, 0, Math.PI * 2, false);
         const faceGeo = new THREE.ExtrudeGeometry(faceShape, {
@@ -1436,7 +1430,7 @@
             bevelSegments: 3
         });
         const faceMat = new THREE.MeshStandardMaterial({
-            color: 0xD76038, // Чистая теплая терракота
+            color: 0xD76038, // Warm terracotta
             roughness: 0.55,
             metalness: 0.04
         });
@@ -1444,9 +1438,9 @@
         faceMesh.position.z = -0.04;
         sunRoot.add(faceMesh);
 
-        // 2. Двойной шалфейный обод
+        // 2. Double sage rim
         const sageMat = new THREE.MeshStandardMaterial({
-            color: 0x94AA90, // Шалфейный
+            color: 0x94AA90, // Sage green
             roughness: 0.45,
             metalness: 0.15
         });
@@ -1456,7 +1450,7 @@
         rimMesh.position.z = 0.02;
         sunRoot.add(rimMesh);
 
-        // 3. 16 компактных закрученных лучей
+        // 3. 16 compact swirling flame rays
         const rayShape = new THREE.Shape();
         rayShape.moveTo(-0.18, 0);
         rayShape.bezierCurveTo(-0.08, 0.22, 0.12, 0.38, 0.23, 0.60);
@@ -1488,21 +1482,23 @@
             sunRoot.add(rayMesh);
         }
 
-        // 4. Скульптурный материал для черт лица (темная патинированная бронза)
+        // 4. Sculptural material for features (dark patinated bronze)
         const bronzeMat = new THREE.MeshStandardMaterial({
             color: 0x421A0E,
             roughness: 0.35,
             metalness: 0.30
         });
 
-        // НОС: стройный высокий клин с треугольным левым крылом ноздри
+        // =============================================================
+        // NOSE: slender vertical wedge with triangular left nostril wing
+        // =============================================================
         const noseShape = new THREE.Shape();
-        noseShape.moveTo(-0.01, 0.40);   // тонкий верх переносицы
-        noseShape.lineTo(0.04, -0.15);    // правый край основания
-        noseShape.lineTo(-0.14, -0.16);   // основание ноздри
-        noseShape.lineTo(-0.18, -0.12);   // аккуратное левое крыло ноздри
-        noseShape.lineTo(-0.10, -0.06);   // выемка ноздри
-        noseShape.lineTo(-0.03, 0.08);    // левый край спинки
+        noseShape.moveTo(-0.01, 0.40);   // slender top bridge apex
+        noseShape.lineTo(0.04, -0.15);    // bottom-right base edge
+        noseShape.lineTo(-0.14, -0.16);   // nostril base
+        noseShape.lineTo(-0.18, -0.12);   // distinct left nostril wing
+        noseShape.lineTo(-0.10, -0.06);   // nostril notch
+        noseShape.lineTo(-0.03, 0.08);    // bridge left edge
         noseShape.closePath();
 
         const noseGeo = new THREE.ExtrudeGeometry(noseShape, {
@@ -1516,7 +1512,9 @@
         noseMesh.position.set(-0.01, 0.02, 0.06);
         sunRoot.add(noseMesh);
 
-        // ГЛАЗ: наклонная миндалевидная прорезь на широкой щеке
+        // =============================================================
+        // EYE: slanted almond cutout on wide cheek (x=0.38)
+        // =============================================================
         const eyeShape = new THREE.Shape();
         eyeShape.absellipse(0, 0, 0.20, 0.11, 0, Math.PI * 2, false, 0);
         const eyeGeo = new THREE.ExtrudeGeometry(eyeShape, {
@@ -1531,9 +1529,11 @@
         eyeMesh.rotation.z = -0.14;
         sunRoot.add(eyeMesh);
 
-        // ВЫРАЗИТЕЛЬНАЯ СЛЕЗА: четкая объемная капля под глазом
+        // =============================================================
+        // TEARDROP: distinct volumetric droplet under eye
+        // =============================================================
         const tearShape = new THREE.Shape();
-        tearShape.moveTo(0, 0.12);
+        tearShape.moveTo(0, 0.12); // teardrop apex
         tearShape.bezierCurveTo(0.06, 0.05, 0.09, -0.04, 0.07, -0.10);
         tearShape.bezierCurveTo(0.05, -0.15, -0.05, -0.15, -0.07, -0.10);
         tearShape.bezierCurveTo(-0.09, -0.04, -0.06, 0.05, 0, 0.12);
@@ -1546,7 +1546,7 @@
             bevelSegments: 3
         });
         const tearMat = new THREE.MeshStandardMaterial({
-            color: 0x36483A,
+            color: 0x36483A, // Deep glazed bronze
             roughness: 0.2,
             metalness: 0.5
         });
@@ -1554,16 +1554,26 @@
         tearMesh.position.set(0.42, -0.06, 0.07);
         sunRoot.add(tearMesh);
 
-        // ГУБЫ: «ЛУК КУПИДОНА» С ДВУМЯ ХОЛМИКАМИ И ВЫЕМКАМИ
+        // =============================================================
+        // LIPS: Cupid's bow with double lobes and clefts
+        // =============================================================
         const mouthShape = new THREE.Shape();
-        mouthShape.moveTo(-0.21, -0.36);
+        mouthShape.moveTo(-0.21, -0.36); // left corner
+        // Upper lip: left peak
         mouthShape.bezierCurveTo(-0.16, -0.29, -0.12, -0.27, -0.09, -0.27);
+        // Cupid's bow center dip
         mouthShape.bezierCurveTo(-0.05, -0.27, -0.02, -0.30, 0, -0.31);
+        // Right peak
         mouthShape.bezierCurveTo(0.02, -0.30, 0.05, -0.27, 0.09, -0.27);
+        // Into right corner
         mouthShape.bezierCurveTo(0.12, -0.27, 0.16, -0.29, 0.21, -0.36);
+        // Lower lip: right lobe
         mouthShape.bezierCurveTo(0.16, -0.42, 0.12, -0.45, 0.08, -0.45);
+        // Soft center cleft
         mouthShape.bezierCurveTo(0.03, -0.45, 0.01, -0.42, 0, -0.42);
+        // Left lobe
         mouthShape.bezierCurveTo(-0.01, -0.42, -0.03, -0.45, -0.08, -0.45);
+        // Return to left corner
         mouthShape.bezierCurveTo(-0.12, -0.45, -0.16, -0.42, -0.21, -0.36);
 
         const mouthGeo = new THREE.ExtrudeGeometry(mouthShape, {
@@ -1579,9 +1589,10 @@
 
         scene.add(sunRoot);
 
+        // Static initial state
         sunRoot.rotation.set(0, 0, 0);
 
-        // Вращение
+        // Rotation controls
         let isDragging = false;
         let prevPointer = { x: 0, y: 0 };
         let velocity = { x: 0, y: 0 };
@@ -1630,6 +1641,7 @@
         window.addEventListener('touchmove', onPointerMove, { passive: true });
         window.addEventListener('touchend', onPointerUp);
 
+        // Calibration: Perfect circular aspect
         function resizeCanvas() {
             const rect = viewport.getBoundingClientRect();
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1660,9 +1672,11 @@
                 if (Math.abs(velocity.y) < 0.00003) velocity.y = 0;
             }
 
+            // Render 3D scene to buffer
             offRenderer.render(scene, camera);
             gl.readPixels(0, 0, offCols, offRows, gl.RGBA, gl.UNSIGNED_BYTE, pixelData);
 
+            // Draw ASCII characters to canvas
             const w = canvas.width;
             const h = canvas.height;
             ctx.clearRect(0, 0, w, h);
@@ -1698,8 +1712,8 @@
 
                     let ch = '#';
 
+                    // Sage rays and rim
                     if (green >= red - 8 && green > 45 && !isTearZone) {
-                        // ШАЛФЕЙНЫЕ ЛУЧИ И ОБОД
                         if (lum > 0.65) {
                             ch = '@';
                             ctx.fillStyle = '#E2F0DE';
@@ -1711,11 +1725,11 @@
                             ctx.fillStyle = '#688065';
                         }
                     } else if (isTearZone && green > red - 5) {
-                        // СЛЕЗА
+                        // Teardrop
                         ch = lum > 0.40 ? '@' : '%';
                         ctx.fillStyle = lum > 0.40 ? '#C4E8D0' : '#608670';
                     } else if (isFeature) {
-                        // НОС, ГЛАЗ И ГУБЫ
+                        // Nose, eye, and lips
                         if (lum > 0.38) {
                             ch = '@';
                             ctx.fillStyle = '#FFA884';
@@ -1724,7 +1738,7 @@
                             ctx.fillStyle = '#421A0E';
                         }
                     } else {
-                        // ТЕРРАКОТА ЛИЦА
+                        // Terracotta face
                         if (lum > 0.68) {
                             ch = '#';
                             ctx.fillStyle = '#FFAA88';
