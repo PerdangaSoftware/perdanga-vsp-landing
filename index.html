@@ -3,36 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perdanga VSP — Media Player</title>
+    <title>Perdanga VSP — High-Performance Native Media Player</title>
     <meta name="description" content="Perdanga VSP — a native C++ media player with libmpv D3D11 rendering and a glassmorphic UI.">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="icon" href="ico/GreenOrange.ico" type="image/x-icon">
     
     <style>
         :root {
-            /* Фирменная палитра Green Orange */
-            --bg: #0B1212;
-            --bg-warm: #101919;
-            --surface: #142020;
-            --surface-hover: #192727;
-            --border: rgba(163, 184, 165, 0.15);
-            --border-dark: rgba(163, 184, 165, 0.08);
+            /* Палитра 'Green Orange' */
+            --bg-void: #070D0D;
+            --bg-base: #0B1212;
+            --bg-elevated: #111A1A;
+            --bg-surface: #152222;
+            --bg-surface-hover: #1A2A2A;
+            
+            --border-subtle: rgba(163, 184, 165, 0.08);
+            --border-medium: rgba(163, 184, 165, 0.16);
+            --border-bright: rgba(163, 184, 165, 0.35);
             
             --text-primary: #F4F6F4;
             --text-secondary: #9BAEA0;
             --text-muted: #5E7266;
             
-            /* Цвета из логотипа */
-            --accent: #D76038;         /* Терракотовое солнце */
-            --accent-hover: #E36E46;   /* Яркий терракот при наведении */
-            --accent-sage: #A3B899;    /* Античный шалфей лучей */
-            --accent-sage-soft: rgba(163, 184, 165, 0.2);
+            --terracotta: #D76038;
+            --terracotta-hover: #E36E46;
+            --terracotta-glow: rgba(215, 96, 56, 0.25);
+            
+            --sage: #A3B899;
+            --sage-dark: #6C8262;
+            --sage-glow: rgba(163, 184, 165, 0.15);
             
             --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             --font-display: 'Space Grotesk', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            
+            --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
         }
         
         *, *::before, *::after {
@@ -43,86 +51,97 @@
         
         html {
             scroll-behavior: smooth;
+            background: var(--bg-void);
         }
         
         body {
             font-family: var(--font-sans);
-            background: var(--bg);
+            background: var(--bg-base);
             color: var(--text-primary);
-            line-height: 1.6;
+            line-height: 1.65;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Текстура шума и световые пятна */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 999;
         }
         
         ::selection {
-            background: var(--accent);
+            background: var(--terracotta);
             color: #FFFFFF;
         }
         
         .container {
-            max-width: 1400px;
+            max-width: 1360px;
             margin: 0 auto;
             padding: 0 32px;
         }
         
-        /* Ambient Background */
-        .ambient-bg {
+        /* Эмбиент градиенты */
+        .ambient-canvas {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             pointer-events: none;
             z-index: -1;
             overflow: hidden;
         }
         
-        .ambient-blob {
+        .ambient-glow-1 {
             position: absolute;
-            width: 1000px;
-            height: 1000px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(215, 96, 56, 0.06) 0%, transparent 70%);
-            top: -300px;
-            right: -200px;
-            animation: float 30s ease-in-out infinite;
+            width: 900px;
+            height: 900px;
+            top: -200px;
+            right: -150px;
+            background: radial-gradient(circle, rgba(215, 96, 56, 0.08) 0%, transparent 65%);
+            filter: blur(80px);
+            animation: pulseSlow 24s ease-in-out infinite alternate;
         }
         
-        .ambient-blob-2 {
+        .ambient-glow-2 {
             position: absolute;
             width: 800px;
             height: 800px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(163, 184, 165, 0.05) 0%, transparent 70%);
-            bottom: 5%;
+            bottom: 10%;
             left: -200px;
-            animation: float 35s ease-in-out infinite reverse;
+            background: radial-gradient(circle, rgba(163, 184, 165, 0.06) 0%, transparent 65%);
+            filter: blur(90px);
+            animation: pulseSlow 30s ease-in-out infinite alternate-reverse;
         }
         
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(40px, 30px) scale(1.05); }
+        @keyframes pulseSlow {
+            0% { transform: scale(1) translate(0, 0); }
+            100% { transform: scale(1.15) translate(40px, -30px); }
         }
         
-        /* Navigation */
+        /* Навигация */
         nav {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
             z-index: 100;
-            background: rgba(11, 18, 18, 0.88);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border-bottom: 1px solid var(--border);
+            background: rgba(11, 18, 18, 0.82);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+            transition: border-color 0.3s ease;
         }
         
         .nav-inner {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            height: 68px;
-            max-width: 1400px;
+            height: 72px;
+            max-width: 1360px;
             margin: 0 auto;
             padding: 0 32px;
         }
@@ -130,7 +149,7 @@
         .nav-logo {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
             text-decoration: none;
             color: var(--text-primary);
         }
@@ -138,20 +157,37 @@
         .nav-logo img {
             width: 32px;
             height: 32px;
-            border-radius: 6px;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s var(--ease-spring);
+        }
+
+        .nav-logo:hover img {
+            transform: scale(1.08) rotate(3deg);
         }
         
         .nav-logo span {
             font-family: var(--font-display);
             font-weight: 700;
-            font-size: 16px;
+            font-size: 17px;
             letter-spacing: -0.02em;
+        }
+
+        .nav-logo-badge {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            padding: 2px 8px;
+            background: rgba(163, 184, 165, 0.1);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            color: var(--sage);
+            font-weight: 500;
         }
         
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 36px;
+            gap: 32px;
         }
         
         .nav-links a {
@@ -159,47 +195,46 @@
             text-decoration: none;
             font-size: 14px;
             font-weight: 500;
-            transition: color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: color 0.2s ease;
         }
         
         .nav-links a:hover {
-            color: var(--accent-sage);
+            color: var(--text-primary);
         }
         
         .nav-cta {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 10px 18px;
-            background: var(--accent-sage);
-            color: var(--bg) !important;
+            gap: 8px;
+            padding: 9px 18px;
+            background: var(--bg-surface);
+            color: var(--sage) !important;
+            border: 1px solid var(--border-medium);
             border-radius: 10px;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            font-family: var(--font-mono);
+            transition: all 0.25s var(--ease-spring);
         }
         
         .nav-cta:hover {
-            background: var(--accent);
+            background: var(--terracotta);
             color: #FFFFFF !important;
+            border-color: var(--terracotta);
             transform: translateY(-1px);
-        }
-        
-        .nav-cta:active {
-            transform: scale(0.98);
+            box-shadow: 0 6px 20px var(--terracotta-glow);
         }
         
         /* Hero Section */
         .hero {
-            padding: 160px 0 100px;
+            padding: 160px 0 110px;
             position: relative;
-            overflow: hidden;
         }
         
         .hero-grid {
             display: grid;
-            grid-template-columns: 1.2fr 1fr;
-            gap: 80px;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 64px;
             align-items: center;
         }
         
@@ -209,86 +244,95 @@
         
         .hero-visual {
             order: 1;
+            position: relative;
         }
         
         .hero-badge {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 6px 14px;
-            background: var(--surface);
-            border: 1px solid var(--border);
+            padding: 5px 14px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-medium);
             border-radius: 9999px;
+            font-family: var(--font-mono);
             font-size: 12px;
-            font-weight: 600;
-            color: var(--accent-sage);
-            margin-bottom: 28px;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
+            font-weight: 500;
+            color: var(--sage);
+            margin-bottom: 24px;
+            letter-spacing: 0.02em;
         }
-        
-        .hero-badge svg {
-            width: 14px;
-            height: 14px;
-            color: var(--accent);
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--terracotta);
+            box-shadow: 0 0 8px var(--terracotta);
+            animation: blinkDot 2s infinite ease-in-out;
+        }
+
+        @keyframes blinkDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.85); }
         }
         
         .hero h1 {
             font-family: var(--font-display);
-            font-size: clamp(42px, 6vw, 72px);
+            font-size: clamp(44px, 5.5vw, 68px);
             font-weight: 700;
             letter-spacing: -0.04em;
             line-height: 1.05;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
         }
         
         .hero h1 em {
             font-style: normal;
-            color: var(--accent);
+            color: var(--terracotta);
+            position: relative;
+            display: inline-block;
         }
         
         .hero-subtitle {
-            font-size: 16px;
+            font-size: 17px;
             color: var(--text-secondary);
             max-width: 520px;
-            margin: 0 0 40px;
-            line-height: 1.7;
-        }
-
-        .hero-subtitle strong {
-            color: var(--text-primary);
-            font-weight: 500;
+            margin: 0 0 36px;
+            line-height: 1.68;
+            font-weight: 400;
         }
         
         .hero-actions {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 16px;
             flex-wrap: wrap;
         }
         
         .btn-primary {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 14px 26px;
-            background: var(--accent);
+            gap: 10px;
+            padding: 14px 28px;
+            background: var(--terracotta);
             color: #FFFFFF;
-            border: none;
+            border: 1px solid rgba(255, 255, 255, 0.15);
             border-radius: 12px;
             font-family: var(--font-sans);
             font-size: 15px;
             font-weight: 600;
             text-decoration: none;
             cursor: pointer;
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: 0 10px 25px -8px rgba(215, 96, 56, 0.4);
+            transition: all 0.25s var(--ease-spring);
+            box-shadow: 0 10px 30px -8px var(--terracotta-glow);
+            position: relative;
+            overflow: hidden;
         }
         
         .btn-primary:hover {
-            background: var(--accent-hover);
+            background: var(--terracotta-hover);
             transform: translateY(-2px);
-            box-shadow: 0 15px 35px -10px rgba(215, 96, 56, 0.6);
+            box-shadow: 0 16px 36px -10px var(--terracotta-glow);
         }
         
         .btn-primary:active {
@@ -299,79 +343,118 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 14px 26px;
-            background: transparent;
-            color: var(--accent-sage);
-            border: 1px solid var(--border);
+            padding: 14px 24px;
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+            border: 1px solid var(--border-medium);
             border-radius: 12px;
             font-family: var(--font-sans);
             font-size: 15px;
             font-weight: 500;
             text-decoration: none;
             cursor: pointer;
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: all 0.25s var(--ease-spring);
         }
         
         .btn-secondary:hover {
-            background: var(--surface);
-            border-color: var(--accent-sage);
-            color: var(--text-primary);
+            background: var(--bg-surface);
+            border-color: var(--sage);
+            color: var(--sage);
         }
         
-        .hero-visual {
+        /* Визуальный фрейм плеера */
+        .viewport-mock {
+            position: relative;
+            border-radius: 18px;
+            padding: 6px;
+            background: linear-gradient(145deg, rgba(163, 184, 165, 0.25) 0%, rgba(215, 96, 56, 0.15) 50%, rgba(11, 18, 18, 0.8) 100%);
+            box-shadow: 0 40px 90px -25px rgba(0, 0, 0, 0.8), 0 0 50px -20px var(--terracotta-glow);
+            transition: transform 0.4s var(--ease-spring);
+        }
+
+        .viewport-mock:hover {
+            transform: translateY(-4px);
+        }
+
+        .viewport-inner {
+            border-radius: 13px;
+            overflow: hidden;
+            background: var(--bg-void);
             position: relative;
         }
         
         .hero-screenshot {
             width: 100%;
-            border-radius: 16px;
-            border: 1px solid var(--border);
-            box-shadow: 0 40px 80px -20px rgba(0,0,0,0.7);
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            height: auto;
+            display: block;
+        }
+
+        /* Телеметрия / Stats Strip */
+        .telemetry-strip {
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            background: rgba(17, 26, 26, 0.5);
+            padding: 42px 0;
+            margin-bottom: 120px;
+        }
+
+        .telemetry-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
+
+        .telemetry-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .telemetry-value {
+            font-family: var(--font-display);
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+
+        .telemetry-value span {
+            color: var(--terracotta);
+            font-size: 32px;
+        }
+
+        .telemetry-label {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
         }
         
-        .hero-screenshot:hover {
-            transform: translateY(-4px);
-        }
-        
-        /* Scroll Animation */
-        .animate-on-scroll {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        
-        .animate-on-scroll.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        
-        /* Screenshots Section */
+        /* Галерея */
         .screenshots {
-            padding: 120px 0;
-            background: var(--surface);
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
+            padding: 0 0 120px;
         }
         
         .section-header {
-            margin-bottom: 64px;
+            margin-bottom: 56px;
         }
         
         .section-header .label {
             display: inline-block;
-            font-family: var(--font-display);
+            font-family: var(--font-mono);
             font-size: 11px;
             font-weight: 600;
-            color: var(--accent);
+            color: var(--terracotta);
             text-transform: uppercase;
-            letter-spacing: 0.12em;
-            margin-bottom: 16px;
+            letter-spacing: 0.14em;
+            margin-bottom: 14px;
         }
         
         .section-header h2 {
             font-family: var(--font-display);
-            font-size: clamp(32px, 5vw, 48px);
+            font-size: clamp(34px, 4.5vw, 48px);
             font-weight: 700;
             letter-spacing: -0.03em;
             line-height: 1.1;
@@ -387,15 +470,15 @@
             position: relative;
             overflow: hidden;
             border-radius: 16px;
-            border: 1px solid var(--border);
-            background: var(--bg-warm);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid var(--border-medium);
+            background: var(--bg-elevated);
+            transition: all 0.35s var(--ease-spring);
         }
         
         .screenshot-item:hover {
             transform: translateY(-4px);
-            box-shadow: 0 20px 40px -15px rgba(0,0,0,0.6);
-            border-color: var(--accent-sage);
+            box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.7);
+            border-color: var(--sage);
         }
         
         .screenshot-item img {
@@ -403,11 +486,11 @@
             height: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.6s var(--ease-spring);
         }
         
         .screenshot-item:hover img {
-            transform: scale(1.02);
+            transform: scale(1.025);
         }
         
         .screenshot-item.large {
@@ -419,77 +502,102 @@
             bottom: 0;
             left: 0;
             right: 0;
-            padding: 20px 24px;
-            background: linear-gradient(to top, rgba(11, 18, 18, 0.85) 0%, transparent 100%);
-            color: white;
+            padding: 24px 28px;
+            background: linear-gradient(to top, rgba(11, 18, 18, 0.95) 0%, rgba(11, 18, 18, 0.6) 60%, transparent 100%);
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
         }
         
         .screenshot-caption h3 {
             font-family: var(--font-display);
-            font-size: 16px;
+            font-size: 17px;
             font-weight: 600;
-            margin-bottom: 4px;
-            color: var(--accent-sage);
-        }
-        
-        .screenshot-caption p {
-            font-size: 13px;
-            opacity: 0.85;
             color: var(--text-primary);
         }
         
-        /* Features Section */
+        .screenshot-caption p {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--sage);
+        }
+        
+        /* Bento Architecture */
         .features {
-            padding: 120px 0;
+            padding: 40px 0 120px;
         }
         
         .features-layout {
             display: grid;
             grid-template-columns: 1fr 2fr;
-            gap: 80px;
+            gap: 72px;
             align-items: start;
         }
         
         .features-intro {
             position: sticky;
-            top: 100px;
-            display: flex;
-            flex-direction: column;
+            top: 110px;
         }
         
         .features-intro h2 {
             font-family: var(--font-display);
-            font-size: clamp(36px, 4vw, 48px);
+            font-size: clamp(34px, 4vw, 46px);
             font-weight: 700;
             letter-spacing: -0.03em;
-            line-height: 1.1;
+            line-height: 1.15;
             margin-bottom: 20px;
         }
         
         .features-intro p {
             font-size: 16px;
             color: var(--text-secondary);
-            line-height: 1.75;
+            line-height: 1.7;
+        }
+
+        .features-intro-meta {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .meta-stat-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        .meta-stat-row span:first-child {
+            color: var(--text-muted);
+        }
+
+        .meta-stat-row span:last-child {
+            font-family: var(--font-mono);
+            color: var(--sage);
         }
         
         .bento-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 1px;
-            background: var(--border);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            overflow: hidden;
+            gap: 16px;
         }
         
         .bento-card {
-            background: var(--surface);
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-medium);
+            border-radius: 18px;
             padding: 36px;
-            transition: background 0.3s ease;
+            transition: all 0.3s var(--ease-spring);
+            position: relative;
+            overflow: hidden;
         }
         
         .bento-card:hover {
-            background: var(--surface-hover);
+            background: var(--bg-surface);
+            border-color: var(--border-bright);
+            transform: translateY(-2px);
         }
         
         .bento-card.large {
@@ -497,231 +605,226 @@
         }
         
         .bento-icon {
-            width: 52px;
-            height: 52px;
+            width: 48px;
+            height: 48px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: var(--bg-warm);
-            border: 1px solid var(--border);
-            border-radius: 14px;
+            background: rgba(163, 184, 165, 0.08);
+            border: 1px solid var(--border-medium);
+            border-radius: 12px;
             margin-bottom: 24px;
         }
         
         .bento-icon svg {
-            width: 26px;
-            height: 26px;
-            stroke: var(--accent);
+            width: 24px;
+            height: 24px;
+            stroke: var(--terracotta);
             stroke-width: 1.5;
             fill: none;
         }
         
         .bento-card h3 {
             font-family: var(--font-display);
-            font-size: 18px;
+            font-size: 19px;
             font-weight: 600;
-            margin-bottom: 10px;
-            letter-spacing: -0.01em;
-            color: var(--text-primary);
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
         }
         
         .bento-card p {
-            font-size: 14px;
+            font-size: 14.5px;
             color: var(--text-secondary);
-            line-height: 1.7;
+            line-height: 1.65;
         }
         
-        .bento-card .meta {
+        /* Визуализатор кэша внутри карточки */
+        .cache-visualizer {
+            margin-top: 24px;
+            padding: 16px;
+            background: var(--bg-void);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .cache-bar-track {
+            height: 6px;
+            background: var(--bg-surface);
+            border-radius: 3px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .cache-bar-back {
+            width: 20%;
+            background: var(--sage);
+        }
+
+        .cache-bar-current {
+            width: 3%;
+            background: #FFFFFF;
+        }
+
+        .cache-bar-forward {
+            width: 55%;
+            background: var(--terracotta);
+        }
+
+        .cache-bar-legend {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        
+        .format-pills {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
             margin-top: 20px;
         }
         
-        .meta-tag {
-            padding: 5px 12px;
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 9999px;
-            font-family: var(--font-display);
-            font-size: 11px;
+        .format-pill {
+            padding: 6px 12px;
+            background: var(--bg-void);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            font-family: var(--font-mono);
+            font-size: 11.5px;
             font-weight: 500;
-            color: var(--accent-sage);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+            color: var(--sage);
         }
         
-        .formats-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 20px;
-        }
-        
-        .format-tag {
-            padding: 8px 14px;
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            font-family: var(--font-display);
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--accent-sage);
-        }
-        
-        /* Shortcuts Section */
+        /* Клавиатурная матрица */
         .shortcuts {
-            padding: 120px 0;
-            background: var(--bg-warm);
+            padding: 100px 0 120px;
+            background: linear-gradient(180deg, transparent 0%, rgba(16, 25, 25, 0.4) 100%);
+            border-top: 1px solid var(--border-subtle);
         }
-        
-        .shortcuts-inner {
+
+        .shortcuts-container {
             display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 80px;
+            grid-template-columns: 1fr 2.2fr;
+            gap: 64px;
         }
-        
-        .shortcuts-intro h2 {
+
+        .shortcuts-nav-title h2 {
             font-family: var(--font-display);
             font-size: clamp(32px, 4vw, 44px);
             font-weight: 700;
             letter-spacing: -0.03em;
-            line-height: 1.1;
+            line-height: 1.15;
             margin-bottom: 16px;
         }
-        
-        .shortcuts-intro p {
+
+        .shortcuts-nav-title p {
             font-size: 15px;
             color: var(--text-secondary);
         }
-        
-        .shortcuts-grid {
+
+        .shortcuts-matrix {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
+            gap: 12px;
         }
-        
-        .shortcut-item {
+
+        .key-row {
             display: flex;
             align-items: center;
-            gap: 16px;
-            padding: 14px 18px;
-            background: var(--surface);
-            border: 1px solid var(--border);
+            justify-content: space-between;
+            padding: 12px 18px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
             border-radius: 12px;
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: all 0.2s ease;
         }
-        
-        .shortcut-item:hover {
-            border-color: var(--accent-sage);
-            transform: translateY(-2px);
+
+        .key-row:hover {
+            border-color: var(--border-bright);
+            background: var(--bg-surface);
+            transform: translateY(-1px);
         }
-        
-        .shortcut-keys {
+
+        .key-combo {
             display: flex;
-            gap: 6px;
+            gap: 5px;
         }
-        
-        .key {
+
+        kbd {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 34px;
-            height: 32px;
-            padding: 0 10px;
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-family: var(--font-display);
-            font-size: 12px;
+            min-width: 32px;
+            height: 30px;
+            padding: 0 9px;
+            background: var(--bg-void);
+            border: 1px solid var(--border-medium);
+            border-bottom-width: 2px;
+            border-radius: 6px;
+            font-family: var(--font-mono);
+            font-size: 11.5px;
             font-weight: 600;
-            color: var(--accent-sage);
-        }
-        
-        .shortcut-label {
-            font-size: 14px;
-            color: var(--text-secondary);
-        }
-        
-        /* Stats Section */
-        .stats {
-            padding: 100px 0;
-        }
-        
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 48px;
-            text-align: center;
-        }
-        
-        .stat-value {
-            font-family: var(--font-display);
-            font-size: 52px;
-            font-weight: 700;
-            letter-spacing: -0.04em;
-            margin-bottom: 8px;
             color: var(--text-primary);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
         }
-        
-        .stat-value span {
-            color: var(--accent);
-        }
-        
-        .stat-label {
-            font-size: 14px;
+
+        .key-desc {
+            font-size: 13.5px;
             color: var(--text-secondary);
         }
         
-        /* Architecture & Performance Section */
-        .security {
+        /* Architecture / Security */
+        .architecture {
             padding: 100px 0;
-            background: var(--surface);
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
+            border-top: 1px solid var(--border-subtle);
         }
         
-        .security-grid {
+        .architecture-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 24px;
         }
         
-        .security-item {
+        .arch-card {
+            padding: 32px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
             display: flex;
-            align-items: flex-start;
+            flex-direction: column;
             gap: 16px;
         }
-        
-        .security-icon {
+
+        .arch-card-icon {
             width: 44px;
             height: 44px;
-            flex-shrink: 0;
+            border-radius: 10px;
+            background: var(--bg-void);
+            border: 1px solid var(--border-medium);
             display: flex;
             align-items: center;
             justify-content: center;
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
         }
-        
-        .security-icon svg {
+
+        .arch-card-icon svg {
             width: 22px;
             height: 22px;
-            stroke: var(--accent);
+            stroke: var(--terracotta);
             stroke-width: 1.5;
             fill: none;
         }
         
-        .security-item h3 {
+        .arch-card h3 {
             font-family: var(--font-display);
-            font-size: 15px;
+            font-size: 17px;
             font-weight: 600;
-            margin-bottom: 8px;
-            color: var(--text-primary);
         }
         
-        .security-item p {
+        .arch-card p {
             font-size: 14px;
             color: var(--text-secondary);
             line-height: 1.6;
@@ -729,34 +832,35 @@
         
         /* CTA Section */
         .cta {
-            padding: 140px 0;
+            padding: 100px 0 140px;
             text-align: center;
         }
         
-        .cta-box {
+        .cta-card {
             position: relative;
-            max-width: 700px;
+            max-width: 760px;
             margin: 0 auto;
-            padding: 80px 60px;
-            background: var(--surface);
-            border: 1px solid var(--border);
+            padding: 80px 48px;
+            background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-elevated) 100%);
+            border: 1px solid var(--border-medium);
             border-radius: 28px;
             overflow: hidden;
+            box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.8);
         }
         
-        .cta-box::before {
+        .cta-card::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #D76038, #A3B899);
+            height: 3px;
+            background: linear-gradient(90deg, var(--terracotta), var(--sage));
         }
         
         .cta h2 {
             font-family: var(--font-display);
-            font-size: clamp(32px, 4vw, 42px);
+            font-size: clamp(34px, 4vw, 44px);
             font-weight: 700;
             letter-spacing: -0.03em;
             margin-bottom: 16px;
@@ -767,11 +871,19 @@
             color: var(--text-secondary);
             margin-bottom: 36px;
         }
+
+        .cta-meta-note {
+            margin-top: 20px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-muted);
+        }
         
         /* Footer */
         footer {
-            padding: 56px 0;
-            border-top: 1px solid var(--border);
+            padding: 48px 0;
+            border-top: 1px solid var(--border-subtle);
+            background: var(--bg-void);
         }
         
         .footer-inner {
@@ -793,9 +905,8 @@
             font-family: var(--font-display);
             font-weight: 700;
             font-size: 15px;
-            color: var(--text-primary);
         }
-        
+
         .footer-logo img {
             width: 24px;
             height: 24px;
@@ -820,62 +931,45 @@
         }
         
         .footer-links a:hover {
-            color: var(--accent-sage);
+            color: var(--sage);
+        }
+        
+        /* Scroll Trigger Classes */
+        .reveal-node {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s var(--ease-spring), transform 0.7s var(--ease-spring);
+        }
+        
+        .reveal-node.revealed {
+            opacity: 1;
+            transform: translateY(0);
         }
         
         /* Responsive */
-        @media (max-width: 1100px) {
+        @media (max-width: 1024px) {
             .hero-grid {
                 grid-template-columns: 1fr;
-                gap: 48px;
+                gap: 56px;
             }
-            
             .hero-content {
-                max-width: 100%;
                 text-align: center;
             }
-            
             .hero-subtitle {
-                max-width: 100%;
+                margin: 0 auto 36px;
             }
-            
             .hero-actions {
                 justify-content: center;
             }
-            
             .features-layout,
-            .shortcuts-inner {
+            .shortcuts-container {
                 grid-template-columns: 1fr;
                 gap: 48px;
             }
-            
             .features-intro {
                 position: static;
             }
-        }
-        
-        @media (max-width: 900px) {
-            .screenshots-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .screenshot-item.large {
-                grid-row: span 1;
-            }
-            
-            .bento-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .bento-card.large {
-                grid-column: span 1;
-            }
-            
-            .shortcuts-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .stats-grid {
+            .telemetry-grid {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 36px;
             }
@@ -885,29 +979,30 @@
             .nav-links {
                 display: none;
             }
-            
             .container {
                 padding: 0 20px;
             }
-            
             .hero {
-                padding: 140px 0 80px;
+                padding: 130px 0 70px;
             }
-            
-            .security-grid {
+            .screenshots-grid,
+            .bento-grid,
+            .shortcuts-matrix,
+            .architecture-grid {
                 grid-template-columns: 1fr;
             }
-            
-            .cta-box {
-                padding: 48px 32px;
+            .screenshot-item.large,
+            .bento-card.large {
+                grid-column: span 1;
             }
-            
+            .cta-card {
+                padding: 48px 24px;
+            }
             .footer-inner {
                 flex-direction: column;
-                gap: 24px;
+                gap: 20px;
                 text-align: center;
             }
-            
             .footer-left {
                 flex-direction: column;
             }
@@ -915,26 +1010,28 @@
     </style>
 </head>
 <body>
-    <!-- Ambient Background -->
-    <div class="ambient-bg">
-        <div class="ambient-blob"></div>
-        <div class="ambient-blob-2"></div>
+    <!-- Фоновые лучи -->
+    <div class="ambient-canvas">
+        <div class="ambient-glow-1"></div>
+        <div class="ambient-glow-2"></div>
     </div>
     
-    <!-- Navigation -->
+    <!-- Навигация -->
     <nav>
         <div class="nav-inner">
             <a href="#" class="nav-logo">
                 <img src="ico/GreenOrange.ico" alt="Logo">
                 <span>Perdanga VSP</span>
+                <span class="nav-logo-badge">v2.0</span>
             </a>
             <div class="nav-links">
-                <a href="#screenshots">Screenshots</a>
-                <a href="#features">Architecture</a>
+                <a href="#telemetry">Specs</a>
+                <a href="#screenshots">Interface</a>
+                <a href="#architecture">Architecture</a>
                 <a href="#shortcuts">Shortcuts</a>
-                <a href="https://gitlab.com/perdanga/Perdanga-VSP" target="_blank" class="nav-cta">
-                    View on GitLab
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <a href="https://gitlab.com/perdanga/perdanga-vsp" target="_blank" class="nav-cta">
+                    GitLab
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M7 17L17 7M17 7H7M17 7V17"/>
                     </svg>
                 </a>
@@ -947,144 +1044,204 @@
         <div class="container">
             <div class="hero-grid">
                 <div class="hero-content">
-                    <div class="hero-badge animate-on-scroll">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <polygon points="5 3 19 12 5 21 5 3"/>
-                        </svg>
-                        Version 1.0
+                    <div class="hero-badge reveal-node">
+                        <span class="pulse-dot"></span>
+                        Native C++20 & Direct3D 11
                     </div>
                     
-                    <h1 class="animate-on-scroll" style="transition-delay: 100ms;">
-                        Perdanga<br><em>VSP</em>
+                    <h1 class="reveal-node" style="transition-delay: 80ms;">
+                        Precision Video.<br><em>Zero Bloat.</em>
                     </h1>
                     
-                    <p class="hero-subtitle animate-on-scroll" style="transition-delay: 200ms;">
-                        <strong>Perdanga VSP — a native C++ media player with libmpv D3D11 rendering and a glassmorphic UI.</strong>
+                    <p class="hero-subtitle reveal-node" style="transition-delay: 160ms;">
+                        <strong>Perdanga VSP</strong> is a native media player that combines pure C++, Direct3D 11 zero-copy video rendering via libmpv, and a modern glassmorphic interface powered by Microsoft Edge WebView2.
                     </p>
                     
-                    <div class="hero-actions animate-on-scroll" style="transition-delay: 300ms;">
+                    <div class="hero-actions reveal-node" style="transition-delay: 240ms;">
                         <a href="#download" class="btn-primary">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
                             </svg>
-                            Download for Windows (x64)
+                            Download Installer (x64)
                         </a>
-                        <a href="https://gitlab.com/perdanga/Perdanga-VSP" target="_blank" class="btn-secondary">
-                            View Source
+                        <a href="https://gitlab.com/perdanga/perdanga-vsp" target="_blank" class="btn-secondary">
+                            Source Code
                         </a>
                     </div>
                 </div>
                 
-                <div class="hero-visual animate-on-scroll" style="transition-delay: 150ms;">
-                    <img src="screenshots/MainMenu.png" alt="Perdanga VSP Main Menu" class="hero-screenshot">
+                <div class="hero-visual reveal-node" style="transition-delay: 120ms;">
+                    <div class="viewport-mock">
+                        <div class="viewport-inner">
+                            <img src="screenshots/MainMenu.png" alt="Perdanga VSP Main Window" class="hero-screenshot">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Телеметрия производительности -->
+    <section class="telemetry-strip" id="telemetry">
+        <div class="container">
+            <div class="telemetry-grid">
+                <div class="telemetry-item reveal-node">
+                    <div class="telemetry-value">&lt;200<span>ms</span></div>
+                    <div class="telemetry-label">Cold Startup Time</div>
+                </div>
+                <div class="telemetry-item reveal-node" style="transition-delay: 80ms;">
+                    <div class="telemetry-value">~40<span>MB</span></div>
+                    <div class="telemetry-label">Idle RAM Footprint</div>
+                </div>
+                <div class="telemetry-item reveal-node" style="transition-delay: 160ms;">
+                    <div class="telemetry-value">120<span>fps</span></div>
+                    <div class="telemetry-label">4K Zero-Copy Swapchain</div>
+                </div>
+                <div class="telemetry-item reveal-node" style="transition-delay: 240ms;">
+                    <div class="telemetry-value">0.0<span>%</span></div>
+                    <div class="telemetry-label">CPU Wakeups on Pause</div>
                 </div>
             </div>
         </div>
     </section>
     
-    <!-- Screenshots Section -->
+    <!-- Скриншоты -->
     <section class="screenshots" id="screenshots">
         <div class="container">
-            <div class="section-header animate-on-scroll">
-                <span class="label">Gallery</span>
-                <h2>Clean & Minimal.</h2>
+            <div class="section-header reveal-node">
+                <span class="label">User Experience</span>
+                <h2>Crafted with restraint.</h2>
             </div>
             
             <div class="screenshots-grid">
-                <div class="screenshot-item large animate-on-scroll" style="transition-delay: 100ms;">
-                    <img src="screenshots/PlayerPlaylist.png" alt="Video player with playlist">
+                <div class="screenshot-item large reveal-node" style="transition-delay: 80ms;">
+                    <img src="screenshots/PlayerPlaylist.png" alt="Playlist & Navigation">
                     <div class="screenshot-caption">
-                        <h3>Media Playlist</h3>
+                        <h3>Media Playlist & Chapter Navigation</h3>
+                        <p>Natural file order & smart queue</p>
                     </div>
                 </div>
                 
-                <div class="screenshot-item animate-on-scroll" style="transition-delay: 200ms;">
-                    <img src="screenshots/VideoFrame.png" alt="Video playback">
+                <div class="screenshot-item reveal-node" style="transition-delay: 140ms;">
+                    <img src="screenshots/VideoFrame.png" alt="Timeline Frame Scrubbing">
                     <div class="screenshot-caption">
-                        <p>Video Frame Preview</p>
+                        <h3>Timeline Video Preview</h3>
+                        <p>Frame-accurate hover</p>
                     </div>
                 </div>
                 
-                <div class="screenshot-item animate-on-scroll" style="transition-delay: 250ms;">
-                    <img src="screenshots/Audio___Subs.png" alt="Audio mode with subtitles">
+                <div class="screenshot-item reveal-node" style="transition-delay: 200ms;">
+                    <img src="screenshots/Audio___Subs.png" alt="Audio Tracks and Subtitles">
                     <div class="screenshot-caption">
-                        <p>Audio & Subtitles Engine</p>
+                        <h3>Audio & Subtitle Multiplexing</h3>
+                        <p>Real-time sync delay</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
     
-    <!-- Features Section -->
-    <section class="features" id="features">
+    <!-- Архитектурный Бенто-Грид -->
+    <section class="features" id="architecture">
         <div class="container">
             <div class="features-layout">
                 <div class="features-intro">
-                    <h2 class="animate-on-scroll">Native Power.</h2>
-                    <p class="animate-on-scroll" style="transition-delay: 100ms;">
-                        Built from scratch in C++20 with Direct3D 11 hardware-accelerated video output.
+                    <h2 class="reveal-node">Engineered from metal up.</h2>
+                    <p class="reveal-node" style="transition-delay: 80ms;">
+                        By eliminating Chromium/Node.js wrappers from the video rendering pipeline, Perdanga VSP allows the GPU to decode and present frames without CPU-side copying.
                     </p>
+                    
+                    <div class="features-intro-meta reveal-node" style="transition-delay: 140ms;">
+                        <div class="meta-stat-row">
+                            <span>Core Engine</span>
+                            <span>libmpv (Client API)</span>
+                        </div>
+                        <div class="meta-stat-row">
+                            <span>Presentation</span>
+                            <span>Direct3D 11 Flip Model</span>
+                        </div>
+                        <div class="meta-stat-row">
+                            <span>UI Compositor</span>
+                            <span>DirectComposition Overlay</span>
+                        </div>
+                        <div class="meta-stat-row">
+                            <span>Language</span>
+                            <span>ISO C++20 (MSVC)</span>
+                        </div>
+                    </div>
                 </div>
                 
                 <div class="bento-grid">
-                    <div class="bento-card large animate-on-scroll" style="transition-delay: 100ms;">
+                    <div class="bento-card large reveal-node" style="transition-delay: 80ms;">
                         <div class="bento-icon">
                             <svg viewBox="0 0 24 24">
                                 <rect x="2" y="4" width="20" height="16" rx="2"/>
-                                <path d="M10 9l5 3-5 3V9z"/>
+                                <polygon points="10 9 15 12 10 15"/>
                             </svg>
                         </div>
-                        <h3>Direct3D 11 Zero-Copy Engine</h3>
-                        <p>Hardware-accelerated Direct3D 11 Flip Model Swapchain driven by libmpv. Flawless 4K, HDR, and 120 FPS playback without GPU memory duplication or tearing.</p>
-                        <div class="meta">
-                            <span class="meta-tag">Direct3D 11</span>
-                            <span class="meta-tag">Zero-Copy</span>
-                            <span class="meta-tag">VSync Sync</span>
-                            <span class="meta-tag">4K / HDR 120fps</span>
+                        <h3>Direct3D 11 Zero-Copy Swapchain</h3>
+                        <p>Frames decoded via hardware acceleration (`auto-safe`) are handed directly to the Direct3D 11 swapchain without intermediate memory allocation or CPU intervention. Hardware VSync synchronization guarantees zero frame drops and zero tearing.</p>
+                        
+                        <div class="format-pills">
+                            <span class="format-pill">D3D11 Flip</span>
+                            <span class="format-pill">Display-Resample</span>
+                            <span class="format-pill">10-bit HDR Ready</span>
+                            <span class="format-pill">Hardware NVDEC/QSV/AMF</span>
                         </div>
                     </div>
                     
-                    <div class="bento-card animate-on-scroll" style="transition-delay: 150ms;">
+                    <div class="bento-card reveal-node" style="transition-delay: 140ms;">
                         <div class="bento-icon">
                             <svg viewBox="0 0 24 24">
-                                <circle cx="12" cy="12" r="10"/>
-                                <polyline points="12 6 12 12 16 14"/>
+                                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
                             </svg>
                         </div>
-                        <h3>Smart Demuxer Cache</h3>
-                        <p>256 MB read-ahead memory buffer and 64 MB fast backward cache for instant keyframe scrubbing across slow drives and network shares.</p>
+                        <h3>Smart Dual-Tier Cache</h3>
+                        <p>256 MB forward buffer pre-fetches high-bitrate video ahead, while a 64 MB reverse cache enables instantaneous backward scrubbing without disk stalls.</p>
+                        
+                        <div class="cache-visualizer">
+                            <div class="cache-bar-track">
+                                <div class="cache-bar-back" title="Back buffer: 64MB"></div>
+                                <div class="cache-bar-current" title="Playhead"></div>
+                                <div class="cache-bar-forward" title="Forward buffer: 256MB"></div>
+                            </div>
+                            <div class="cache-bar-legend">
+                                <span>-64MB Back</span>
+                                <span>Playhead</span>
+                                <span>+256MB Ahead</span>
+                            </div>
+                        </div>
                     </div>
                     
-                    <div class="bento-card animate-on-scroll" style="transition-delay: 200ms;">
+                    <div class="bento-card reveal-node" style="transition-delay: 200ms;">
                         <div class="bento-icon">
                             <svg viewBox="0 0 24 24">
-                                <path d="M4 6h16M4 12h16M4 18h10"/>
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                             </svg>
                         </div>
-                        <h3>Timeline Video Preview</h3>
-                        <p>Real-time thumbnail hovering with frame-accurate counters, millisecond timestamps, and chapter markers.</p>
+                        <h3>Zero Network Overhead</h3>
+                        <p>No internal web servers or WebSocket ports. Window control and state dispatch run over in-process Win32 memory channels with zero attack surface.</p>
                     </div>
                     
-                    <div class="bento-card large animate-on-scroll" style="transition-delay: 250ms;">
+                    <div class="bento-card large reveal-node" style="transition-delay: 240ms;">
                         <div class="bento-icon">
                             <svg viewBox="0 0 24 24">
-                                <rect x="3" y="3" width="18" height="14" rx="2"/>
-                                <path d="M8 21h8M12 17v4"/>
+                                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                <path d="M3 9h18M9 21V9"/>
                             </svg>
                         </div>
-                        <h3>Comprehensive Codec Support</h3>
-                        <p>Powered by FFmpeg decoders inside libmpv. Plays any container and codec out-of-the-box.</p>
-                        <div class="formats-list">
-                            <span class="format-tag">MKV</span>
-                            <span class="format-tag">MP4</span>
-                            <span class="format-tag">WEBM</span>
-                            <span class="format-tag">AVI</span>
-                            <span class="format-tag">MOV</span>
-                            <span class="format-tag">TS / M2TS</span>
-                            <span class="format-tag">FLAC</span>
-                            <span class="format-tag">OPUS</span>
-                            <span class="format-tag">ASS / SSA</span>
-                            <span class="format-tag">SRT / VTT</span>
+                        <h3>Universal Media Containers</h3>
+                        <p>Powered by FFmpeg's low-overhead demuxers compiled into libmpv. Supports every modern container, audio stream, and styled subtitle format.</p>
+                        <div class="format-pills">
+                            <span class="format-pill">MKV</span>
+                            <span class="format-pill">MP4</span>
+                            <span class="format-pill">WEBM</span>
+                            <span class="format-pill">AVI</span>
+                            <span class="format-pill">TS / M2TS</span>
+                            <span class="format-pill">FLAC</span>
+                            <span class="format-pill">OPUS</span>
+                            <span class="format-pill">ASS / SSA</span>
+                            <span class="format-pill">SRT</span>
                         </div>
                     </div>
                 </div>
@@ -1092,170 +1249,77 @@
         </div>
     </section>
     
-    <!-- Shortcuts Section -->
+    <!-- Клавиатурная матрица -->
     <section class="shortcuts" id="shortcuts">
         <div class="container">
-            <div class="shortcuts-inner">
-                <div class="shortcuts-intro">
-                    <h2 class="animate-on-scroll">Keyboard Shortcuts.</h2>
-                    <p class="animate-on-scroll" style="transition-delay: 100ms;">
-                        Lightning-fast keyboard control for every playback feature.
+            <div class="shortcuts-container">
+                <div class="shortcuts-nav-title">
+                    <span class="label">Control Matrix</span>
+                    <h2 class="reveal-node">Built for hotkey speed.</h2>
+                    <p class="reveal-node" style="transition-delay: 80ms;">
+                        Perform complex seeking, chapter skipping, and subtitle timing adjustments without lifting your hands from the keyboard.
                     </p>
                 </div>
                 
-                <div class="shortcuts-grid">
-                    <div class="shortcut-item animate-on-scroll" style="transition-delay: 50ms;">
-                        <div class="shortcut-keys"><span class="key">Space</span></div>
-                        <span class="shortcut-label">Play / Pause</span>
+                <div class="shortcuts-matrix">
+                    <div class="key-row reveal-node">
+                        <span class="key-desc">Play / Pause</span>
+                        <div class="key-combo"><kbd>Space</kbd></div>
                     </div>
                     
-                    <div class="shortcut-item animate-on-scroll" style="transition-delay: 100ms;">
-                        <div class="shortcut-keys"><span class="key">Double Click</span></div>
-                        <span class="shortcut-label">Toggle Fullscreen</span>
+                    <div class="key-row reveal-node" style="transition-delay: 40ms;">
+                        <span class="key-desc">Toggle Fullscreen</span>
+                        <div class="key-combo"><kbd>DblClick</kbd></div>
                     </div>
                     
-                    <div class="shortcut-item animate-on-scroll" style="transition-delay: 150ms;">
-                        <div class="shortcut-keys">
-                            <span class="key">&#8592;</span>
-                            <span class="key">&#8594;</span>
-                        </div>
-                        <span class="shortcut-label">Seek -/+ 5s (Smooth Seek)</span>
+                    <div class="key-row reveal-node" style="transition-delay: 80ms;">
+                        <span class="key-desc">Smooth Seek -/+ 5s</span>
+                        <div class="key-combo"><kbd>&#8592;</kbd><kbd>&#8594;</kbd></div>
                     </div>
                     
-                    <div class="shortcut-item animate-on-scroll" style="transition-delay: 200ms;">
-                        <div class="shortcut-keys">
-                            <span class="key">Shift</span>
-                            <span class="key">&#8592;</span>
-                            <span class="key">&#8594;</span>
-                        </div>
-                        <span class="shortcut-label">Previous / Next Chapter</span>
+                    <div class="key-row reveal-node" style="transition-delay: 120ms;">
+                        <span class="key-desc">Prev / Next Chapter</span>
+                        <div class="key-combo"><kbd>Shift</kbd><kbd>&#8592;</kbd><kbd>&#8594;</kbd></div>
                     </div>
                     
-                    <div class="shortcut-item animate-on-scroll" style="transition-delay: 250ms;">
-                        <div class="shortcut-keys">
-                            <span class="key">PgUp</span>
-                            <span class="key">PgDn</span>
-                        </div>
-                        <span class="shortcut-label">Previous / Next File</span>
+                    <div class="key-row reveal-node" style="transition-delay: 160ms;">
+                        <span class="key-desc">Prev / Next File</span>
+                        <div class="key-combo"><kbd>PgUp</kbd><kbd>PgDn</kbd></div>
                     </div>
                     
-                    <div class="shortcut-item animate-on-scroll" style="transition-delay: 300ms;">
-                        <div class="shortcut-keys"><span class="key">L</span></div>
-                        <span class="shortcut-label">Toggle Playlist Menu</span>
+                    <div class="key-row reveal-node" style="transition-delay: 200ms;">
+                        <span class="key-desc">Playlist Panel</span>
+                        <div class="key-combo"><kbd>L</kbd></div>
                     </div>
                     
-                    <div class="shortcut-item animate-on-scroll" style="transition-delay: 350ms;">
-                        <div class="shortcut-keys"><span class="key">C</span></div>
-                        <span class="shortcut-label">Toggle Chapters Menu</span>
+                    <div class="key-row reveal-node" style="transition-delay: 240ms;">
+                        <span class="key-desc">Chapters Panel</span>
+                        <div class="key-combo"><kbd>C</kbd></div>
                     </div>
                     
-                    <div class="shortcut-item animate-on-scroll" style="transition-delay: 400ms;">
-                        <div class="shortcut-keys"><span class="key">S</span></div>
-                        <span class="shortcut-label">Take Screenshot</span>
+                    <div class="key-row reveal-node" style="transition-delay: 280ms;">
+                        <span class="key-desc">Take Screenshot</span>
+                        <div class="key-combo"><kbd>S</kbd></div>
                     </div>
                     
-                    <div class="shortcut-item animate-on-scroll" style="transition-delay: 450ms;">
-                        <div class="shortcut-keys">
-                            <span class="key">&lt;</span>
-                            <span class="key">&gt;</span>
-                        </div>
-                        <span class="shortcut-label">Speed -/+ 0.05x</span>
+                    <div class="key-row reveal-node" style="transition-delay: 320ms;">
+                        <span class="key-desc">Speed -/+ 0.05x</span>
+                        <div class="key-combo"><kbd>&lt;</kbd><kbd>&gt;</kbd></div>
                     </div>
                     
-                    <div class="shortcut-item animate-on-scroll" style="transition-delay: 500ms;">
-                        <div class="shortcut-keys">
-                            <span class="key">G</span>
-                            <span class="key">H</span>
-                        </div>
-                        <span class="shortcut-label">Subtitle Delay -/+ 0.1s</span>
+                    <div class="key-row reveal-node" style="transition-delay: 360ms;">
+                        <span class="key-desc">Subtitle Sync</span>
+                        <div class="key-combo"><kbd>G</kbd><kbd>H</kbd></div>
                     </div>
                     
-                    <div class="shortcut-item animate-on-scroll" style="transition-delay: 550ms;">
-                        <div class="shortcut-keys">
-                            <span class="key">Ctrl</span>
-                            <span class="key">+</span>
-                            <span class="key">-</span>
-                        </div>
-                        <span class="shortcut-label">Subtitle Size</span>
+                    <div class="key-row reveal-node" style="transition-delay: 400ms;">
+                        <span class="key-desc">Subtitle Size</span>
+                        <div class="key-combo"><kbd>Ctrl</kbd><kbd>+</kbd><kbd>-</kbd></div>
                     </div>
                     
-                    <div class="shortcut-item animate-on-scroll" style="transition-delay: 600ms;">
-                        <div class="shortcut-keys">
-                            <span class="key">Right Click</span>
-                        </div>
-                        <span class="shortcut-label">Track Selection Menu</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Stats Section -->
-    <section class="stats">
-        <div class="container">
-            <div class="stats-grid">
-                <div class="animate-on-scroll" style="transition-delay: 50ms;">
-                    <div class="stat-value"><span>&lt;200</span>ms</div>
-                    <div class="stat-label">Instant Cold Startup</div>
-                </div>
-                <div class="animate-on-scroll" style="transition-delay: 100ms;">
-                    <div class="stat-value"><span>~40</span>MB</div>
-                    <div class="stat-label">Idle RAM Footprint</div>
-                </div>
-                <div class="animate-on-scroll" style="transition-delay: 150ms;">
-                    <div class="stat-value"><span>4K</span> 120fps</div>
-                    <div class="stat-label">Direct3D 11 Zero-Copy</div>
-                </div>
-                <div class="animate-on-scroll" style="transition-delay: 200ms;">
-                    <div class="stat-value"><span>0</span>%</div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Architecture & Performance Section -->
-    <section class="security" id="security">
-        <div class="container">
-            <div class="section-header animate-on-scroll">
-                <span class="label">Architecture</span>
-                <h2>Native Reliability.</h2>
-            </div>
-            
-            <div class="security-grid">
-                <div class="security-item animate-on-scroll" style="transition-delay: 100ms;">
-                    <div class="security-icon">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h3>Zero Network Overhead</h3>
-                        <p>No local HTTP servers or open sockets. Inter-process communication runs strictly through direct in-memory Win32 messaging.</p>
-                    </div>
-                </div>
-                
-                <div class="security-item animate-on-scroll" style="transition-delay: 150ms;">
-                    <div class="security-icon">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h3>Hardware Shader Caching</h3>
-                        <p>Compiled HLSL shaders are persisted in user local storage to eliminate first-frame compilation stutter during subtitle rendering.</p>
-                    </div>
-                </div>
-                
-                <div class="security-item animate-on-scroll" style="transition-delay: 200ms;">
-                    <div class="security-icon">
-                        <svg viewBox="0 0 24 24">
-                            <rect x="3" y="11" width="18" height="11" rx="2"/>
-                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h3>Isolated User Profile</h3>
-                        <p>WebView2 state is securely stored inside AppData, enabling full operation in restricted environments without administrator rights.</p>
+                    <div class="key-row reveal-node" style="transition-delay: 440ms;">
+                        <span class="key-desc">Audio Track Menu</span>
+                        <div class="key-combo"><kbd>Right Click</kbd></div>
                     </div>
                 </div>
             </div>
@@ -1265,15 +1329,20 @@
     <!-- CTA Section -->
     <section class="cta" id="download">
         <div class="container">
-            <div class="cta-box animate-on-scroll">
-                <h2>Ready for true native speed?</h2>
-                <p>Download Perdanga VSP.</p>
-                <a href="https://www.dropbox.com/scl/fi/3fd45eybceamwmdakv4fx/Perdanga-VSP-Setup-1.6.0.exe?rlkey=7wh3ld7t6cjk50xr7qmpdgr0r&st=ome41e4z&dl=1" class="btn-primary" style="margin-top: 10px;">
+            <div class="cta-card reveal-node">
+                <h2>Perdanga Forever.</h2>
+                <p>Experience video playback without battery drain, IPC bottlenecks, or memory bloat.</p>
+                
+                <a href="https://www.dropbox.com/scl/fi/3fd45eybceamwmdakv4fx/Perdanga-VSP-Setup-1.6.0.exe?rlkey=7wh3ld7t6cjk50xr7qmpdgr0r&st=ome41e4z&dl=1" class="btn-primary">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
                     </svg>
                     <span>Download PerdangaVSP_Setup.exe</span>
                 </a>
+
+                <div class="cta-meta-note">
+                    Windows 10 / 11 (64-bit) &bull; Standalone Setup (~45 MB)
+                </div>
             </div>
         </div>
     </section>
@@ -1287,43 +1356,45 @@
                         <img src="ico/GreenOrange.ico" alt="Logo">
                         Perdanga VSP
                     </div>
-                    <span class="footer-copy">Built natively with C++20, Direct3D 11 & libmpv</span>
+                    <span class="footer-copy">Pure C++20 Win32 &bull; Direct3D 11 &bull; libmpv</span>
                 </div>
                 <div class="footer-links">
-                    <a href="https://gitlab.com/perdanga/Perdanga-VSP" target="_blank">GitLab</a>
+                    <a href="https://gitlab.com/perdanga/perdanga-vsp" target="_blank">GitLab</a>
                     <a href="https://www.youtube.com/@thegreatperdanga" target="_blank">YouTube</a>
-                    <a href="https://boosty.to/divizion/donate" target="_blank">Support on Boosty</a>
+                    <a href="https://boosty.to/divizion/donate" target="_blank">Boosty</a>
                 </div>
             </div>
         </div>
     </footer>
     
-    <!-- Scroll Animation Script -->
+    <!-- Скрипт анимации скролла -->
     <script>
         const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
         };
         
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
+                    entry.target.classList.add('revealed');
                     observer.unobserve(entry.target);
                 }
             });
         }, observerOptions);
         
-        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+        document.querySelectorAll('.reveal-node').forEach(el => {
             observer.observe(el);
         });
         
-        // Smooth scroll for anchor links
+        // Плавная прокрутка якорных ссылок
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const target = document.querySelector(targetId);
                 if (target) {
+                    e.preventDefault();
                     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             });
