@@ -2,21 +2,21 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.1">
-    <title>Perdanga VSP</title>
-    <meta name="description" content="Perdanga VSP — a native C++ media player">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perdanga VSP — Fast Native C++ Media Player</title>
+    <meta name="description" content="Perdanga VSP — A high-performance native C++ media player built with libmpv and Direct3D 11 hardware rendering.">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="icon" href="ico/GreenOrange.ico" type="image/x-icon">
+    <link rel="icon" href="https://gitlab.com/perdanga/perdanga-vsp/-/raw/main/Screenshots/GreenOrange.ico?ref_type=heads" type="image/x-icon">
     
-    <!-- Three.js for 3D geometry and ASCII math -->
+    <!-- Three.js for interactive 3D ASCII emblem -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
     <style>
         :root {
-            /* Signature Green Orange palette */
+            /* Signature Green & Orange Palette */
             --bg: #0C1314;
             --bg-warm: #101819;
             --surface: #141F20;
@@ -34,7 +34,7 @@
             --accent-sage: #A3B899;    /* Sage rays */
             --accent-glow: rgba(215, 96, 56, 0.22);
             
-            --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             --font-display: 'Space Grotesk', sans-serif;
             --font-mono: 'JetBrains Mono', monospace;
             
@@ -149,7 +149,7 @@
         .nav-logo span {
             font-family: var(--font-display);
             font-weight: 700;
-            font-size: 16px;
+            font-size: 17px;
             letter-spacing: -0.02em;
         }
 
@@ -210,9 +210,7 @@
             box-shadow: 0 6px 20px var(--accent-glow);
         }
         
-        /* ------------------------------------------------------------- */
-        /* THREE-COLUMN HERO: ALL 3 ELEMENTS ON ONE LEVEL                */
-        /* ------------------------------------------------------------- */
+        /* Hero Section */
         .hero {
             padding: 135px 0 75px;
             position: relative;
@@ -220,16 +218,11 @@
         
         .hero-trio-grid {
             display: grid;
-            grid-template-columns: 1.12fr 1fr 0.88fr;
+            grid-template-columns: 1.15fr 1fr 0.85fr;
             gap: 28px;
             align-items: center;
         }
         
-        /* 1. Left: Main Window Screenshot */
-        .hero-col-window {
-            position: relative;
-        }
-
         .hero-screenshot {
             width: 100%;
             height: auto;
@@ -244,11 +237,6 @@
             transform: translateY(-3px);
         }
 
-        /* 2. Center: Text & Actions */
-        .hero-col-content {
-            padding: 0 4px;
-        }
-        
         .hero-badge {
             display: inline-flex;
             align-items: center;
@@ -288,7 +276,7 @@
         }
         
         .hero-subtitle {
-            font-size: 15px;
+            font-size: 15.5px;
             color: var(--text-secondary);
             margin: 0 0 26px;
             line-height: 1.6;
@@ -297,7 +285,7 @@
         .hero-actions {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             flex-wrap: wrap;
         }
         
@@ -325,16 +313,29 @@
             transform: translateY(-2px);
             box-shadow: 0 14px 30px -8px var(--accent-glow);
         }
-        
-        .btn-primary:active {
-            transform: scale(0.98) translateY(0);
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: var(--surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            font-family: var(--font-sans);
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.25s var(--ease-spring);
         }
 
-        /* 3. Right: 3D ASCII Emblem Block */
-        .hero-col-emblem {
-            position: relative;
+        .btn-secondary:hover {
+            background: var(--surface-hover);
+            border-color: var(--accent-sage);
         }
 
+        /* 3D ASCII Card */
         .ascii-card-clean {
             position: relative;
             background: radial-gradient(circle at 50% 50%, #152425 0%, #0c1415 100%);
@@ -373,15 +374,13 @@
             image-rendering: pixelated;
         }
 
-        /* ------------------------------------------------------------- */
-        /* USER EXPERIENCE SHOWCASE SECTION (BENTO GRID)                 */
-        /* ------------------------------------------------------------- */
+        /* Screenshots / UX Section */
         .screenshots {
-            padding: 60px 0 120px;
+            padding: 60px 0 100px;
         }
         
         .section-header {
-            margin-bottom: 56px;
+            margin-bottom: 48px;
         }
         
         .section-header .label {
@@ -392,15 +391,15 @@
             color: var(--accent);
             text-transform: uppercase;
             letter-spacing: 0.12em;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
         
         .section-header h2 {
             font-family: var(--font-display);
-            font-size: clamp(34px, 4.5vw, 48px);
+            font-size: clamp(32px, 4vw, 44px);
             font-weight: 700;
             letter-spacing: -0.03em;
-            line-height: 1.1;
+            line-height: 1.15;
         }
 
         .screenshots-grid {
@@ -431,7 +430,6 @@
             grid-column: span 2;
         }
 
-        /* Card Header */
         .screenshot-card-header {
             padding: 24px 28px 18px;
             display: flex;
@@ -498,7 +496,6 @@
             color: var(--accent-sage);
         }
 
-        /* Image Display Stage */
         .screenshot-img-stage {
             position: relative;
             width: 100%;
@@ -529,15 +526,15 @@
             transform: scale(1.012) translateY(-2px);
         }
         
-        /* Bento Architecture */
+        /* Features Section (Bento Grid) */
         .features {
-            padding: 40px 0 120px;
+            padding: 40px 0 100px;
         }
         
         .features-layout {
             display: grid;
             grid-template-columns: 1fr 2fr;
-            gap: 72px;
+            gap: 64px;
             align-items: start;
         }
         
@@ -548,21 +545,21 @@
         
         .features-intro h2 {
             font-family: var(--font-display);
-            font-size: clamp(34px, 4vw, 46px);
+            font-size: clamp(32px, 3.8vw, 44px);
             font-weight: 700;
             letter-spacing: -0.03em;
             line-height: 1.15;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
         
         .features-intro p {
-            font-size: 16px;
+            font-size: 15px;
             color: var(--text-secondary);
-            line-height: 1.7;
+            line-height: 1.65;
         }
 
         .features-intro-meta {
-            margin-top: 32px;
+            margin-top: 30px;
             padding-top: 24px;
             border-top: 1px solid var(--border);
             display: flex;
@@ -595,7 +592,7 @@
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 18px;
-            padding: 34px;
+            padding: 30px;
             transition: all 0.3s var(--ease-spring);
         }
         
@@ -610,117 +607,115 @@
         }
         
         .bento-icon {
-            width: 48px;
-            height: 48px;
+            width: 44px;
+            height: 44px;
             display: flex;
             align-items: center;
             justify-content: center;
             background: var(--bg);
             border: 1px solid var(--border);
             border-radius: 12px;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
         
         .bento-icon svg {
-            width: 24px;
-            height: 24px;
+            width: 22px;
+            height: 22px;
             stroke: var(--accent);
-            stroke-width: 1.5;
+            stroke-width: 1.8;
             fill: none;
         }
         
         .bento-card h3 {
             font-family: var(--font-display);
-            font-size: 19px;
+            font-size: 18px;
             font-weight: 600;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             letter-spacing: -0.02em;
             color: var(--text-primary);
         }
         
         .bento-card p {
-            font-size: 14.5px;
+            font-size: 14px;
             color: var(--text-secondary);
-            line-height: 1.65;
-        }
-        
-        /* Cache Visualizer */
-        .cache-visualizer {
-            margin-top: 24px;
-            padding: 16px;
-            background: var(--bg);
-            border: 1px solid var(--border-dark);
-            border-radius: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
+            line-height: 1.6;
         }
 
-        .cache-bar-track {
-            height: 6px;
-            background: var(--surface);
-            border-radius: 3px;
-            overflow: hidden;
-            display: flex;
-        }
-
-        .cache-bar-back {
-            width: 20%;
-            background: var(--accent-sage);
-        }
-
-        .cache-bar-current {
-            width: 3%;
-            background: #FFFFFF;
-        }
-
-        .cache-bar-forward {
-            width: 55%;
-            background: var(--accent);
-        }
-
-        .cache-bar-legend {
-            display: flex;
-            justify-content: space-between;
-            font-family: var(--font-mono);
-            font-size: 11px;
-            color: var(--text-muted);
-        }
-        
         .format-pills {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin-top: 20px;
+            margin-top: 16px;
         }
         
         .format-pill {
-            padding: 6px 12px;
+            padding: 5px 11px;
             background: var(--bg);
             border: 1px solid var(--border);
             border-radius: 8px;
             font-family: var(--font-mono);
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 500;
             color: var(--accent-sage);
         }
-        
-        /* Shortcuts */
-        .shortcuts {
-            padding: 100px 0 120px;
+
+        /* Formats Overview Section */
+        .formats-section {
+            padding: 70px 0 90px;
             background: var(--bg-warm);
             border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .formats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .format-category-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+        }
+
+        .format-category-card h4 {
+            font-family: var(--font-display);
+            font-size: 16px;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .format-category-card h4 span {
+            color: var(--accent);
+        }
+
+        .format-category-card p {
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        
+        /* Shortcuts Section */
+        .shortcuts {
+            padding: 90px 0 110px;
         }
 
         .shortcuts-container {
             display: grid;
             grid-template-columns: 1fr 2.2fr;
-            gap: 64px;
+            gap: 60px;
         }
 
         .shortcuts-nav-title h2 {
             font-family: var(--font-display);
-            font-size: clamp(32px, 4vw, 44px);
+            font-size: clamp(30px, 3.8vw, 42px);
             font-weight: 700;
             letter-spacing: -0.03em;
             line-height: 1.15;
@@ -730,6 +725,7 @@
         .shortcuts-nav-title p {
             font-size: 15px;
             color: var(--text-secondary);
+            margin-bottom: 24px;
         }
 
         .shortcuts-matrix {
@@ -757,21 +753,22 @@
         .key-combo {
             display: flex;
             gap: 5px;
+            align-items: center;
         }
 
         kbd {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 32px;
-            height: 30px;
-            padding: 0 9px;
+            min-width: 30px;
+            height: 28px;
+            padding: 0 8px;
             background: var(--bg);
             border: 1px solid var(--border);
             border-bottom-width: 2px;
             border-radius: 6px;
             font-family: var(--font-mono);
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 600;
             color: var(--text-primary);
         }
@@ -783,15 +780,15 @@
         
         /* CTA Section */
         .cta {
-            padding: 100px 0 140px;
+            padding: 80px 0 130px;
             text-align: center;
         }
         
         .cta-card {
             position: relative;
-            max-width: 760px;
+            max-width: 780px;
             margin: 0 auto;
-            padding: 80px 48px;
+            padding: 70px 44px;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 28px;
@@ -811,20 +808,20 @@
         
         .cta h2 {
             font-family: var(--font-display);
-            font-size: clamp(34px, 4vw, 44px);
+            font-size: clamp(32px, 4vw, 42px);
             font-weight: 700;
             letter-spacing: -0.03em;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
         
         .cta p {
-            font-size: 16px;
+            font-size: 15px;
             color: var(--text-secondary);
-            margin-bottom: 36px;
+            margin-bottom: 32px;
         }
 
         .cta-meta-note {
-            margin-top: 20px;
+            margin-top: 18px;
             font-family: var(--font-mono);
             font-size: 12px;
             color: var(--text-muted);
@@ -832,7 +829,7 @@
         
         /* Footer */
         footer {
-            padding: 48px 0;
+            padding: 44px 0;
             border-top: 1px solid var(--border);
             background: var(--bg);
         }
@@ -871,7 +868,7 @@
         
         .footer-links {
             display: flex;
-            gap: 28px;
+            gap: 24px;
         }
         
         .footer-links a {
@@ -888,8 +885,8 @@
         /* Scroll Animations */
         .reveal-node {
             opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.7s var(--ease-spring), transform 0.7s var(--ease-spring);
+            transform: translateY(20px);
+            transition: opacity 0.65s var(--ease-spring), transform 0.65s var(--ease-spring);
         }
         
         .reveal-node.revealed {
@@ -907,6 +904,9 @@
                 max-width: 480px;
                 margin: 0 auto;
                 width: 100%;
+            }
+            .formats-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
         
@@ -943,8 +943,17 @@
                 flex-direction: column;
                 gap: 12px;
             }
+            .features-layout,
+            .shortcuts-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .features-intro {
+                position: static;
+            }
             .bento-grid,
-            .shortcuts-matrix {
+            .shortcuts-matrix,
+            .formats-grid {
                 grid-template-columns: 1fr;
             }
             .bento-card.large {
@@ -959,24 +968,25 @@
     </style>
 </head>
 <body>
-    <!-- Diffuse ambient background -->
+    <!-- Ambient Background -->
     <div class="ambient-bg">
         <div class="ambient-blob"></div>
         <div class="ambient-blob-2"></div>
     </div>
     
-    <!-- Navigation -->
+    <!-- Top Navigation -->
     <nav>
         <div class="nav-inner">
             <a href="#" class="nav-logo">
-                <img src="ico/GreenOrange.ico" alt="Logo">
+                <img src="https://gitlab.com/perdanga/perdanga-vsp/-/raw/main/Screenshots/GreenOrange.ico?ref_type=heads" alt="Perdanga Logo">
                 <span>Perdanga VSP</span>
                 <span class="nav-badge">v1.1</span>
             </a>
             <div class="nav-links">
-                <a href="#screenshots">Interface</a>
-                <a href="#architecture">Architecture</a>
-                <a href="#shortcuts">Shortcuts</a>
+                <a href="#features">Features</a>
+                <a href="#screenshots">Screenshots</a>
+                <a href="#formats">Formats</a>
+                <a href="#shortcuts">Hotkeys</a>
                 <div class="nav-actions">
                     <a href="https://github.com/PerdangaSoftware/Perdanga-VSP" target="_blank" class="nav-cta" title="GitHub Repository">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
@@ -995,20 +1005,23 @@
         </div>
     </nav>
     
-    <!-- Hero Section (3 elements on one level) -->
+    <!-- Hero Section -->
     <section class="hero">
         <div class="container">
             <div class="hero-trio-grid">
-                <!-- 1. Left: Main Window Screenshot -->
+                <!-- Left: Main Screenshot -->
                 <div class="hero-col-window reveal-node" style="transition-delay: 80ms;">
-                    <img src="screenshots/MainMenu.png" alt="Perdanga VSP Main Window" class="hero-screenshot">
+                    <img src="https://gitlab.com/perdanga/perdanga-vsp/-/raw/main/Screenshots/Subtitles.png?ref_type=heads" 
+                         onerror="this.src='https://gitlab.com/perdanga/perdanga-vsp/-/raw/main/Screenshots/Perdanga_VSP.png?ref_type=heads'"
+                         alt="Perdanga VSP Main Window" 
+                         class="hero-screenshot">
                 </div>
 
-                <!-- 2. Center: Description & Call-To-Action -->
+                <!-- Center: Hero Content -->
                 <div class="hero-col-content reveal-node" style="transition-delay: 140ms;">
                     <div class="hero-badge">
                         <span class="pulse-dot"></span>
-                        Setup: ~70 MB | Disk Space: ~200 MB
+                        Windows 10 / 11 (64-bit) &bull; libmpv &amp; D3D11
                     </div>
                     
                     <h1>
@@ -1016,7 +1029,7 @@
                     </h1>
                     
                     <p class="hero-subtitle">
-                        A native C++ media player built with libmpv and D3D11 hardware rendering.
+                        A native C++ media player built with <strong>libmpv</strong> and <strong>Direct3D 11 hardware rendering</strong>. Buttery-smooth playback, zero frame drops, and a modern glass interface.
                     </p>
                     
                     <div class="hero-actions">
@@ -1024,12 +1037,15 @@
                             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
                             </svg>
-                            Download Installer (x64)
+                            Download Installer
+                        </a>
+                        <a href="#features" class="btn-secondary">
+                            Explore Features
                         </a>
                     </div>
                 </div>
 
-                <!-- 3. Right: Interactive 3D ASCII Emblem -->
+                <!-- Right: Interactive 3D ASCII Mascot -->
                 <div class="hero-col-emblem reveal-node" style="transition-delay: 200ms;">
                     <div class="ascii-card-clean">
                         <div class="ascii-viewport-stage" id="emblemViewport">
@@ -1041,102 +1057,39 @@
         </div>
     </section>
 
-    <!-- ============================================================= -->
-    <!-- INTERFACE SHOWCASE SECTION (BENTO WINDOWS)                    -->
-    <!-- ============================================================= -->
-    <section class="screenshots" id="screenshots">
-        <div class="container">
-            <div class="section-header reveal-node">
-                <span class="label">User Experience</span>
-                <h2>Crafted with restraint.</h2>
-            </div>
-            
-            <div class="screenshots-grid">
-                <!-- Card 1 (Wide): Playlist & Chapters -->
-                <div class="screenshot-item large reveal-node" style="transition-delay: 80ms;">
-                    <div class="screenshot-card-header">
-                        <div class="screenshot-card-header-left">
-                            <span class="screenshot-tag">Playlist Engine</span>
-                            <h3>Media Playlist & Chapter Navigation</h3>
-                            <p>Natural numerical file ordering, smart automatic queueing, and frame-accurate chapter bookmarks.</p>
-                        </div>
-                        <div class="screenshot-hotkey-badge">
-                            <kbd>L</kbd> Playlist &nbsp;&bull;&nbsp; <kbd>C</kbd> Chapters
-                        </div>
-                    </div>
-                    <div class="screenshot-img-stage">
-                        <img src="screenshots/PlayerPlaylist.png" alt="Playlist & Navigation">
-                    </div>
-                </div>
-                
-                <!-- Card 2 (Left): Timeline Video Frame Preview -->
-                <div class="screenshot-item reveal-node" style="transition-delay: 140ms;">
-                    <div class="screenshot-card-header">
-                        <div class="screenshot-card-header-left">
-                            <span class="screenshot-tag">Timeline</span>
-                            <h3>Video-Frame Preview</h3>
-                            <p>Hover over the timeline to preview exact video frame.</p>
-                        </div>
-                        <div class="screenshot-hotkey-badge">
-                            Video Frame
-                        </div>
-                    </div>
-                    <div class="screenshot-img-stage">
-                        <img src="screenshots/VideoFrame.png" alt="Timeline Frame Scrubbing">
-                    </div>
-                </div>
-                
-                <!-- Card 3 (Right): Audio Tracks and Subtitles -->
-                <div class="screenshot-item reveal-node" style="transition-delay: 200ms;">
-                    <div class="screenshot-card-header">
-                        <div class="screenshot-card-header-left">
-                            <span class="screenshot-tag">Multiplexing</span>
-                            <h3>Audio & Subtitle</h3>
-                            <p>Instant multi-channel stream switching.</p>
-                        </div>
-                        <div class="screenshot-hotkey-badge">
-                            <kbd>Right Click</kbd> Menu
-                        </div>
-                    </div>
-                    <div class="screenshot-img-stage">
-                        <img src="screenshots/Audio___Subs.png" alt="Audio Tracks and Subtitles">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Bento Architecture -->
-    <section class="features" id="architecture">
+    <!-- Bento Features Section -->
+    <section class="features" id="features">
         <div class="container">
             <div class="features-layout">
                 <div class="features-intro">
-                    <h2 class="reveal-node">Engineered for raw performance.</h2>
+                    <span class="section-header label" style="margin-bottom: 8px;">Architecture</span>
+                    <h2 class="reveal-node">Pure C++ speed. Zero stutter.</h2>
                     <p class="reveal-node" style="transition-delay: 80ms;">
-                        Perdanga VSP cuts Chromium/Node.js from the pipeline, enabling direct GPU frame decoding with zero CPU copying.
+                        Built from the ground up for Windows with native APIs. Your GPU handles the video frames directly with hardware VSync synchronization.
                     </p>
                     
                     <div class="features-intro-meta reveal-node" style="transition-delay: 140ms;">
                         <div class="meta-stat-row">
-                            <span>Core Engine</span>
-                            <span>libmpv (Client API)</span>
+                            <span>Core Backend</span>
+                            <span>C++20 (MSVC) + Win32 API</span>
                         </div>
                         <div class="meta-stat-row">
-                            <span>Presentation</span>
-                            <span>Direct3D 11 Flip Model</span>
+                            <span>Video Output</span>
+                            <span>Direct3D 11 Native Flip</span>
                         </div>
                         <div class="meta-stat-row">
-                            <span>UI Compositor</span>
-                            <span>DirectComposition Overlay</span>
+                            <span>Playback Engine</span>
+                            <span>libmpv (C API)</span>
                         </div>
                         <div class="meta-stat-row">
-                            <span>Language</span>
-                            <span>ISO C++20 (MSVC)</span>
+                            <span>UI Framework</span>
+                            <span>WebView2 Transparent Overlay</span>
                         </div>
                     </div>
                 </div>
                 
                 <div class="bento-grid">
+                    <!-- Feature 1: Direct3D 11 -->
                     <div class="bento-card large reveal-node" style="transition-delay: 80ms;">
                         <div class="bento-icon">
                             <svg viewBox="0 0 24 24">
@@ -1144,50 +1097,40 @@
                                 <polygon points="10 9 15 12 10 15"/>
                             </svg>
                         </div>
-                        <h3>Direct3D 11 Zero-Copy Swapchain</h3>
-                        <p>Frames decoded via hardware acceleration (`auto-safe`) are handed directly to the Direct3D 11 swapchain without intermediate memory allocation or CPU intervention. Hardware VSync synchronization guarantees zero frame drops and zero tearing.</p>
+                        <h3>Direct3D 11 Native Output</h3>
+                        <p>Video renders straight into the native Win32 window via libmpv with hardware VSync synchronization (<code>d3d11-sync-interval=1</code>) and <code>video-sync=display-resample</code>. Zero frame drops, perfect audio-video pacing, and zero screen tearing.</p>
                         
                         <div class="format-pills">
-                            <span class="format-pill">D3D11 Flip</span>
+                            <span class="format-pill">Hardware VSync</span>
                             <span class="format-pill">Display-Resample</span>
-                            <span class="format-pill">10-bit HDR Ready</span>
-                            <span class="format-pill">Hardware NVDEC/QSV/AMF</span>
+                            <span class="format-pill">D3D11 Native Output</span>
+                            <span class="format-pill">Zero CPU Copying</span>
                         </div>
                     </div>
                     
+                    <!-- Feature 2: Glass UI -->
                     <div class="bento-card reveal-node" style="transition-delay: 140ms;">
                         <div class="bento-icon">
                             <svg viewBox="0 0 24 24">
                                 <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
                             </svg>
                         </div>
-                        <h3>Smart Dual-Tier Cache</h3>
-                        <p>256 MB forward buffer pre-fetches high-bitrate video ahead, while a 64 MB reverse cache enables instantaneous backward scrubbing without disk stalls.</p>
-                        
-                        <div class="cache-visualizer">
-                            <div class="cache-bar-track">
-                                <div class="cache-bar-back" title="Back buffer: 64MB"></div>
-                                <div class="cache-bar-current" title="Playhead"></div>
-                                <div class="cache-bar-forward" title="Forward buffer: 256MB"></div>
-                            </div>
-                            <div class="cache-bar-legend">
-                                <span>-64MB Back</span>
-                                <span>Playhead</span>
-                                <span>+256MB Ahead</span>
-                            </div>
-                        </div>
+                        <h3>Transparent Glass UI</h3>
+                        <p>Modern HTML5/CSS3 interface rendered via hardware-accelerated WebView2. Enjoy real-time acrylic blur, warm custom accent themes, and a seamless frameless window design.</p>
                     </div>
                     
+                    <!-- Feature 3: Single-Instance -->
                     <div class="bento-card reveal-node" style="transition-delay: 200ms;">
                         <div class="bento-icon">
                             <svg viewBox="0 0 24 24">
                                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                             </svg>
                         </div>
-                        <h3>Zero Network Overhead</h3>
-                        <p>No internal web servers or WebSocket ports. Window control and state dispatch run over in-process Win32 memory channels with zero attack surface.</p>
+                        <h3>Single-Instance Architecture</h3>
+                        <p>Opening media files directly from Windows File Explorer instantly plays them in your active window. No duplicate processes running in the background and no messy taskbars.</p>
                     </div>
-                    
+
+                    <!-- Feature 4: Subtitles & Audio Engine -->
                     <div class="bento-card large reveal-node" style="transition-delay: 240ms;">
                         <div class="bento-icon">
                             <svg viewBox="0 0 24 24">
@@ -1195,35 +1138,138 @@
                                 <path d="M3 9h18M9 21V9"/>
                             </svg>
                         </div>
-                        <h3>Universal Media Containers</h3>
-                        <p>Powered by FFmpeg's low-overhead demuxers compiled into libmpv. Supports every modern container, audio stream, and styled subtitle format.</p>
+                        <h3>Full Subtitle &amp; Audio Engine</h3>
+                        <p>Switch embedded audio and subtitle tracks on the fly with a single click. Fine-tune sync delay in precise <strong>-0.1s / +0.1s</strong> increments, shift vertical subtitle positioning, scale subtitle sizes, or load external <code>.srt</code>, <code>.vtt</code>, and <code>.ass</code> files with ease.</p>
                         <div class="format-pills">
-                            <span class="format-pill">MKV</span>
-                            <span class="format-pill">MP4</span>
-                            <span class="format-pill">WEBM</span>
-                            <span class="format-pill">AVI</span>
-                            <span class="format-pill">TS / M2TS</span>
-                            <span class="format-pill">FLAC</span>
-                            <span class="format-pill">OPUS</span>
-                            <span class="format-pill">ASS / SSA</span>
-                            <span class="format-pill">SRT</span>
+                            <span class="format-pill">Sync -0.1s / +0.1s</span>
+                            <span class="format-pill">Vertical Position Adjust</span>
+                            <span class="format-pill">Font Scaling</span>
+                            <span class="format-pill">External File Loader</span>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- Screenshots Showcase Section -->
+    <section class="screenshots" id="screenshots">
+        <div class="container">
+            <div class="section-header reveal-node">
+                <span class="label">User Experience</span>
+                <h2>Everything you need, right at your fingertips.</h2>
+            </div>
+            
+            <div class="screenshots-grid">
+                <!-- Card 1: Playlist & Chapters -->
+                <div class="screenshot-item large reveal-node" style="transition-delay: 80ms;">
+                    <div class="screenshot-card-header">
+                        <div class="screenshot-card-header-left">
+                            <span class="screenshot-tag">Playlist Engine</span>
+                            <h3>Media Playlist &amp; Chapter Navigation</h3>
+                            <p>Queue files naturally with smart ordering, jump between playlist entries, and navigate embedded chapters easily.</p>
+                        </div>
+                        <div class="screenshot-hotkey-badge">
+                            <kbd>L</kbd> Playlist &nbsp;&bull;&nbsp; <kbd>C</kbd> Chapters
+                        </div>
+                    </div>
+                    <div class="screenshot-img-stage">
+                        <img src="https://gitlab.com/perdanga/perdanga-vsp/-/raw/main/Screenshots/Media_Playlist.png?ref_type=heads" 
+                             alt="Media Playlist and Chapters Menu">
+                    </div>
+                </div>
+                
+                <!-- Card 2: Timeline Scrubbing -->
+                <div class="screenshot-item reveal-node" style="transition-delay: 140ms;">
+                    <div class="screenshot-card-header">
+                        <div class="screenshot-card-header-left">
+                            <span class="screenshot-tag">Precise Scrubbing</span>
+                            <h3>Video Frame Preview</h3>
+                            <p>Hover over the timeline to view real-time video thumbnails, millisecond timestamps, and exact frame numbers.</p>
+                        </div>
+                        <div class="screenshot-hotkey-badge">
+                            Hover Timeline
+                        </div>
+                    </div>
+                    <div class="screenshot-img-stage">
+                        <img src="https://gitlab.com/perdanga/perdanga-vsp/-/raw/main/Screenshots/Video_Frame.png?ref_type=heads" 
+                             alt="Timeline Video Frame Preview">
+                    </div>
+                </div>
+                
+                <!-- Card 3: Audio & Subtitles Menu -->
+                <div class="screenshot-item reveal-node" style="transition-delay: 200ms;">
+                    <div class="screenshot-card-header">
+                        <div class="screenshot-card-header-left">
+                            <span class="screenshot-tag">Streams &amp; Subs</span>
+                            <h3>Audio &amp; Subtitle Selection</h3>
+                            <p>Right-click anywhere to instantly switch multi-channel audio tracks or toggle styled subtitles.</p>
+                        </div>
+                        <div class="screenshot-hotkey-badge">
+                            <kbd>Right Click</kbd>
+                        </div>
+                    </div>
+                    <div class="screenshot-img-stage">
+                        <img src="https://gitlab.com/perdanga/perdanga-vsp/-/raw/main/Screenshots/Right_Click_Menu.png?ref_type=heads" 
+                             alt="Audio and Subtitle Selection Menu">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Supported Formats Section -->
+    <section class="formats-section" id="formats">
+        <div class="container">
+            <div class="section-header reveal-node">
+                <span class="label">Format Compatibility</span>
+                <h2>Plays whatever you throw at it.</h2>
+                <p style="color: var(--text-secondary); margin-top: 10px; font-size: 15px;">
+                    Powered by libmpv and industry-standard FFmpeg demuxers and decoders.
+                </p>
+            </div>
+
+            <div class="formats-grid">
+                <!-- Video Containers -->
+                <div class="format-category-card reveal-node" style="transition-delay: 60ms;">
+                    <h4><span>●</span> Video Containers</h4>
+                    <p>MP4, MKV, WebM, AVI, MOV, TS, M2TS, FLV, WMV, VOB, and more.</p>
+                </div>
+
+                <!-- Video Codecs -->
+                <div class="format-category-card reveal-node" style="transition-delay: 120ms;">
+                    <h4><span>●</span> Video Codecs</h4>
+                    <p>AV1, HEVC (H.265), H.264 / AVC, VP9, VP8, MPEG-2, VC-1, ProRes.</p>
+                </div>
+
+                <!-- Audio Formats -->
+                <div class="format-category-card reveal-node" style="transition-delay: 180ms;">
+                    <h4><span>●</span> Audio Formats</h4>
+                    <p>MP3, FLAC, WAV, AAC, OGG, Opus, M4A, AC3, E-AC3, DTS, ALAC.</p>
+                </div>
+
+                <!-- Subtitles -->
+                <div class="format-category-card reveal-node" style="transition-delay: 240ms;">
+                    <h4><span>●</span> Subtitles</h4>
+                    <p>ASS / SSA, SRT, WebVTT, PGS, VobSub.</p>
+                </div>
+            </div>
+        </div>
+    </section>
     
-    <!-- Shortcuts -->
+    <!-- Hotkeys Section -->
     <section class="shortcuts" id="shortcuts">
         <div class="container">
             <div class="shortcuts-container">
                 <div class="shortcuts-nav-title">
-                    <span class="label">VSP</span>
-                    <h2 class="reveal-node">Built for hotkey speed.</h2>
+                    <span class="section-header label">Controls</span>
+                    <h2 class="reveal-node">Fast hotkey navigation.</h2>
                     <p class="reveal-node" style="transition-delay: 80ms;">
-                        Perform complex seeking, chapter skipping, and subtitle timing adjustments.
+                        Every action is mapped for swift, single-hand keyboard control.
                     </p>
+                    <div style="font-size: 13px; color: var(--text-muted); font-family: var(--font-mono);">
+                        Tip: Hover over UI icons with your mouse wheel to adjust volume, playback speed, or cycle tracks.
+                    </div>
                 </div>
                 
                 <div class="shortcuts-matrix">
@@ -1232,81 +1278,91 @@
                         <div class="key-combo"><kbd>Space</kbd></div>
                     </div>
                     
-                    <div class="key-row reveal-node" style="transition-delay: 40ms;">
+                    <div class="key-row reveal-node" style="transition-delay: 30ms;">
                         <span class="key-desc">Toggle Fullscreen</span>
-                        <div class="key-combo"><kbd>DblClick</kbd></div>
+                        <div class="key-combo"><kbd>Double Click</kbd></div>
                     </div>
                     
-                    <div class="key-row reveal-node" style="transition-delay: 80ms;">
-                        <span class="key-desc">Smooth Seek -/+ 5s</span>
+                    <div class="key-row reveal-node" style="transition-delay: 60ms;">
+                        <span class="key-desc">Smooth Seek -/+ 5 Seconds</span>
                         <div class="key-combo"><kbd>&#8592;</kbd><kbd>&#8594;</kbd></div>
                     </div>
                     
-                    <div class="key-row reveal-node" style="transition-delay: 120ms;">
-                        <span class="key-desc">Prev / Next Chapter</span>
+                    <div class="key-row reveal-node" style="transition-delay: 90ms;">
+                        <span class="key-desc">Previous / Next Chapter</span>
                         <div class="key-combo"><kbd>Shift</kbd><kbd>&#8592;</kbd><kbd>&#8594;</kbd></div>
                     </div>
                     
-                    <div class="key-row reveal-node" style="transition-delay: 160ms;">
-                        <span class="key-desc">Prev / Next File</span>
+                    <div class="key-row reveal-node" style="transition-delay: 120ms;">
+                        <span class="key-desc">Previous / Next File</span>
                         <div class="key-combo"><kbd>PgUp</kbd><kbd>PgDn</kbd></div>
                     </div>
-                    
-                    <div class="key-row reveal-node" style="transition-delay: 200ms;">
-                        <span class="key-desc">Playlist Panel</span>
-                        <div class="key-combo"><kbd>L</kbd></div>
-                    </div>
-                    
-                    <div class="key-row reveal-node" style="transition-delay: 240ms;">
-                        <span class="key-desc">Chapters Panel</span>
-                        <div class="key-combo"><kbd>C</kbd></div>
-                    </div>
-                    
-                    <div class="key-row reveal-node" style="transition-delay: 280ms;">
-                        <span class="key-desc">Take Screenshot</span>
-                        <div class="key-combo"><kbd>S</kbd></div>
-                    </div>
-                    
-                    <div class="key-row reveal-node" style="transition-delay: 320ms;">
-                        <span class="key-desc">Speed -/+ 0.05x</span>
+
+                    <div class="key-row reveal-node" style="transition-delay: 150ms;">
+                        <span class="key-desc">Playback Speed (-/+ 0.05x)</span>
                         <div class="key-combo"><kbd>&lt;</kbd><kbd>&gt;</kbd></div>
                     </div>
                     
-                    <div class="key-row reveal-node" style="transition-delay: 360ms;">
-                        <span class="key-desc">Subtitle Sync</span>
+                    <div class="key-row reveal-node" style="transition-delay: 180ms;">
+                        <span class="key-desc">Toggle Playlist Menu</span>
+                        <div class="key-combo"><kbd>L</kbd></div>
+                    </div>
+                    
+                    <div class="key-row reveal-node" style="transition-delay: 210ms;">
+                        <span class="key-desc">Toggle Chapters Menu</span>
+                        <div class="key-combo"><kbd>C</kbd></div>
+                    </div>
+                    
+                    <div class="key-row reveal-node" style="transition-delay: 240ms;">
+                        <span class="key-desc">Instant Screenshot (to Pictures)</span>
+                        <div class="key-combo"><kbd>S</kbd></div>
+                    </div>
+
+                    <div class="key-row reveal-node" style="transition-delay: 270ms;">
+                        <span class="key-desc">Subtitle Sync Timing (-/+ 0.1s)</span>
                         <div class="key-combo"><kbd>G</kbd><kbd>H</kbd></div>
                     </div>
                     
-                    <div class="key-row reveal-node" style="transition-delay: 400ms;">
-                        <span class="key-desc">Subtitle Size</span>
+                    <div class="key-row reveal-node" style="transition-delay: 300ms;">
+                        <span class="key-desc">Subtitle Size Scaling</span>
                         <div class="key-combo"><kbd>Ctrl</kbd><kbd>+</kbd><kbd>-</kbd></div>
                     </div>
+
+                    <div class="key-row reveal-node" style="transition-delay: 330ms;">
+                        <span class="key-desc">Subtitle Vertical Position</span>
+                        <div class="key-combo"><kbd>Shift</kbd><kbd>+</kbd><kbd>-</kbd></div>
+                    </div>
                     
-                    <div class="key-row reveal-node" style="transition-delay: 440ms;">
-                        <span class="key-desc">Audio & Subs Menu</span>
+                    <div class="key-row reveal-node" style="transition-delay: 360ms;">
+                        <span class="key-desc">Quick Track &amp; Subtitle Menu</span>
                         <div class="key-combo"><kbd>Right Click</kbd></div>
+                    </div>
+
+                    <div class="key-row reveal-node" style="transition-delay: 390ms;">
+                        <span class="key-desc">Exit Fullscreen or Close Modal</span>
+                        <div class="key-combo"><kbd>Escape</kbd></div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
     
-    <!-- CTA Section -->
+    <!-- CTA / Download Section -->
     <section class="cta" id="download">
         <div class="container">
             <div class="cta-card reveal-node">
                 <h2>Perdanga Forever!</h2>
-                <p>github.com/PerdangaSoftware/Perdanga-VSP/releases</p>
+                <p>Fast, lightweight, and engineered for Windows 10 and 11.</p>
                 
-                <a href="https://github.com/PerdangaSoftware/Perdanga-VSP/releases/download/1.1/Perdanga.VSP.Setup.1.1.exe" class="btn-primary">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <a href="https://github.com/PerdangaSoftware/Perdanga-VSP/releases/download/1.1/Perdanga.VSP.Setup.1.1.exe" class="btn-primary" style="font-size: 15px; padding: 14px 28px;">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
                     </svg>
-                    <span>Download PerdangaVSP_Setup.exe</span>
+                    <span>Download Perdanga VSP Setup (.exe)</span>
                 </a>
 
                 <div class="cta-meta-note">
-                    Windows 10 / 11 (64-bit) &bull; Standalone Setup (~70 MB)
+                    Windows 10 / 11 (64-bit) &bull; Standalone Setup (~70 MB) &bull; Disk Space: ~200 MB
                 </div>
             </div>
         </div>
@@ -1318,7 +1374,7 @@
             <div class="footer-inner">
                 <div class="footer-left">
                     <div class="footer-logo">
-                        <img src="ico/GreenOrange.ico" alt="Logo">
+                        <img src="https://gitlab.com/perdanga/perdanga-vsp/-/raw/main/Screenshots/GreenOrange.ico?ref_type=heads" alt="Logo">
                         Perdanga VSP
                     </div>
                     <span class="footer-copy">Developed by Perdanga-Software</span>
@@ -1333,10 +1389,10 @@
         </div>
     </footer>
     
-    <!-- Scroll Reveal Animation Script -->
+    <!-- Scroll Reveal Animation Observer -->
     <script>
         const observerOptions = {
-            threshold: 0.12,
+            threshold: 0.1,
             rootMargin: '0px 0px -40px 0px'
         };
         
@@ -1366,9 +1422,7 @@
         });
     </script>
 
-    <!-- ============================================================= -->
-    <!-- 3D ASCII ENGINE: SCULPTURAL EMBLEM WITH EXPRESSIVE FEATURES   -->
-    <!-- ============================================================= -->
+    <!-- 3D Interactive ASCII Mascot Script -->
     <script>
     (function () {
         if (typeof THREE === 'undefined') return;
@@ -1379,12 +1433,11 @@
 
         const ctx = canvas.getContext('2d');
 
-        // 3D Scene
+        // 3D Scene setup
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
         camera.position.set(0, 0, 5.8);
 
-        // Offscreen WebGL buffer renderer
         const offCols = 68;
         const offRows = 42;
         const offRenderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true });
@@ -1394,7 +1447,7 @@
         const gl = offRenderer.getContext();
         const pixelData = new Uint8Array(offCols * offRows * 4);
 
-        // Soft studio lighting
+        // Lighting
         const ambientLight = new THREE.AmbientLight(0xffffff, 0.92);
         scene.add(ambientLight);
 
@@ -1402,12 +1455,10 @@
         dirLight.position.set(1.5, 2.0, 4.5);
         scene.add(dirLight);
 
-        // -------------------------------------------------------------
-        // 3D MODEL: CALIBRATED FACIAL FEATURES MATCHING ORIGINAL LOGO
-        // -------------------------------------------------------------
+        // 3D Sun Emblem Group
         const sunRoot = new THREE.Group();
 
-        // 1. Central terracotta disc with smooth rounded bevel
+        // 1. Terracotta Central Disc
         const faceShape = new THREE.Shape();
         faceShape.absarc(0, 0, 1.34, 0, Math.PI * 2, false);
         const faceGeo = new THREE.ExtrudeGeometry(faceShape, {
@@ -1418,7 +1469,7 @@
             bevelSegments: 3
         });
         const faceMat = new THREE.MeshStandardMaterial({
-            color: 0xD76038, // Warm terracotta
+            color: 0xD76038,
             roughness: 0.55,
             metalness: 0.04
         });
@@ -1426,9 +1477,9 @@
         faceMesh.position.z = -0.04;
         sunRoot.add(faceMesh);
 
-        // 2. Double sage rim
+        // 2. Sage Rim
         const sageMat = new THREE.MeshStandardMaterial({
-            color: 0x94AA90, // Sage green
+            color: 0x94AA90,
             roughness: 0.45,
             metalness: 0.15
         });
@@ -1438,7 +1489,7 @@
         rimMesh.position.z = 0.02;
         sunRoot.add(rimMesh);
 
-        // 3. 16 compact swirling flame rays
+        // 3. Flame Rays
         const rayShape = new THREE.Shape();
         rayShape.moveTo(-0.18, 0);
         rayShape.bezierCurveTo(-0.08, 0.22, 0.12, 0.38, 0.23, 0.60);
@@ -1470,23 +1521,21 @@
             sunRoot.add(rayMesh);
         }
 
-        // 4. Sculptural material for features (dark patinated bronze)
+        // 4. Facial Features (Bronze Material)
         const bronzeMat = new THREE.MeshStandardMaterial({
             color: 0x421A0E,
             roughness: 0.35,
             metalness: 0.30
         });
 
-        // =============================================================
-        // NOSE: slender vertical wedge with triangular left nostril wing
-        // =============================================================
+        // Nose
         const noseShape = new THREE.Shape();
-        noseShape.moveTo(-0.01, 0.40);   // slender top bridge apex
-        noseShape.lineTo(0.04, -0.15);    // bottom-right base edge
-        noseShape.lineTo(-0.14, -0.16);   // nostril base
-        noseShape.lineTo(-0.18, -0.12);   // distinct left nostril wing
-        noseShape.lineTo(-0.10, -0.06);   // nostril notch
-        noseShape.lineTo(-0.03, 0.08);    // bridge left edge
+        noseShape.moveTo(-0.01, 0.40);
+        noseShape.lineTo(0.04, -0.15);
+        noseShape.lineTo(-0.14, -0.16);
+        noseShape.lineTo(-0.18, -0.12);
+        noseShape.lineTo(-0.10, -0.06);
+        noseShape.lineTo(-0.03, 0.08);
         noseShape.closePath();
 
         const noseGeo = new THREE.ExtrudeGeometry(noseShape, {
@@ -1500,9 +1549,7 @@
         noseMesh.position.set(-0.01, 0.02, 0.06);
         sunRoot.add(noseMesh);
 
-        // =============================================================
-        // EYE: slanted almond cutout on wide cheek (x=0.38)
-        // =============================================================
+        // Eye
         const eyeShape = new THREE.Shape();
         eyeShape.absellipse(0, 0, 0.20, 0.11, 0, Math.PI * 2, false, 0);
         const eyeGeo = new THREE.ExtrudeGeometry(eyeShape, {
@@ -1517,11 +1564,9 @@
         eyeMesh.rotation.z = -0.14;
         sunRoot.add(eyeMesh);
 
-        // =============================================================
-        // TEARDROP: distinct volumetric droplet under eye
-        // =============================================================
+        // Teardrop
         const tearShape = new THREE.Shape();
-        tearShape.moveTo(0, 0.12); // teardrop apex
+        tearShape.moveTo(0, 0.12);
         tearShape.bezierCurveTo(0.06, 0.05, 0.09, -0.04, 0.07, -0.10);
         tearShape.bezierCurveTo(0.05, -0.15, -0.05, -0.15, -0.07, -0.10);
         tearShape.bezierCurveTo(-0.09, -0.04, -0.06, 0.05, 0, 0.12);
@@ -1534,7 +1579,7 @@
             bevelSegments: 3
         });
         const tearMat = new THREE.MeshStandardMaterial({
-            color: 0x36483A, // Deep glazed bronze
+            color: 0x36483A,
             roughness: 0.2,
             metalness: 0.5
         });
@@ -1542,26 +1587,16 @@
         tearMesh.position.set(0.42, -0.06, 0.07);
         sunRoot.add(tearMesh);
 
-        // =============================================================
-        // LIPS: Cupid's bow with double lobes and clefts
-        // =============================================================
+        // Lips
         const mouthShape = new THREE.Shape();
-        mouthShape.moveTo(-0.21, -0.36); // left corner
-        // Upper lip: left peak
+        mouthShape.moveTo(-0.21, -0.36);
         mouthShape.bezierCurveTo(-0.16, -0.29, -0.12, -0.27, -0.09, -0.27);
-        // Cupid's bow center dip
         mouthShape.bezierCurveTo(-0.05, -0.27, -0.02, -0.30, 0, -0.31);
-        // Right peak
         mouthShape.bezierCurveTo(0.02, -0.30, 0.05, -0.27, 0.09, -0.27);
-        // Into right corner
         mouthShape.bezierCurveTo(0.12, -0.27, 0.16, -0.29, 0.21, -0.36);
-        // Lower lip: right lobe
         mouthShape.bezierCurveTo(0.16, -0.42, 0.12, -0.45, 0.08, -0.45);
-        // Soft center cleft
         mouthShape.bezierCurveTo(0.03, -0.45, 0.01, -0.42, 0, -0.42);
-        // Left lobe
         mouthShape.bezierCurveTo(-0.01, -0.42, -0.03, -0.45, -0.08, -0.45);
-        // Return to left corner
         mouthShape.bezierCurveTo(-0.12, -0.45, -0.16, -0.42, -0.21, -0.36);
 
         const mouthGeo = new THREE.ExtrudeGeometry(mouthShape, {
@@ -1577,10 +1612,7 @@
 
         scene.add(sunRoot);
 
-        // Static initial state
-        sunRoot.rotation.set(0, 0, 0);
-
-        // Rotation controls
+        // Mouse Drag / Touch Rotation
         let isDragging = false;
         let prevPointer = { x: 0, y: 0 };
         let velocity = { x: 0, y: 0 };
@@ -1629,7 +1661,6 @@
         window.addEventListener('touchmove', onPointerMove, { passive: true });
         window.addEventListener('touchend', onPointerUp);
 
-        // Calibration: Perfect circular aspect
         function resizeCanvas() {
             const rect = viewport.getBoundingClientRect();
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1660,11 +1691,9 @@
                 if (Math.abs(velocity.y) < 0.00003) velocity.y = 0;
             }
 
-            // Render 3D scene to buffer
             offRenderer.render(scene, camera);
             gl.readPixels(0, 0, offCols, offRows, gl.RGBA, gl.UNSIGNED_BYTE, pixelData);
 
-            // Draw ASCII characters to canvas
             const w = canvas.width;
             const h = canvas.height;
             ctx.clearRect(0, 0, w, h);
@@ -1700,7 +1729,6 @@
 
                     let ch = '#';
 
-                    // Sage rays and rim
                     if (green >= red - 8 && green > 45 && !isTearZone) {
                         if (lum > 0.65) {
                             ch = '@';
@@ -1713,11 +1741,9 @@
                             ctx.fillStyle = '#688065';
                         }
                     } else if (isTearZone && green > red - 5) {
-                        // Teardrop
                         ch = lum > 0.40 ? '@' : '%';
                         ctx.fillStyle = lum > 0.40 ? '#C4E8D0' : '#608670';
                     } else if (isFeature) {
-                        // Nose, eye, and lips
                         if (lum > 0.38) {
                             ch = '@';
                             ctx.fillStyle = '#FFA884';
@@ -1726,7 +1752,6 @@
                             ctx.fillStyle = '#421A0E';
                         }
                     } else {
-                        // Terracotta face
                         if (lum > 0.68) {
                             ch = '#';
                             ctx.fillStyle = '#FFAA88';
