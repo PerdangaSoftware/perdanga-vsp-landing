@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Perdanga VSP</title>
-    <meta name="description" content="Perdanga VSP — a native C++ media player built with libmpv and D3D11 hardware rendering.">
+    <meta name="description" content="Perdanga VSP — a native C++20 media player built with libmpv, D3D11, and Ultralight 2.0.">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -959,7 +959,7 @@
             <a href="#" class="nav-logo">
                 <img src="ico/GreenOrange.ico" alt="Logo">
                 <span>Perdanga VSP</span>
-                <span class="nav-badge">v1.2</span>
+                <span class="nav-badge">v1.4</span>
             </a>
             <div class="nav-links">
                 <a href="#screenshots">Interface</a>
@@ -973,8 +973,8 @@
                         </svg>
                         GitHub
                     </a>
-                    <a href="https://gitlab.com/perdanga/perdanga-vsp" target="_blank" class="nav-cta" title="GitLab Repository">
-                        GitLab
+                    <a href="https://github.com/PerdangaSoftware/Perdanga-VSP/releases" target="_blank" class="nav-cta" title="GitHub Releases">
+                        Releases
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M7 17L17 7M17 7H7M17 7V17"/>
                         </svg>
@@ -997,7 +997,7 @@
                 <div class="hero-col-content reveal-node" style="transition-delay: 140ms;">
                     <div class="hero-badge">
                         <span class="pulse-dot"></span>
-                        Setup: ~38 MB | Disk Space: ~125 MB
+                        v1.4 &bull; Setup: ~52 MB &bull; RAM: ~65–100 MB
                     </div>
                     
                     <h1>
@@ -1005,7 +1005,7 @@
                     </h1>
                     
                     <p class="hero-subtitle">
-                        A native C++ media player built with libmpv and D3D11 hardware rendering.
+                        Native C++20 media player with libmpv, D3D11 hardware rendering, and Ultralight 2.0 UI.
                     </p>
                     
                     <div class="hero-actions">
@@ -1045,7 +1045,7 @@
                         <div class="screenshot-card-header-left">
                             <span class="screenshot-tag">Playlist Engine</span>
                             <h3>Media Playlist &amp; Chapter Navigation</h3>
-                            <p>Automatic playlist ordering, next-file playback, and easy chapter skipping.</p>
+                            <p>Automatic folder playlist, seamless track switching, and instant chapter skipping.</p>
                         </div>
                         <div class="screenshot-hotkey-badge">
                             <kbd>L</kbd> Playlist &nbsp;&bull;&nbsp; <kbd>C</kbd> Chapters
@@ -1061,8 +1061,8 @@
                     <div class="screenshot-card-header">
                         <div class="screenshot-card-header-left">
                             <span class="screenshot-tag">Timeline</span>
-                            <h3>Video-Frame Preview</h3>
-                            <p>Hover over the timeline to preview exact video frames, millisecond timestamps, and chapter tags.</p>
+                            <h3>In-Memory Frame Preview</h3>
+                            <p>60+ FPS YouTube-style storyboard preview with millisecond timestamps, frame numbers, and chapter titles.</p>
                         </div>
                         <div class="screenshot-hotkey-badge">
                             Video Frame
@@ -1077,9 +1077,9 @@
                 <div class="screenshot-item reveal-node" style="transition-delay: 200ms;">
                     <div class="screenshot-card-header">
                         <div class="screenshot-card-header-left">
-                            <span class="screenshot-tag">Multiplexing</span>
-                            <h3>Audio &amp; Subtitle Selection</h3>
-                            <p>Instant multi-channel stream switching, subtitle styling, and audio timing adjustment.</p>
+                            <span class="screenshot-tag">Tracks</span>
+                            <h3>Audio &amp; Subtitle Control</h3>
+                            <p>Instant track switching, external .srt/.ass/.mka loading, sync delay, and 150% volume boost.</p>
                         </div>
                         <div class="screenshot-hotkey-badge">
                             <kbd>Right Click</kbd> Menu
@@ -1101,7 +1101,7 @@
                     <span class="section-header label" style="margin-bottom: 8px;">Architecture</span>
                     <h2 class="reveal-node">Pure performance.</h2>
                     <p class="reveal-node" style="transition-delay: 80ms;">
-                        Built on pure C++20 and libmpv. Video frames render directly into the native Win32 window with hardware synchronization.
+                        Single native C++20 process with libmpv and Ultralight 2.0 WebCore. Zero Chromium helpers, no external runtime needed.
                     </p>
                     
                     <div class="features-intro-meta reveal-node" style="transition-delay: 140ms;">
@@ -1111,15 +1111,15 @@
                         </div>
                         <div class="meta-stat-row">
                             <span>Playback Engine</span>
-                            <span>libmpv</span>
+                            <span>libmpv (D3D11)</span>
                         </div>
                         <div class="meta-stat-row">
-                            <span>Video Output</span>
-                            <span>Direct3D 11 Hardware Output</span>
+                            <span>UI Engine</span>
+                            <span>Ultralight 2.0 WebCore</span>
                         </div>
                         <div class="meta-stat-row">
-                            <span>UI Runtime</span>
-                            <span>WebView2</span>
+                            <span>Memory Usage</span>
+                            <span>~65–100 MB (1 process)</span>
                         </div>
                     </div>
                 </div>
@@ -1133,13 +1133,13 @@
                                 <polygon points="10 9 15 12 10 15"/>
                             </svg>
                         </div>
-                        <h3>Direct3D 11 Native Output</h3>
-                        <p>Video rendered directly into the native Win32 window via <code>libmpv</code> with hardware VSync synchronization.</p>
+                        <h3>Direct3D 11 &amp; 4K Remux Playback</h3>
+                        <p>Hardware video rendered straight into Win32 via <code>libmpv</code> with VSync, display-resample interpolation, and smooth 50GB+ remux handling.</p>
                         
                         <div class="format-pills">
                             <span class="format-pill">D3D11 Hardware VSync</span>
                             <span class="format-pill">Display-Resample</span>
-                            <span class="format-pill">Native Win32 Frame</span>
+                            <span class="format-pill">50GB+ 4K Remux</span>
                         </div>
                     </div>
                     
@@ -1150,8 +1150,8 @@
                                 <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
                             </svg>
                         </div>
-                        <h3>Transparent Glass UI</h3>
-                        <p>Built with WebView2, featuring blur effects, custom accent colors, and seamless custom window frames.</p>
+                        <h3>Ultralight Glass UI</h3>
+                        <p>In-process WebKit packed into binary <code>ui.pak</code> with blur, custom accent colors, and native color picker.</p>
                     </div>
                     
                     <!-- Feature 3 -->
@@ -1161,8 +1161,8 @@
                                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                             </svg>
                         </div>
-                        <h3>Single-Instance Architecture</h3>
-                        <p>Opening files from File Explorer immediately routes them into the active running instance with no duplicate processes taking up memory.</p>
+                        <h3>Zero-Disk Frame Preview</h3>
+                        <p>In-RAM BMP thumbnails, 120-slot LRU cache, directional prefetch, and artifact-free drag scrubbing.</p>
                     </div>
                     
                     <!-- Feature 4 -->
@@ -1173,13 +1173,13 @@
                                 <path d="M3 9h18M9 21V9"/>
                             </svg>
                         </div>
-                        <h3>Full Subtitle &amp; Audio Engine</h3>
-                        <p>Switch embedded audio and subtitle tracks on the fly, adjust delay (<code>-0.1s / +0.1s</code>), customize vertical positioning, scale font size, and load external <code>.srt</code>, <code>.vtt</code>, and <code>.ass</code> files with ease.</p>
+                        <h3>Audio &amp; Subtitle Engine</h3>
+                        <p>Switch embedded tracks, load external <code>.srt</code>, <code>.vtt</code>, <code>.ass</code>, and <code>.mka</code> files, adjust sync (<code>-0.1s / +0.1s</code>), scale subtitles, and boost volume to 150%.</p>
                         <div class="format-pills">
                             <span class="format-pill">Sync -0.1s / +0.1s</span>
-                            <span class="format-pill">Vertical Position Adjust</span>
-                            <span class="format-pill">Font Scaling</span>
-                            <span class="format-pill">External File Loader</span>
+                            <span class="format-pill">External Sub &amp; Audio</span>
+                            <span class="format-pill">150% Volume Boost</span>
+                            <span class="format-pill">Subtitle Styling</span>
                         </div>
                     </div>
                 </div>
@@ -1267,6 +1267,16 @@
                         <span class="key-desc">Adjust Speed (-/+ 0.05x)</span>
                         <div class="key-combo"><kbd>&lt;</kbd><kbd>&gt;</kbd></div>
                     </div>
+
+                    <div class="key-row reveal-node" style="transition-delay: 165ms;">
+                        <span class="key-desc">Volume -/+ 5% (up to 150%)</span>
+                        <div class="key-combo"><kbd>&#8593;</kbd><kbd>&#8595;</kbd></div>
+                    </div>
+
+                    <div class="key-row reveal-node" style="transition-delay: 175ms;">
+                        <span class="key-desc">Mute / Unmute</span>
+                        <div class="key-combo"><kbd>M</kbd></div>
+                    </div>
                     
                     <div class="key-row reveal-node" style="transition-delay: 180ms;">
                         <span class="key-desc">Toggle Playlist Menu</span>
@@ -1319,15 +1329,15 @@
                 <h2>Perdanga Forever!</h2>
                 <p>github.com/PerdangaSoftware/Perdanga-VSP/releases</p>
                 
-                <a href="https://github.com/PerdangaSoftware/Perdanga-VSP/releases/download/1.2/PerdangaVSP_Setup.exe" class="btn-primary" style="font-size: 15px; padding: 14px 28px;">
+                <a href="https://github.com/PerdangaSoftware/Perdanga-VSP/releases/download/1.4/PerdangaVSP_Setup.exe" class="btn-primary" style="font-size: 15px; padding: 14px 28px;">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
                     </svg>
-                    <span>Download PerdangaVSP_Setup.exe</span>
+                    <span>Download PerdangaVSP_Setup.exe (v1.4)</span>
                 </a>
 
                 <div class="cta-meta-note">
-                    Windows 10 / 11 (64-bit) &bull; Standalone Setup (~70 MB)
+                    Windows 10 / 11 (64-bit) &bull; Standalone Setup (~52 MB) &bull; Self-Contained Runtime
                 </div>
             </div>
         </div>
@@ -1342,11 +1352,11 @@
                         <img src="ico/GreenOrange.ico" alt="Logo">
                         Perdanga VSP
                     </div>
-                    <span class="footer-copy">Developed by Perdanga-Software</span>
+                    <span class="footer-copy">Developed by Perdanga Software</span>
                 </div>
                 <div class="footer-links">
                     <a href="https://github.com/PerdangaSoftware/Perdanga-VSP" target="_blank">GitHub</a>
-                    <a href="https://gitlab.com/perdanga/perdanga-vsp" target="_blank">GitLab</a>
+                    <a href="https://github.com/PerdangaSoftware/Perdanga-VSP/releases" target="_blank">Releases</a>
                     <a href="https://www.youtube.com/@thegreatperdanga" target="_blank">YouTube</a>
                     <a href="https://boosty.to/divizion/donate" target="_blank">Boosty</a>
                 </div>
