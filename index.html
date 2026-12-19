@@ -16,28 +16,28 @@
 
     <style>
         :root {
-            /* Signature Green & Orange Palette */
-            --bg: #0C1314;
-            --bg-warm: #101819;
-            --surface: #141F20;
-            --surface-hover: #182627;
-            
-            --border: rgba(163, 184, 165, 0.14);
+            --bg: #0A1011;
+            --bg-warm: #0D1415;
+            --surface: #111A1B;
+            --surface-hover: #162224;
+
+            --border: rgba(163, 184, 165, 0.13);
+            --border-strong: rgba(163, 184, 165, 0.28);
             --border-dark: rgba(163, 184, 165, 0.07);
-            
+
             --text-primary: #F4F6F4;
             --text-secondary: #9BAEA0;
-            --text-muted: #5E7266;
-            
-            --accent: #D76038;         /* Terracotta sun */
-            --accent-hover: #E36E46;   
-            --accent-sage: #A3B899;    /* Sage rays */
-            --accent-glow: rgba(215, 96, 56, 0.22);
-            
+            --text-muted: #64786C;
+
+            --accent: #D76038;
+            --accent-hover: #E36E46;
+            --accent-sage: #A3B899;
+            --accent-glow: rgba(215, 96, 56, 0.26);
+
             --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             --font-display: 'Space Grotesk', sans-serif;
             --font-mono: 'JetBrains Mono', monospace;
-            
+
             --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
         }
         
@@ -72,60 +72,37 @@
             padding: 0 28px;
         }
         
-        /* Diffuse ambient background */
-        .ambient-bg {
-            position: fixed;
-            inset: 0;
+        .hero-grid-bg {
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 680px;
             pointer-events: none;
             z-index: -1;
-            overflow: hidden;
+            background-image:
+                linear-gradient(to right, rgba(163, 184, 165, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(163, 184, 165, 0.035) 1px, transparent 1px);
+            background-size: 56px 56px;
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75) 0%, transparent 100%);
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75) 0%, transparent 100%);
         }
-        
-        .ambient-blob {
-            position: absolute;
-            width: 950px;
-            height: 950px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(215, 96, 56, 0.05) 0%, transparent 68%);
-            top: -250px;
-            right: -150px;
-            animation: float 30s ease-in-out infinite;
-        }
-        
-        .ambient-blob-2 {
-            position: absolute;
-            width: 750px;
-            height: 750px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(163, 184, 165, 0.04) 0%, transparent 68%);
-            bottom: 8%;
-            left: -180px;
-            animation: float 35s ease-in-out infinite reverse;
-        }
-        
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(35px, 25px) scale(1.04); }
-        }
-        
-        /* Navigation */
+
         nav {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
             z-index: 100;
-            background: rgba(12, 19, 20, 0.88);
+            background: rgba(10, 16, 17, 0.86);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border);
         }
-        
+
         .nav-inner {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            height: 70px;
+            height: 64px;
             max-width: 1440px;
             margin: 0 auto;
             padding: 0 28px;
@@ -210,47 +187,48 @@
             box-shadow: 0 6px 20px var(--accent-glow);
         }
         
-        /* Hero Section */
         .hero {
-            padding: 135px 0 75px;
+            padding: 124px 0 84px;
             position: relative;
         }
-        
+
         .hero-trio-grid {
             display: grid;
-            grid-template-columns: 1.15fr 1fr 0.85fr;
-            gap: 28px;
+            grid-template-columns: 1.18fr 1fr 0.86fr;
+            gap: 32px;
             align-items: center;
         }
-        
+
         .hero-screenshot {
             width: 100%;
             height: auto;
             display: block;
             border-radius: 14px;
             border: 1px solid var(--border);
-            box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.85);
-            transition: transform 0.3s var(--ease-spring);
+            box-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+            transition: transform 0.35s var(--ease-spring), border-color 0.25s ease;
         }
 
         .hero-screenshot:hover {
             transform: translateY(-3px);
+            border-color: var(--border-strong);
         }
 
         .hero-badge {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 5px 12px;
+            padding: 6px 13px;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 9999px;
             font-family: var(--font-mono);
             font-size: 11.5px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--accent-sage);
-            margin-bottom: 18px;
-            letter-spacing: 0.03em;
+            margin-bottom: 20px;
+            letter-spacing: 0.02em;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
         }
 
         .pulse-dot {
@@ -260,26 +238,27 @@
             background: var(--accent);
             box-shadow: 0 0 8px var(--accent);
         }
-        
+
         .hero h1 {
             font-family: var(--font-display);
-            font-size: clamp(38px, 4.2vw, 56px);
+            font-size: clamp(40px, 4.4vw, 58px);
             font-weight: 700;
             letter-spacing: -0.04em;
-            line-height: 1.05;
+            line-height: 1.03;
             margin-bottom: 18px;
         }
-        
+
         .hero h1 em {
             font-style: normal;
             color: var(--accent);
         }
-        
+
         .hero-subtitle {
             font-size: 15.5px;
             color: var(--text-secondary);
-            margin: 0 0 26px;
+            margin: 0 0 28px;
             line-height: 1.6;
+            max-width: 420px;
         }
 
         .hero-actions {
@@ -288,7 +267,7 @@
             gap: 12px;
             flex-wrap: wrap;
         }
-        
+
         .btn-primary {
             display: inline-flex;
             align-items: center;
@@ -296,7 +275,7 @@
             padding: 12px 22px;
             background: var(--accent);
             color: #FFFFFF;
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.16);
             border-radius: 11px;
             font-family: var(--font-sans);
             font-size: 14px;
@@ -304,32 +283,58 @@
             text-decoration: none;
             cursor: pointer;
             transition: all 0.25s var(--ease-spring);
-            box-shadow: 0 10px 24px -8px var(--accent-glow);
+            box-shadow: 0 10px 26px -8px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.18);
             white-space: nowrap;
         }
-        
+
         .btn-primary:hover {
             background: var(--accent-hover);
             transform: translateY(-2px);
-            box-shadow: 0 14px 30px -8px var(--accent-glow);
+            box-shadow: 0 16px 32px -8px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.22);
         }
 
-        /* 3D ASCII Card */
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 12px 18px;
+            background: var(--surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            font-family: var(--font-sans);
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.25s var(--ease-spring);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            white-space: nowrap;
+        }
+
+        .btn-secondary:hover {
+            background: var(--surface-hover);
+            border-color: var(--border-strong);
+            color: var(--accent-sage);
+            transform: translateY(-2px);
+        }
+
         .ascii-card-clean {
             position: relative;
-            background: radial-gradient(circle at 50% 50%, #152425 0%, #0c1415 100%);
+            background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 18px;
-            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+            border-radius: 16px;
+            box-shadow: 0 24px 56px -18px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: border-color 0.3s ease;
+            transition: border-color 0.3s ease, transform 0.35s var(--ease-spring);
         }
 
         .ascii-card-clean:hover {
-            border-color: rgba(163, 184, 165, 0.3);
+            border-color: var(--border-strong);
+            transform: translateY(-2px);
         }
 
         .ascii-viewport-stage {
@@ -570,15 +575,26 @@
         .bento-card {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 30px;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
             transition: all 0.3s var(--ease-spring);
         }
-        
+
         .bento-card:hover {
             background: var(--surface-hover);
-            border-color: var(--accent-sage);
+            border-color: var(--border-strong);
             transform: translateY(-2px);
+        }
+
+        .bento-card code {
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            color: var(--accent-sage);
+            background: rgba(163, 184, 165, 0.08);
+            border: 1px solid rgba(163, 184, 165, 0.14);
+            padding: 1px 6px;
+            border-radius: 5px;
         }
         
         .bento-card.large {
@@ -901,6 +917,9 @@
                 order: 2;
                 text-align: center;
             }
+            .hero-subtitle {
+                margin: 0 auto 28px;
+            }
             .hero-col-emblem {
                 order: 3;
                 grid-column: span 1;
@@ -947,11 +966,7 @@
     </style>
 </head>
 <body>
-    <!-- Diffuse ambient background -->
-    <div class="ambient-bg">
-        <div class="ambient-blob"></div>
-        <div class="ambient-blob-2"></div>
-    </div>
+    <div class="hero-grid-bg"></div>
     
     <!-- Navigation -->
     <nav>
@@ -997,7 +1012,7 @@
                 <div class="hero-col-content reveal-node" style="transition-delay: 140ms;">
                     <div class="hero-badge">
                         <span class="pulse-dot"></span>
-                        v1.4 &bull; Setup: ~52 MB &bull; RAM: ~65–100 MB
+                        v1.4 &bull; Setup: ~52 MB &bull; Disk: 186 MB
                     </div>
                     
                     <h1>
@@ -1014,6 +1029,9 @@
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
                             </svg>
                             Download Installer (x64)
+                        </a>
+                        <a href="https://github.com/PerdangaSoftware/Perdanga-VSP/releases/tag/1.4" target="_blank" class="btn-secondary">
+                            Release Notes
                         </a>
                     </div>
                 </div>
@@ -1337,7 +1355,7 @@
                 </a>
 
                 <div class="cta-meta-note">
-                    Windows 10 / 11 (64-bit) &bull; Standalone Setup (~52 MB) &bull; Self-Contained Runtime
+                    Windows 10 / 11 (64-bit) &bull; Setup: ~52 MB &bull; Disk Space: 186 MB
                 </div>
             </div>
         </div>
