@@ -194,7 +194,7 @@
 
         .hero-trio-grid {
             display: grid;
-            grid-template-columns: 1.18fr 1fr 0.86fr;
+            grid-template-columns: 1.26fr 0.98fr 0.82fr;
             gap: 32px;
             align-items: center;
         }
@@ -206,6 +206,7 @@
             border-radius: 14px;
             border: 1px solid var(--border);
             box-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+            image-rendering: -webkit-optimize-contrast;
             transition: transform 0.35s var(--ease-spring), border-color 0.25s ease;
         }
 
@@ -886,7 +887,7 @@
         
         .reveal-node.revealed {
             opacity: 1;
-            transform: translateY(0);
+            transform: none;
         }
         
         /* Responsive */
@@ -1005,7 +1006,7 @@
             <div class="hero-trio-grid">
                 <!-- 1. Left: Main Window Screenshot -->
                 <div class="hero-col-window reveal-node" style="transition-delay: 80ms;">
-                    <img src="screenshots/MainMenu.png" alt="Perdanga VSP Main Window" class="hero-screenshot">
+                    <img src="screenshots/MainMenu.png" srcset="screenshots/MainMenu-1x.png 1x, screenshots/MainMenu.png 2x" width="1021" height="569" alt="Perdanga VSP Main Window" class="hero-screenshot">
                 </div>
 
                 <!-- 2. Center: Description & Call-To-Action -->
