@@ -1517,12 +1517,11 @@
 
         // Nose
         const noseShape = new THREE.Shape();
-        noseShape.moveTo(-0.02, 0.28);
-        noseShape.lineTo(0.05, -0.12);
-        noseShape.lineTo(-0.12, -0.15);
-        noseShape.lineTo(-0.16, -0.10);
-        noseShape.lineTo(-0.09, -0.04);
-        noseShape.lineTo(-0.05, 0.12);
+        noseShape.moveTo(0.04, 0.24);
+        noseShape.quadraticCurveTo(0.06, 0.04, 0.09, -0.10);
+        noseShape.quadraticCurveTo(0.02, -0.16, -0.14, -0.14);
+        noseShape.quadraticCurveTo(-0.22, -0.11, -0.19, -0.05);
+        noseShape.quadraticCurveTo(-0.10, 0.02, -0.02, 0.16);
         noseShape.closePath();
 
         const noseGeo = new THREE.ExtrudeGeometry(noseShape, {
