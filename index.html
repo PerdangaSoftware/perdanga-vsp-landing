@@ -10,9 +10,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="icon" href="ico/GreenOrange.ico" type="image/x-icon">
-    
-    <!-- Three.js for 3D ASCII emblem -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
     <style>
         :root {
@@ -194,8 +191,8 @@
 
         .hero-trio-grid {
             display: grid;
-            grid-template-columns: 1.26fr 0.98fr 0.82fr;
-            gap: 32px;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 48px;
             align-items: center;
         }
 
@@ -318,45 +315,6 @@
             border-color: var(--border-strong);
             color: var(--accent-sage);
             transform: translateY(-2px);
-        }
-
-        .ascii-card-clean {
-            position: relative;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            box-shadow: 0 24px 56px -18px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: border-color 0.3s ease, transform 0.35s var(--ease-spring);
-        }
-
-        .ascii-card-clean:hover {
-            border-color: var(--border-strong);
-            transform: translateY(-2px);
-        }
-
-        .ascii-viewport-stage {
-            position: relative;
-            width: 100%;
-            height: 340px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            user-select: none;
-            touch-action: none;
-            cursor: grab;
-        }
-
-        .ascii-viewport-stage:active {
-            cursor: grabbing;
-        }
-
-        #asciiCanvas {
-            display: block;
-            image-rendering: pixelated;
         }
 
         /* Screenshots / Interface Showcase */
@@ -892,15 +850,6 @@
         
         /* Responsive */
         @media (max-width: 1200px) {
-            .hero-trio-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-            .hero-col-emblem {
-                grid-column: span 2;
-                max-width: 480px;
-                margin: 0 auto;
-                width: 100%;
-            }
             .formats-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -920,10 +869,6 @@
             }
             .hero-subtitle {
                 margin: 0 auto 28px;
-            }
-            .hero-col-emblem {
-                order: 3;
-                grid-column: span 1;
             }
             .hero-actions {
                 justify-content: center;
@@ -1034,15 +979,6 @@
                         <a href="https://github.com/PerdangaSoftware/Perdanga-VSP/releases/tag/1.4" target="_blank" class="btn-secondary">
                             Release Notes
                         </a>
-                    </div>
-                </div>
-
-                <!-- 3. Right: Interactive 3D ASCII Emblem -->
-                <div class="hero-col-emblem reveal-node" style="transition-delay: 200ms;">
-                    <div class="ascii-card-clean">
-                        <div class="ascii-viewport-stage" id="emblemViewport">
-                            <canvas id="asciiCanvas"></canvas>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -1412,353 +1348,6 @@
                 }
             });
         });
-    </script>
-
-    <!-- 3D Interactive ASCII Mascot Script -->
-    <script>
-    (function () {
-        if (typeof THREE === 'undefined') return;
-
-        const viewport = document.getElementById('emblemViewport');
-        const canvas = document.getElementById('asciiCanvas');
-        if (!viewport || !canvas) return;
-
-        const ctx = canvas.getContext('2d');
-
-        // 3D Scene setup
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-        camera.position.set(0, 0, 5.8);
-
-        const offCols = 68;
-        const offRows = 42;
-        const offRenderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true });
-        offRenderer.setSize(offCols, offRows);
-        offRenderer.setClearColor(0x000000, 0);
-
-        const gl = offRenderer.getContext();
-        const pixelData = new Uint8Array(offCols * offRows * 4);
-
-        // Lighting
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
-        scene.add(ambientLight);
-
-        const dirLight = new THREE.DirectionalLight(0xffffff, 0.95);
-        dirLight.position.set(1.0, 1.4, 5.0);
-        scene.add(dirLight);
-
-        const backLight = new THREE.DirectionalLight(0xFFD8C2, 0.50);
-        backLight.position.set(-1.2, -0.8, -4.5);
-        scene.add(backLight);
-
-        // 3D Sun Emblem Group
-        const sunRoot = new THREE.Group();
-
-        // 1. Terracotta Central Disc (solid biconvex medallion)
-        const faceGeo = new THREE.SphereGeometry(1.38, 48, 32);
-        faceGeo.scale(1, 1, 0.24);
-        const faceMat = new THREE.MeshStandardMaterial({
-            color: 0xD76038,
-            roughness: 0.55,
-            metalness: 0.04
-        });
-        const faceMesh = new THREE.Mesh(faceGeo, faceMat);
-        sunRoot.add(faceMesh);
-
-        // 2. Sage Rim (centered at z=0, overlapping disc edge seamlessly)
-        const sageMat = new THREE.MeshStandardMaterial({
-            color: 0x94AA90,
-            roughness: 0.45,
-            metalness: 0.12
-        });
-
-        const rimGeo = new THREE.TorusGeometry(1.38, 0.11, 20, 64);
-        const rimMesh = new THREE.Mesh(rimGeo, sageMat);
-        sunRoot.add(rimMesh);
-
-        // 3. Flame Rays (centered at z=0, rooted inside rim)
-        const rayShape = new THREE.Shape();
-        rayShape.moveTo(-0.18, 0);
-        rayShape.bezierCurveTo(-0.08, 0.22, 0.12, 0.38, 0.23, 0.60);
-        rayShape.bezierCurveTo(0.27, 0.72, 0.16, 0.84, 0.06, 0.88);
-        rayShape.bezierCurveTo(0.08, 0.70, 0.04, 0.54, -0.04, 0.38);
-        rayShape.bezierCurveTo(-0.12, 0.22, -0.16, 0.10, -0.18, 0);
-
-        const rayGeo = new THREE.ExtrudeGeometry(rayShape, {
-            steps: 2,
-            depth: 0.12,
-            bevelEnabled: true,
-            bevelThickness: 0.03,
-            bevelSize: 0.025,
-            bevelSegments: 2
-        });
-        rayGeo.center();
-
-        const rayCount = 16;
-        const radius = 1.60;
-        for (let i = 0; i < rayCount; i++) {
-            const angle = (i * Math.PI * 2) / rayCount;
-            const rayMesh = new THREE.Mesh(rayGeo, sageMat);
-            rayMesh.position.x = Math.cos(angle) * radius;
-            rayMesh.position.y = Math.sin(angle) * radius;
-            rayMesh.position.z = 0;
-            rayMesh.rotation.z = angle - Math.PI / 2;
-            const s = (i % 2 === 0) ? 1.02 : 0.96;
-            rayMesh.scale.set(s, s, s);
-            sunRoot.add(rayMesh);
-        }
-
-        // 4. Facial Features (Bronze Material, rooted inside convex disc)
-        const bronzeMat = new THREE.MeshStandardMaterial({
-            color: 0x260C05,
-            roughness: 0.48,
-            metalness: 0.12
-        });
-
-        // Nose
-        const noseShape = new THREE.Shape();
-        noseShape.moveTo(0.04, 0.24);
-        noseShape.quadraticCurveTo(0.06, 0.04, 0.09, -0.10);
-        noseShape.quadraticCurveTo(0.02, -0.16, -0.14, -0.14);
-        noseShape.quadraticCurveTo(-0.22, -0.11, -0.19, -0.05);
-        noseShape.quadraticCurveTo(-0.10, 0.02, -0.02, 0.16);
-        noseShape.closePath();
-
-        const noseGeo = new THREE.ExtrudeGeometry(noseShape, {
-            depth: 0.16,
-            bevelEnabled: true,
-            bevelThickness: 0.025,
-            bevelSize: 0.02,
-            bevelSegments: 3
-        });
-        const noseMesh = new THREE.Mesh(noseGeo, bronzeMat);
-        noseMesh.position.set(-0.01, 0.02, 0.22);
-        sunRoot.add(noseMesh);
-
-        // Eye
-        const eyeShape = new THREE.Shape();
-        eyeShape.absellipse(0, 0, 0.20, 0.11, 0, Math.PI * 2, false, 0);
-        const eyeGeo = new THREE.ExtrudeGeometry(eyeShape, {
-            depth: 0.15,
-            bevelEnabled: true,
-            bevelThickness: 0.02,
-            bevelSize: 0.015,
-            bevelSegments: 2
-        });
-        const eyeMesh = new THREE.Mesh(eyeGeo, bronzeMat);
-        eyeMesh.position.set(0.38, 0.24, 0.21);
-        eyeMesh.rotation.z = -0.14;
-        sunRoot.add(eyeMesh);
-
-        // Teardrop
-        const tearShape = new THREE.Shape();
-        tearShape.moveTo(0, 0.12);
-        tearShape.bezierCurveTo(0.06, 0.05, 0.09, -0.04, 0.07, -0.10);
-        tearShape.bezierCurveTo(0.05, -0.15, -0.05, -0.15, -0.07, -0.10);
-        tearShape.bezierCurveTo(-0.09, -0.04, -0.06, 0.05, 0, 0.12);
-
-        const tearGeo = new THREE.ExtrudeGeometry(tearShape, {
-            depth: 0.16,
-            bevelEnabled: true,
-            bevelThickness: 0.025,
-            bevelSize: 0.02,
-            bevelSegments: 3
-        });
-        const tearMat = new THREE.MeshStandardMaterial({
-            color: 0x265947,
-            roughness: 0.25,
-            metalness: 0.35
-        });
-        const tearMesh = new THREE.Mesh(tearGeo, tearMat);
-        tearMesh.position.set(0.42, -0.06, 0.21);
-        sunRoot.add(tearMesh);
-
-        // Lips
-        const mouthShape = new THREE.Shape();
-        mouthShape.moveTo(-0.21, -0.36);
-        mouthShape.bezierCurveTo(-0.16, -0.29, -0.12, -0.27, -0.09, -0.27);
-        mouthShape.bezierCurveTo(-0.05, -0.27, -0.02, -0.30, 0, -0.31);
-        mouthShape.bezierCurveTo(0.02, -0.30, 0.05, -0.27, 0.09, -0.27);
-        mouthShape.bezierCurveTo(0.12, -0.27, 0.16, -0.29, 0.21, -0.36);
-        mouthShape.bezierCurveTo(0.16, -0.42, 0.12, -0.45, 0.08, -0.45);
-        mouthShape.bezierCurveTo(0.03, -0.45, 0.01, -0.42, 0, -0.42);
-        mouthShape.bezierCurveTo(-0.01, -0.42, -0.03, -0.45, -0.08, -0.45);
-        mouthShape.bezierCurveTo(-0.12, -0.45, -0.16, -0.42, -0.21, -0.36);
-
-        const mouthGeo = new THREE.ExtrudeGeometry(mouthShape, {
-            depth: 0.16,
-            bevelEnabled: true,
-            bevelThickness: 0.025,
-            bevelSize: 0.02,
-            bevelSegments: 3
-        });
-        const mouthMesh = new THREE.Mesh(mouthGeo, bronzeMat);
-        mouthMesh.position.set(-0.01, -0.02, 0.21);
-        sunRoot.add(mouthMesh);
-
-        scene.add(sunRoot);
-
-        // Mouse Drag / Touch Rotation
-        let isDragging = false;
-        let prevPointer = { x: 0, y: 0 };
-        let velocity = { x: 0, y: 0 };
-
-        const MAX_VELOCITY = 0.015;
-        const DAMPING = 0.90;
-
-        function clampSpeed(val, max) {
-            return Math.max(-max, Math.min(max, val));
-        }
-
-        function onPointerDown(e) {
-            isDragging = true;
-            const x = e.clientX || (e.touches && e.touches[0].clientX) || 0;
-            const y = e.clientY || (e.touches && e.touches[0].clientY) || 0;
-            prevPointer = { x, y };
-            velocity = { x: 0, y: 0 };
-        }
-
-        function onPointerMove(e) {
-            if (!isDragging) return;
-            const x = e.clientX || (e.touches && e.touches[0].clientX) || 0;
-            const y = e.clientY || (e.touches && e.touches[0].clientY) || 0;
-            const dx = x - prevPointer.x;
-            const dy = y - prevPointer.y;
-
-            const rotSpeed = 0.007;
-            sunRoot.rotation.y += dx * rotSpeed;
-            sunRoot.rotation.x += dy * rotSpeed;
-
-            velocity.x = clampSpeed(dy * 0.004, MAX_VELOCITY);
-            velocity.y = clampSpeed(dx * 0.004, MAX_VELOCITY);
-
-            prevPointer = { x, y };
-        }
-
-        function onPointerUp() {
-            isDragging = false;
-        }
-
-        viewport.addEventListener('mousedown', onPointerDown);
-        window.addEventListener('mousemove', onPointerMove);
-        window.addEventListener('mouseup', onPointerUp);
-
-        viewport.addEventListener('touchstart', onPointerDown, { passive: true });
-        window.addEventListener('touchmove', onPointerMove, { passive: true });
-        window.addEventListener('touchend', onPointerUp);
-
-        function resizeCanvas() {
-            const rect = viewport.getBoundingClientRect();
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            canvas.width = rect.width * dpr;
-            canvas.height = rect.height * dpr;
-            canvas.style.width = rect.width + 'px';
-            canvas.style.height = rect.height + 'px';
-
-            const cellW = rect.width / offCols;
-            const cellH = rect.height / offRows;
-            camera.aspect = (offCols * cellW) / (offRows * cellH);
-            camera.updateProjectionMatrix();
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        function renderFrame() {
-            requestAnimationFrame(renderFrame);
-
-            if (!isDragging) {
-                sunRoot.rotation.y += velocity.y;
-                sunRoot.rotation.x += velocity.x;
-
-                velocity.x *= DAMPING;
-                velocity.y *= DAMPING;
-
-                if (Math.abs(velocity.x) < 0.00003) velocity.x = 0;
-                if (Math.abs(velocity.y) < 0.00003) velocity.y = 0;
-            }
-
-            offRenderer.render(scene, camera);
-            gl.readPixels(0, 0, offCols, offRows, gl.RGBA, gl.UNSIGNED_BYTE, pixelData);
-
-            const w = canvas.width;
-            const h = canvas.height;
-            ctx.clearRect(0, 0, w, h);
-
-            const cellW = w / offCols;
-            const cellH = h / offRows;
-            const fontSize = Math.floor(cellH * 1.06);
-
-            ctx.font = `600 ${fontSize}px "JetBrains Mono", monospace`;
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-
-            for (let r = 0; r < offRows; r++) {
-                const yIdx = (offRows - 1 - r);
-                const py = (r + 0.5) * cellH;
-
-                for (let c = 0; c < offCols; c++) {
-                    const idx = (yIdx * offCols + c) * 4;
-                    const red = pixelData[idx];
-                    const green = pixelData[idx + 1];
-                    const blue = pixelData[idx + 2];
-                    const alpha = pixelData[idx + 3];
-
-                    if (alpha < 18) continue;
-
-                    const isTear = (green > red + 8 && red < 85 && blue > 35);
-                    const isSage = (!isTear && green >= red - 8 && green > 45);
-                    const isFeature = (!isTear && !isSage && red < 120 && green < 85 && blue < 65);
-
-                    const lum = (0.299 * red + 0.587 * green + 0.114 * blue) / 255;
-                    const px = (c + 0.5) * cellW;
-
-                    let ch = '#';
-
-                    if (isTear) {
-                        ch = lum > 0.36 ? '@' : '%';
-                        ctx.fillStyle = lum > 0.36 ? '#C4E8D0' : '#608670';
-                    } else if (isSage) {
-                        if (lum > 0.62) {
-                            ch = '@';
-                            ctx.fillStyle = '#E2F0DE';
-                        } else if (lum > 0.44) {
-                            ch = '%';
-                            ctx.fillStyle = '#9BB297';
-                        } else {
-                            ch = '#';
-                            ctx.fillStyle = '#688065';
-                        }
-                    } else if (isFeature) {
-                        if (lum > 0.22) {
-                            ch = '@';
-                            ctx.fillStyle = '#6A2C18';
-                        } else {
-                            ch = '#';
-                            ctx.fillStyle = '#421A0E';
-                        }
-                    } else {
-                        if (lum > 0.56) {
-                            ch = '#';
-                            ctx.fillStyle = '#FFAA88';
-                        } else if (lum > 0.44) {
-                            ch = 'e';
-                            ctx.fillStyle = '#E06840';
-                        } else if (lum > 0.34) {
-                            ch = '*';
-                            ctx.fillStyle = '#D76038';
-                        } else {
-                            ch = '+';
-                            ctx.fillStyle = '#B84A26';
-                        }
-                    }
-
-                    ctx.fillText(ch, px, py);
-                }
-            }
-        }
-
-        renderFrame();
-    })();
     </script>
 </body>
 </html>
