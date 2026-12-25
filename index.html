@@ -191,13 +191,15 @@
 
         .hero-trio-grid {
             display: grid;
-            grid-template-columns: 1.2fr 1fr;
+            grid-template-columns: 1fr 1fr;
             gap: 48px;
             align-items: center;
         }
 
         .hero-screenshot {
             width: 100%;
+            max-width: 520px;
+            margin: 0 auto;
             height: auto;
             display: block;
             border-radius: 14px;
@@ -951,7 +953,7 @@
             <div class="hero-trio-grid">
                 <!-- 1. Left: Main Window Screenshot -->
                 <div class="hero-col-window reveal-node" style="transition-delay: 80ms;">
-                    <img src="screenshots/MainMenu.png" srcset="screenshots/MainMenu-1x.png 1x, screenshots/MainMenu.png 2x" width="1021" height="569" alt="Perdanga VSP Main Window" class="hero-screenshot">
+                    <img src="screenshots/MainMenu.png" width="1021" height="569" alt="Perdanga VSP Main Window" class="hero-screenshot">
                 </div>
 
                 <!-- 2. Center: Description & Call-To-Action -->
