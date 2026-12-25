@@ -1440,18 +1440,15 @@
         const pixelData = new Uint8Array(offCols * offRows * 4);
 
         // Lighting
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
         scene.add(ambientLight);
 
-        const hemiLight = new THREE.HemisphereLight(0xFFE8D8, 0x4A2C20, 0.45);
-        scene.add(hemiLight);
-
-        const dirLight = new THREE.DirectionalLight(0xffffff, 1.05);
-        dirLight.position.set(1.2, 1.6, 5.2);
+        const dirLight = new THREE.DirectionalLight(0xffffff, 0.95);
+        dirLight.position.set(1.0, 1.4, 5.0);
         scene.add(dirLight);
 
-        const backLight = new THREE.DirectionalLight(0xFFD8C2, 0.55);
-        backLight.position.set(-1.5, -1.0, -4.5);
+        const backLight = new THREE.DirectionalLight(0xFFD8C2, 0.50);
+        backLight.position.set(-1.2, -0.8, -4.5);
         scene.add(backLight);
 
         // 3D Sun Emblem Group
@@ -1513,19 +1510,19 @@
 
         // 4. Facial Features (Bronze Material, rooted inside convex disc)
         const bronzeMat = new THREE.MeshStandardMaterial({
-            color: 0x421A0E,
-            roughness: 0.38,
-            metalness: 0.25
+            color: 0x260C05,
+            roughness: 0.48,
+            metalness: 0.12
         });
 
         // Nose
         const noseShape = new THREE.Shape();
-        noseShape.moveTo(-0.02, 0.36);
-        noseShape.lineTo(0.04, -0.14);
-        noseShape.lineTo(-0.13, -0.16);
-        noseShape.lineTo(-0.17, -0.11);
-        noseShape.lineTo(-0.09, -0.05);
-        noseShape.lineTo(-0.04, 0.10);
+        noseShape.moveTo(-0.02, 0.28);
+        noseShape.lineTo(0.05, -0.12);
+        noseShape.lineTo(-0.12, -0.15);
+        noseShape.lineTo(-0.16, -0.10);
+        noseShape.lineTo(-0.09, -0.04);
+        noseShape.lineTo(-0.05, 0.12);
         noseShape.closePath();
 
         const noseGeo = new THREE.ExtrudeGeometry(noseShape, {
@@ -1722,10 +1719,10 @@
                         ch = lum > 0.36 ? '@' : '%';
                         ctx.fillStyle = lum > 0.36 ? '#C4E8D0' : '#608670';
                     } else if (isSage) {
-                        if (lum > 0.65) {
+                        if (lum > 0.62) {
                             ch = '@';
                             ctx.fillStyle = '#E2F0DE';
-                        } else if (lum > 0.45) {
+                        } else if (lum > 0.44) {
                             ch = '%';
                             ctx.fillStyle = '#9BB297';
                         } else {
@@ -1733,21 +1730,21 @@
                             ctx.fillStyle = '#688065';
                         }
                     } else if (isFeature) {
-                        if (lum > 0.36) {
+                        if (lum > 0.22) {
                             ch = '@';
-                            ctx.fillStyle = '#FFA884';
+                            ctx.fillStyle = '#6A2C18';
                         } else {
                             ch = '#';
                             ctx.fillStyle = '#421A0E';
                         }
                     } else {
-                        if (lum > 0.60) {
+                        if (lum > 0.56) {
                             ch = '#';
                             ctx.fillStyle = '#FFAA88';
-                        } else if (lum > 0.48) {
+                        } else if (lum > 0.44) {
                             ch = 'e';
                             ctx.fillStyle = '#E06840';
-                        } else if (lum > 0.36) {
+                        } else if (lum > 0.34) {
                             ch = '*';
                             ctx.fillStyle = '#D76038';
                         } else {
